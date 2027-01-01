@@ -1,0 +1,617 @@
+/* Library and course details */
+body {
+  background: white;
+  --o: #f35417;
+  --ink: #222321;
+  --muted: #646661;
+  color: var(--ink);
+}
+header {
+  background: white;
+  border-color: #ecebe6;
+}
+header .wrap {
+  height: 72px;
+}
+.mark {
+  letter-spacing: -0.5px;
+  font-size: 21px;
+  gap: 10px;
+}
+.mark > svg {
+  width: 37px;
+  height: 37px;
+}
+.topBrand {
+  gap: 38px;
+}
+.topBrand > button:not(.mark),
+#myBtn {
+  font-size: 15px;
+  font-weight: 550;
+}
+.topBrand > button:not(.mark) {
+  position: relative;
+  padding-left: 33px;
+}
+.topBrand > button:not(.mark):before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 18px;
+  width: 1px;
+  background: var(--line);
+}
+#myBtn {
+  gap: 10px;
+}
+#myBtn svg.ic {
+  font-size: 17px;
+}
+.at {
+  color: #d94912;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: #fff0d8;
+  display: grid;
+  place-items: center;
+}
+.avatar svg {
+  width: 29px;
+  height: 29px;
+}
+.splash {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(100deg, #fff6e9 2%, #fff1da 60%, #ffebca);
+}
+.splash:before,
+.miniCover:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#c3823614 1px, transparent 1px), linear-gradient(90deg, #c3823614 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(90deg, #0001 1%, #0002 30%, #000 66%);
+}
+.heroFlex {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 388px;
+  gap: 1%;
+}
+.lead {
+  width: 57%;
+  padding: 36px 0 42px;
+  z-index: 1;
+}
+.crumbs,
+.call,
+.links,
+.classTitle,
+.slideArrows,
+.dots,
+.lessonSwitcher,
+.dialogTabs,
+.chapterRow,
+.dl,
+.topBrand {
+  display: flex;
+  align-items: center;
+}
+.crumbs {
+  gap: 8px;
+  font-size: 14px;
+  color: #75654e;
+}
+.crumbs .ic {
+  width: 14px;
+}
+.splash h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(33px, 3.58vw, 48px);
+  letter-spacing: -1.65px;
+  line-height: 1.32;
+}
+.lead > p {
+  font-size: 17px;
+  color: #5c5348;
+  max-width: 560px;
+  width: 91%;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.heroPic {
+  position: absolute;
+  width: 46%;
+  height: 96%;
+  right: -1.2%;
+  top: 1%;
+}
+.heroPic .heroArt,
+.miniCover .heroArt {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  display: block;
+  margin: 0;
+}
+.meta {
+  margin: 21px 0 27px;
+  font-size: 14px;
+  color: #544d44;
+}
+.meta .ic {
+  font-size: 15px;
+}
+.call {
+  gap: 25px;
+}
+.join {
+  padding: 13px 28px;
+  gap: 18px;
+  font-size: 17px;
+  border-radius: 11px;
+  font-weight: 650;
+  box-shadow: 0 2px 0 #d3470e;
+}
+.join .ic {
+  stroke-width: 2.2;
+}
+.saveCourse {
+  font-size: 15px;
+  gap: 7px;
+  font-weight: 550;
+}
+.saveCourse .ic {
+  width: 20px;
+  height: 20px;
+}
+.saveCourse[aria-pressed='true'] {
+  color: #ca480e;
+}
+.saveCourse[aria-pressed='true'] .ic {
+  fill: #ffdcc2;
+}
+.jumpNav {
+  position: sticky;
+  top: 0;
+  background: #fffffff7;
+  backdrop-filter: blur(12px);
+  z-index: 8;
+  border-bottom: 1px solid var(--line);
+}
+.jumpNav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.links {
+  gap: 46px;
+}
+.links button {
+  height: 65px;
+  position: relative;
+  font-weight: 600;
+  color: #64645f;
+  padding: 0 2px;
+}
+.links .here,
+.links button:hover {
+  color: #e34a10;
+}
+.links .here:after {
+  position: absolute;
+  content: '';
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  border-radius: 5px 5px 0 0;
+  height: 3px;
+  background: var(--o);
+}
+.pinJoin {
+  display: none;
+}
+.pinned .pinJoin {
+  display: block;
+}
+.pinJoin button {
+  padding: 8px 16px;
+  font-size: 14px;
+  gap: 9px;
+}
+.infoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(295px, 32%);
+  gap: 6%;
+  align-items: start;
+  padding-top: 38px;
+}
+.module {
+  padding: 0 0 35px;
+}
+.module + .module {
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.module h2 {
+  font-size: 26px;
+  letter-spacing: -0.7px;
+  font-weight: 800;
+}
+.module > h2 {
+  margin-bottom: 22px;
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px 28px;
+}
+.outcome {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.outcome > span {
+  height: 22px;
+  width: 22px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffeadb;
+  color: #ee5414;
+  margin-top: 2px;
+}
+.outcome .ic {
+  width: 15px;
+  stroke-width: 3;
+}
+.outcome h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+.outcome p,
+.previewCaption p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+  margin-top: 5px;
+}
+.previewBox {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 5px 18px #34200c07;
+  background: white;
+}
+.previewPhoto {
+  position: relative;
+  isolation: isolate;
+}
+.peek {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.15;
+  width: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.peek .photo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0;
+}
+.peek .crop0 {
+  top: 51%;
+}
+.peek .crop1 {
+  top: 48%;
+}
+.peek .crop2 {
+  top: 47%;
+}
+.previewLabel {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 4px 11px;
+  border-radius: 7px;
+  background: #fffffff0;
+  pointer-events: none;
+  box-shadow: 0 1px 5px #4126120f;
+}
+.slideArrows {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  justify-content: space-between;
+  pointer-events: none;
+}
+.slideArrows button {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #ffffffea;
+  box-shadow: 0 1px 8px #190b0121;
+  pointer-events: all;
+}
+.slideArrows .ic {
+  width: 17px;
+  stroke-width: 2.3;
+}
+.previewCaption {
+  padding: 16px 21px 18px;
+}
+.previewCaption h3 {
+  font-size: 18px;
+}
+.dots button {
+  width: 17px;
+  height: 24px;
+}
+.dots button:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #dad8d3;
+  border-radius: 4px;
+}
+.dots .selected:before {
+  width: 14px;
+  background: var(--o);
+}
+.outlineList {
+  margin-top: 20px;
+}
+.syllabusItem {
+  padding: 0;
+  margin-top: 12px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.syllabusItem summary {
+  padding: 17px 21px;
+  gap: 20px;
+}
+.syllabusItem summary:after {
+  display: none;
+}
+.syllabusItem summary > div {
+  flex: 1;
+}
+.syllabusItem summary > .ic {
+  width: 21px;
+  height: 21px;
+  transition: transform 0.15s;
+}
+.syllabusItem[open] summary > .ic {
+  transform: rotate(180deg);
+}
+.syllabusItem summary:hover {
+  background: #fffcf7;
+}
+.lessonThumb {
+  flex: none;
+  width: 93px;
+  height: 84px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+.lessonThumb .art {
+  width: 82px;
+}
+.syllabusItem .unit {
+  font-size: 13px;
+  color: var(--accent);
+}
+.syllabusItem h3 {
+  font-size: 19px;
+  margin: 2px 0 3px;
+}
+.syllabusItem .minor {
+  font-size: 13px;
+  font-weight: 400;
+}
+.outlineBody {
+  padding: 0 22px 17px;
+}
+.outlineBody p,
+#unitPanel > p {
+  margin: 0 0 16px;
+}
+.chapterRow,
+.dl {
+  justify-content: flex-start;
+  font-size: 15px;
+  gap: 12px;
+  border-top: 1px solid #eeede9;
+  padding: 13px 6px;
+  text-align: left;
+  width: 100%;
+}
+.chapterRow:disabled {
+  color: #44443f;
+  cursor: default;
+  opacity: 1;
+}
+.chapterRow .chNo {
+  color: var(--sub);
+  font-size: 14px;
+  width: 34px;
+}
+.chapterRow small {
+  margin-left: auto;
+  font-size: 13px;
+  color: #787870;
+  white-space: nowrap;
+}
+.chapterRow .ic {
+  color: #96968d;
+  width: 16px;
+}
+.syllabusFoot {
+  text-align: right;
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  color: #d74a11;
+}
+.projectText {
+  color: #55554f;
+}
+.worklist {
+  padding: 17px 23px;
+  background: #fff6e9;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+.worklist p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+.worklist .ic {
+  color: #dc581d;
+}
+.worklist p + p {
+  margin-top: 9px;
+}
+.faq {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  margin: 0;
+  padding: 0 0 4px;
+}
+.faq summary {
+  font-size: 16px;
+}
+.faq summary:hover {
+  color: #c64c14;
+}
+footer {
+  margin-top: 26px;
+}
+.library {
+  padding: 44px 0 70px;
+  min-height: 70vh;
+}
+.library h1 {
+  font-size: 35px;
+  margin: 0 0 8px;
+}
+.library > p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+.courseCard {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  margin-bottom: 24px;
+}
+.miniCover {
+  display: block;
+  isolation: isolate;
+  background: #fff0db;
+  position: relative;
+  min-height: 265px;
+}
+.miniCover:before {
+  mask-image: none;
+}
+.miniCover .heroArt {
+  padding: 4%;
+}
+.cardText {
+  padding: 25px 32px;
+}
+.cardText h2 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+.cardText h2 button {
+  text-align: left;
+}
+.cardText > p,
+.lastRead {
+  color: var(--muted);
+  font-size: 15px;
+}
+.cardText .meta {
+  margin: 16px 0 20px;
+}
+.lastRead {
+  margin: 16px 0;
+}
+.cardText .row {
+  gap: 20px;
+}
+.cardText .join {
+  padding: 9px 18px;
+  font-size: 15px;
+}
+.empty {
+  text-align: center;
+  border: 1px solid var(--line);
+  padding: 64px 12px;
+  border-radius: 18px;
+}
+.empty svg.art {
+  width: 132px;
+}
+.empty h2 {
+  font-size: 20px;
+  margin: 10px 0 23px;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 90px;
+  color: #e86723;
+}
+.gallery:has(figure:only-child) {
+  grid-template-columns: minmax(0, 380px);
+}
+.lessonThumb .ic {
+  font-size: 30px;
+  color: var(--accent);
+}
+.syllabusItem summary .lessonThumb .ic {
+  margin: 0;
+}
+.lessonPage .adcopy {
+  pointer-events: none;
+}
+.photo:not(.crop) img {
+  object-fit: contain;
+}

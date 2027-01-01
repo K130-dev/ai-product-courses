@@ -1,0 +1,463 @@
+@media (max-width: 1080px) {
+  .heroFlex {
+    min-height: 342px;
+  }
+  .lead > p {
+    font-size: 16px;
+  }
+  .lead {
+    padding: 32px 0 38px;
+  }
+  .lead .meta {
+    margin: 16px 0 22px;
+  }
+  .infoGrid {
+    gap: 4%;
+  }
+  .outcomes {
+    gap: 19px;
+  }
+  .outcome {
+    gap: 9px;
+  }
+  .outcome h3 {
+    font-size: 16px;
+  }
+  .outcome p {
+    font-size: 14px;
+  }
+  .lessonSwitch {
+    font-size: 15px;
+    padding: 12px;
+    gap: 10px;
+  }
+  .lessonSwitch .art {
+    width: 51px;
+  }
+  .courseCard {
+    grid-template-columns: 34% 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .heroFlex {
+    min-height: 320px;
+  }
+  .lead > p {
+    font-size: 15px;
+    width: 94%;
+  }
+  .splash h1 {
+    font-size: 3.93vw;
+    letter-spacing: -1px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+  .lead {
+    width: 61%;
+  }
+  .heroPic {
+    width: 42%;
+  }
+  .join {
+    font-size: 15px;
+    padding: 11px 20px;
+  }
+  .outcomes {
+    grid-template-columns: 1fr;
+  }
+  .infoGrid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 4%;
+  }
+  .syllabusItem summary {
+    padding: 16px 13px;
+    gap: 12px;
+  }
+  .lessonThumb {
+    width: 62px;
+    height: 65px;
+  }
+  .lessonThumb .art {
+    width: 59px;
+  }
+  .syllabusItem h3 {
+    font-size: 17px;
+  }
+  .links {
+    gap: 32px;
+  }
+  .lessonSwitch .art {
+    display: none;
+  }
+  .lessonSwitch {
+    text-align: center;
+    justify-content: center;
+  }
+  .cardText {
+    padding: 22px;
+  }
+  .cardText h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 720px) {
+  header .wrap {
+    height: 61px;
+  }
+  .topBrand {
+    gap: 15px;
+  }
+  .topBrand > button:not(.mark) {
+    font-size: 14px;
+    padding-left: 15px;
+  }
+  .mark {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .mark > svg {
+    width: 32px;
+    height: 32px;
+  }
+  .avatar {
+    width: 31px;
+    height: 31px;
+    margin-left: 0;
+  }
+  .avatar svg {
+    width: 25px;
+    height: 25px;
+  }
+  #myBtn {
+    font-size: 14px;
+    gap: 7px;
+  }
+  #myBtn > .ic {
+    display: none;
+  }
+  .heroFlex {
+    display: block;
+  }
+  .lead {
+    width: 100%;
+    padding: 23px 3px 0;
+  }
+  .lead > p {
+    font-size: 15px;
+    width: 100%;
+    line-height: 1.7;
+    max-width: none;
+  }
+  .crumbs {
+    font-size: 13px;
+  }
+  .heroPic {
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: clamp(177px, 51vw, 228px);
+    margin: 7px 0 12px;
+  }
+  .splash h1 {
+    font-size: clamp(23px, 6.88vw, 38px);
+    letter-spacing: -1.1px;
+    margin: 13px 0 9px;
+  }
+  .lead .meta {
+    margin: 14px 0 19px;
+  }
+  .meta span {
+    gap: 5px;
+  }
+  .meta span + span:before {
+    margin: 0 5px 0 9px;
+  }
+  .call {
+    gap: 20px;
+  }
+  .saveCourse {
+    font-size: 14px;
+  }
+  .saveCourse .ic {
+    width: 18px;
+  }
+  .links {
+    gap: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .links button {
+    font-size: 14px;
+    height: 54px;
+  }
+  .pinned .pinJoin {
+    display: none;
+  }
+  .infoGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 23px;
+  }
+  .mainColumn {
+    display: contents;
+  }
+  #intro {
+    order: 0;
+  }
+  .showcase {
+    order: 1;
+    margin-bottom: 25px;
+  }
+  #syllabus {
+    order: 2;
+  }
+  #work {
+    order: 3;
+  }
+  #faq {
+    order: 4;
+  }
+  .module h2 {
+    font-size: 22px;
+  }
+  .module > h2 {
+    margin-bottom: 17px;
+  }
+  .module {
+    padding-bottom: 22px;
+  }
+  .module + .module {
+    padding-top: 24px;
+  }
+  .outcomes {
+    gap: 14px;
+  }
+  .outcome > span {
+    width: 20px;
+    height: 20px;
+  }
+  .outcome p {
+    margin-top: 2px;
+  }
+  .outcome h3 {
+    font-size: 16px;
+  }
+  .previewCaption {
+    padding: 13px 16px;
+  }
+  .previewCaption h3 {
+    font-size: 17px;
+  }
+  .peek {
+    aspect-ratio: 1.15;
+  }
+  .outlineList {
+    margin-top: 12px;
+  }
+  .outlineBody {
+    padding: 0 14px 10px;
+  }
+  .chapterRow {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .chapterRow .chNo {
+    width: 24px;
+    flex: none;
+  }
+  .lessonThumb {
+    width: 55px;
+    height: 60px;
+  }
+  .lessonThumb .art {
+    width: 54px;
+  }
+  .syllabusItem summary {
+    gap: 10px;
+  }
+  .syllabusItem h3 {
+    font-size: 16px;
+  }
+  .syllabusItem summary > .ic {
+    width: 16px;
+  }
+  .library {
+    padding-top: 25px;
+  }
+  .library h1 {
+    font-size: 27px;
+  }
+  .library > p {
+    margin-bottom: 22px;
+  }
+  .courseCard {
+    display: block;
+  }
+  .miniCover {
+    width: 100%;
+    min-height: 200px;
+    height: 49vw;
+  }
+  .miniCover .heroArt {
+    padding: 2%;
+  }
+  .cardText {
+    padding: 17px;
+  }
+  .classroom {
+    padding-top: 16px;
+  }
+  .classTitle strong {
+    display: none;
+  }
+  .classTitle {
+    margin-bottom: 15px;
+  }
+  .lessonSwitcher {
+    gap: 7px;
+  }
+  .lessonSwitch {
+    font-size: 13px;
+    padding: 9px 4px;
+    border-radius: 9px;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .lessonSwitch small {
+    font-size: 12px;
+  }
+  .readingBar {
+    padding: 10px 0;
+  }
+  .readingBar button {
+    gap: 6px;
+    font-size: 14px;
+  }
+  #filesBtn {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+  .lessonPage {
+    padding: 19px 16px 17px;
+  }
+  .lessonPage > h3 {
+    font-size: 20px;
+  }
+  .unitInner {
+    padding: 18px 15px;
+  }
+  .unitInner h2 {
+    font-size: 17px;
+  }
+  .step .bottomNav button {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 450px) {
+  .call {
+    gap: 20px;
+  }
+  .lead .meta,
+  .cardText .meta {
+    font-size: 12px;
+  }
+  .meta .ic {
+    font-size: 12px;
+  }
+  .meta span + span:before {
+    margin: 0 2px 0 7px;
+  }
+  .cardText h2 {
+    font-size: 20px;
+  }
+  .cardText .row {
+    gap: 10px;
+  }
+}
+@media (max-width: 375px) {
+  .avatar {
+    display: none;
+  }
+  .topBrand {
+    gap: 12px;
+  }
+  .topBrand > button:not(.mark) {
+    padding-left: 10px;
+  }
+  .lead .meta,
+  .cardText .meta {
+    gap: 7px 13px;
+    flex-wrap: wrap;
+  }
+  .meta span + span:before {
+    display: none;
+  }
+  .meta .ic {
+    display: none;
+  }
+  .cardText .row,
+  .step .bottomNav {
+    flex-wrap: wrap;
+  }
+  .chapterRow small {
+    display: none;
+  }
+  .syllabusItem summary {
+    gap: 6px;
+    padding: 11px;
+  }
+  .lessonThumb {
+    width: 48px;
+    height: 56px;
+  }
+  .classroom .lessonSwitch b {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 721px) and (min-height: 615px) {
+  .showcase {
+    position: sticky;
+    top: 94px;
+  }
+}
+@media (min-width: 721px) {
+  .lead > p {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 720px) {
+  .lead > p {
+    text-wrap: pretty;
+  }
+}
+@media print {
+  #printAll details:has(.gallery) {
+    display: none;
+  }
+  #printAll .jumpNav,
+  #printAll .showcase {
+    display: none;
+  }
+  #printAll .infoGrid {
+    display: block;
+  }
+  #printAll .heroPic {
+    display: none;
+  }
+  #printAll .lead {
+    width: 100%;
+  }
+  #printAll .heroFlex {
+    min-height: 0;
+  }
+  #printAll .chapterRow {
+    display: flex !important;
+  }
+  #printAll .syllabusItem {
+    break-inside: avoid;
+  }
+}

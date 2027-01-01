@@ -1,0 +1,78 @@
+{
+  "title": "出图评估与商家激活",
+  "goal": "定义一张图能否交付，再让第一次使用工具的商家独立走完流程。",
+  "icon": "merchant-activation.svg",
+  "chapters": [
+    {
+      "title": "统一商品图验收标准",
+      "id": "quality",
+      "type": "练习"
+    },
+    {
+      "title": "找到商家第一次卡住的位置",
+      "id": "journey",
+      "type": "案例"
+    },
+    {
+      "title": "用数据决定先改哪里",
+      "id": "funnel",
+      "type": "练习"
+    },
+    {
+      "title": "设计一场首次作图体验活动",
+      "id": "campaign",
+      "type": "实操"
+    },
+    {
+      "title": "现场演练一次同伴试用",
+      "id": "testing",
+      "type": "实操"
+    },
+    {
+      "title": "从一次卡点改出第二版",
+      "id": "iteration",
+      "type": "作业"
+    }
+  ],
+  "materials": [
+    {
+      "name": "商品图质量评分表",
+      "file": "quality-rubric.txt"
+    },
+    {
+      "name": "商家活动指南模板",
+      "file": "merchant-guide.txt"
+    },
+    {
+      "name": "同伴试用观察表",
+      "file": "test-log.txt"
+    }
+  ],
+  "references": [
+    {
+      "name": "PITA · 电商广告图数据集",
+      "url": "https://github.com/alimama-creative/PITA-dataset",
+      "description": "阿里巴巴提供的 38,017 条记录。查看筛图条件、前后景描述、商品遮罩与布局标注。"
+    },
+    {
+      "name": "18F · 用户旅程图",
+      "url": "https://github.com/18F/methods/blob/main/_methods/journey-mapping.md",
+      "description": "按时间排列用户行为、关键判断、痛点和机会。"
+    },
+    {
+      "name": "18F · 设计假设",
+      "url": "https://github.com/18F/methods/blob/main/_methods/design-hypothesis.md",
+      "description": "把目标用户、干预、预期结果与可观测信号写在一起。"
+    },
+    {
+      "name": "18F · 可用性测试",
+      "url": "https://github.com/18F/methods/blob/main/_methods/usability-testing.md",
+      "description": "准备任务、征得同意、观察操作、鼓励说出想法并整理发现。"
+    },
+    {
+      "name": "18F · 测试主持脚本",
+      "url": "https://github.com/18F/methods/blob/main/pages/archive/usability-test-script.md",
+      "description": "主持开场、任务提示及追问的参考。"
+    }
+  ]
+}

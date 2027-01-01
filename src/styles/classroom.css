@@ -1,0 +1,171 @@
+/* The learner opens a single chapter at a time. */
+body[data-view='learn'] {
+  background: #fcfbf8;
+}
+.classroom {
+  max-width: 1080px;
+  padding-top: 23px;
+}
+.classTitle {
+  gap: 15px;
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.classTitle strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+.classTitle button {
+  gap: 5px;
+}
+.lessonSwitcher {
+  align-items: stretch;
+  gap: 13px;
+}
+.lessonSwitch {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 14px;
+  padding: 13px 15px;
+  font-size: 16px;
+}
+.lessonSwitch .art {
+  width: 63px;
+  flex: none;
+}
+.lessonSwitch small {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+  color: #777;
+}
+.lessonSwitch.chosen {
+  background: var(--bg);
+  border-color: var(--stroke);
+}
+.lessonSwitch.chosen small {
+  color: var(--accent);
+  font-weight: 600;
+}
+.readingBar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  padding: 15px 0;
+  background: #fcfbf8f7;
+  backdrop-filter: blur(10px);
+}
+.readingBar button {
+  font-weight: 600;
+  gap: 9px;
+  padding: 6px 3px;
+  font-size: 15px;
+}
+.readingBar button span {
+  color: #686862;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+#filesBtn {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 13px;
+  font-size: 14px;
+}
+#filesBtn span {
+  font-size: 12px;
+  background: #f1efe9;
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.lessonPage {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  margin: 0;
+  padding: 36px clamp(24px, 4vw, 56px) 26px;
+}
+.lessonPage > h3 {
+  font-size: 25px;
+}
+.lessonPage > p {
+  color: #454541;
+}
+.lessonPage > p + .case,
+.lessonPage > .case,
+.lessonPage > p + .exercise {
+  margin-top: 18px;
+}
+.lessonPage .bottomNav {
+  margin: 30px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+#unitDialog {
+  width: min(570px, 94%);
+  padding: 0;
+}
+.unitInner {
+  padding: 22px 26px 28px;
+}
+.unitInner h2 {
+  font-size: 20px;
+}
+.dialogTabs {
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+  margin: 12px 0 18px;
+}
+.dialogTabs button {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 3px;
+  border-bottom: 2px solid transparent;
+}
+.dialogTabs .active {
+  color: #dc4d13;
+  border-color: var(--o);
+}
+.readingNow,
+.readingNow small,
+.readingNow .chNo {
+  color: #c33d09;
+  background: #fff1e4;
+}
+.dl span {
+  flex: 1;
+}
+.dl small {
+  font-size: 11px;
+  color: #777;
+  padding-left: 5px;
+}
+.dl .ic:last-child {
+  color: var(--o);
+}
+.refHeading {
+  font-size: 17px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.refBlock {
+  margin-top: 13px;
+  font-size: 14px;
+}
+.refBlock p {
+  color: var(--sub);
+  font-size: 13px;
+  margin-top: 5px;
+}
+.refBlock a {
+  color: #554c8e;
+}

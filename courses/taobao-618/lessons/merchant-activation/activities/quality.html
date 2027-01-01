@@ -1,0 +1,58 @@
+<div class="exercise">
+  <h4>给一张候选图打分</h4>
+  <div id="quality">
+    <label class="check">
+      <input type="checkbox" data-save="truth" />
+      已对照原图，确认商品真实、无误导信息
+    </label>
+    <div class="scoreline between">
+      <div>
+        <b>主体清晰</b>
+        <small>缩略图仍能看清，边缘完整</small>
+      </div>
+      <select data-save="quality0" aria-label="主体清晰分数">
+        <option value="">未评分</option>
+        <option value="0">0 · 不满足</option>
+        <option value="1">1 · 有瑕疵</option>
+        <option value="2">2 · 满足</option>
+      </select>
+    </div>
+    <div class="scoreline between">
+      <div>
+        <b>场景可信</b>
+        <small>光影、比例和摆放自然</small>
+      </div>
+      <select data-save="quality1" aria-label="场景可信分数">
+        <option value="">未评分</option>
+        <option value="0">0 · 不满足</option>
+        <option value="1">1 · 有瑕疵</option>
+        <option value="2">2 · 满足</option>
+      </select>
+    </div>
+    <div class="scoreline between">
+      <div>
+        <b>贴合用途</b>
+        <small>详情看得清，或活动区放得下文案</small>
+      </div>
+      <select data-save="quality2" aria-label="贴合用途分数">
+        <option value="">未评分</option>
+        <option value="0">0 · 不满足</option>
+        <option value="1">1 · 有瑕疵</option>
+        <option value="2">2 · 满足</option>
+      </select>
+    </div>
+    <div class="scoreline between">
+      <div>
+        <b>画面整洁</b>
+        <small>道具不抢眼，无乱码、杂乱贴纸</small>
+      </div>
+      <select data-save="quality3" aria-label="画面整洁分数">
+        <option value="">未评分</option>
+        <option value="0">0 · 不满足</option>
+        <option value="1">1 · 有瑕疵</option>
+        <option value="2">2 · 满足</option>
+      </select>
+    </div>
+    <div class="result" aria-live="polite"></div>
+  </div>
+</div>

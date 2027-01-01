@@ -1,0 +1,41 @@
+@import './base.css';
+@import './catalog.css';
+@import './classroom.css';
+@import './responsive.css';
+
+.heroArt,
+.art {
+  object-fit: contain;
+}
+.lessonPage img:not(.art, .photo img) {
+  max-width: 100%;
+}
+.lessonPage h2,
+.lessonPage h4:not(.exercise h4, .citation h4) {
+  margin-top: 1em;
+}
+.lessonPage .citation h4 {
+  margin-top: 0;
+}
+.lessonSwitcher {
+  flex-wrap: wrap;
+}
+.lessonSwitch {
+  flex: 1 1 25%;
+}
+.empty .ic {
+  font-size: 50px;
+  color: var(--o);
+}
+.infoGrid:not(:has(.showcase)) {
+  display: block;
+  max-width: 920px;
+}
+.loadingState {
+  padding-block: 12vh;
+  text-align: center;
+  min-height: 60vh;
+}
+.loadingState button {
+  margin-top: 16px;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ai-product-courses",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test",
+    "new-course": "node scripts/new-course.mjs",
+    "preview": "npm run build && python3 -m http.server 8765 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "marked": "18.4.5",
+    "prettier": "3.10.3"
+  }
+}

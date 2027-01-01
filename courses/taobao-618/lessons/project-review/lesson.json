@@ -1,0 +1,88 @@
+{
+  "title": "项目复盘与模拟面试",
+  "goal": "用可核对的证据讲清一次运营决策，再把个人贡献组织成两分钟回答。",
+  "icon": "project-review.svg",
+  "chapters": [
+    {
+      "title": "还原从需求到验证的链条",
+      "id": "case",
+      "type": "案例"
+    },
+    {
+      "title": "读真实数据，划清结论边界",
+      "id": "metrics",
+      "type": "案例"
+    },
+    {
+      "title": "提出改进，并设计下一次验证",
+      "id": "experiment",
+      "type": "练习"
+    },
+    {
+      "title": "用 STAR 写出个人贡献",
+      "id": "star",
+      "type": "练习"
+    },
+    {
+      "title": "两分钟项目介绍",
+      "id": "pitch",
+      "type": "练习"
+    },
+    {
+      "title": "三轮模拟面试",
+      "id": "interview",
+      "type": "实操"
+    },
+    {
+      "title": "结课交付与讲评",
+      "id": "final",
+      "type": "作业"
+    }
+  ],
+  "materials": [
+    {
+      "name": "运营项目复盘模板",
+      "file": "project-report.txt"
+    },
+    {
+      "name": "STAR 个人表达练习单",
+      "file": "star-outline.txt"
+    },
+    {
+      "name": "模拟面试题与追问",
+      "file": "interview-questions.txt"
+    }
+  ],
+  "references": [
+    {
+      "name": "阿里妈妈 · 广告创意组合研究",
+      "url": "https://github.com/alimama-creative/AES-Adaptive-and-Efficient-ad-creative-Selection",
+      "description": "原仓库说明区分合成数据和线上记录，并列出创意的组成变量。"
+    },
+    {
+      "name": "线上点击率原始记录",
+      "url": "https://github.com/alimama-creative/AES-Adaptive-and-Efficient-ad-creative-Selection/blob/main/data/ctr_online.txt#L1-L2",
+      "description": "本课引用 ctr_online.txt 前两行，编号 10000、10001。"
+    },
+    {
+      "name": "阿里妈妈 · CreativeRanking",
+      "url": "https://github.com/alimama-creative/A_Hybrid_Bandit_Model_with_Visual_Priors_for_Creative_Ranking",
+      "description": "WWW 2021 研究。区分创意上线前的视觉预估与观察到反馈后的更新。"
+    },
+    {
+      "name": "18F · 多变量测试",
+      "url": "https://github.com/18F/methods/blob/main/_methods/multivariate-testing.md",
+      "description": "区分单个变化的 A/B 对照与多个元素的组合测试。"
+    },
+    {
+      "name": "Tech Interview Handbook · STAR",
+      "url": "https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview.md",
+      "description": "借用行为面试的情境、任务、行动、结果结构，改写为运营项目问题。"
+    },
+    {
+      "name": "18F · 设计假设",
+      "url": "https://github.com/18F/methods/blob/main/_methods/design-hypothesis.md",
+      "description": "把目标用户、干预、预期结果与可观测信号写在一起。"
+    }
+  ]
+}

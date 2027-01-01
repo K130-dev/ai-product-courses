@@ -1,0 +1,36 @@
+const icons = {
+  book: 'M12 6Q7 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+  level: 'M4 20v-5h3v5zM11 20V10h3v10zM18 20V4h3v16z',
+  arrow: 'M4 12h16m-7-7 7 7-7 7',
+  down: 'M12 3v17m-6-6 6 6 6-6',
+  note: 'M20 13v6q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h7M9 15l1-4L19 2l3 3-9 9z',
+  print: 'M6 8V3h12v5M6 17H2v-7q0-2 2-2h16q2 0 2 2v7h-4M6 14h12v8H6zM17 11h1',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  clip: 'M9 5H5v17h14V5h-4M9 3h6v4H9zM8 12h8M8 16h6',
+  pic: 'M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M3 17l5-5 4 4 5-6 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+  chart: 'M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6',
+  chat: 'M12 3c-12 0-13 12-7 15l-1 4 5-2q15 2 13-10Q21 3 12 3M8 11h.1m4 0h.1m4 0h.1',
+  bulb: 'M9 17q0-2-2-4A7 7 0 1 1 17 13q-2 2-2 4zM10 21h4',
+  check: 'M4 12l5 5L20 6',
+  play: 'M6 4v16l14-8z',
+  prev: 'M20 12H4m7-7-7 7 7 7',
+  reset: 'M4 11a8 8 0 1 1 1 6M4 4v7h7',
+  pause: 'M8 5v14m8-14v14',
+  arrowDown: 'M6 9l6 6 6-6',
+  next: 'M9 6l6 6-6 6',
+  previous: 'M15 6l-6 6 6 6',
+  bookmark: 'M6 3h12q1 0 1 1v17l-7-5-7 5V4q0-1 1-1Z',
+  folder: 'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20',
+  file: 'M6 2h8l5 5v15H5V2zM13 2v6h6M9 12h6M9 16h5',
+  download: 'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
+  list: 'M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2',
+  close: 'M5 5l14 14M19 5 5 19',
+  lock: 'M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0v3',
+  up: 'M12 21V4m-7 7 7-7 7 7',
+  stack: 'm12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+}
+export const ic = (n) =>
+  '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="' +
+  icons[n] +
+  '"/></svg>'

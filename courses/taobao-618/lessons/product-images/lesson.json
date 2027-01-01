@@ -1,0 +1,63 @@
+{
+  "title": "商家需求与商品图制作",
+  "goal": "从商家需求出发，完成首版图，解释为什么选它、下一版改什么。",
+  "icon": "product-images.svg",
+  "chapters": [
+    {
+      "title": "看图拆解商家委托",
+      "id": "brief",
+      "type": "案例"
+    },
+    {
+      "title": "把“好看”改写成验收要求",
+      "id": "requirements",
+      "type": "练习"
+    },
+    {
+      "title": "拆开主体、场景和文案",
+      "id": "prompt",
+      "type": "练习"
+    },
+    {
+      "title": "现场跑通首轮出图",
+      "id": "generation",
+      "type": "实操"
+    },
+    {
+      "title": "选图、听反馈、改一处",
+      "id": "revision",
+      "type": "练习"
+    },
+    {
+      "title": "交付与作业说明",
+      "id": "delivery",
+      "type": "作业"
+    }
+  ],
+  "materials": [
+    {
+      "name": "商家委托与商品档案",
+      "file": "merchant-brief.txt"
+    },
+    {
+      "name": "两种场景的描述示例",
+      "file": "scene-prompts.txt"
+    },
+    {
+      "name": "出图与修改记录表",
+      "file": "revision-log.txt"
+    }
+  ],
+  "references": [
+    {
+      "name": "PosterMaker · 护肤品海报示例",
+      "url": "https://github.com/alimama-creative/PosterMaker/blob/main/inference.py#L139-L151",
+      "description": "阿里妈妈创意团队，CVPR 2025。看主体、背景、文字和坐标如何分别提供。"
+    },
+    {
+      "name": "18F · 视觉偏好测试",
+      "url": "https://github.com/18F/methods/blob/main/_methods/visual-preference-testing.md",
+      "description": "准备不同方向的版本，用中性问题收集观察，再与设计目标对照。"
+    }
+  ]
+}
