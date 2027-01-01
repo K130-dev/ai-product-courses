@@ -30,6 +30,12 @@ npm run build
 - `npm test` 测试课程发现、资料校验、旧链接兼容和学习记录隔离。
 - `dist/` 是自动生成的发布目录，每次构建会重建。手工修改请保留在源码目录。部署只需发布 `dist/` 内的文件。
 
+### 从 main 发布到 GitHub Pages
+
+在仓库的 Settings → Pages 中选择 **Deploy from a branch**，分支选 `main`，目录选 `/docs`，然后保存。这个目录只包含网站和已发布的课程资料。
+
+更新课程后运行 `npm run build:pages`，将生成的 `docs/` 变更和源码一起提交到 `main`。该命令会重建整个 `docs/`，请将手写的内容保存在源码目录。日常预览仍用 `npm run build`，不会改动发布目录。
+
 ## 新增一门课
 
 例如，准备一门「AI 用户调研」课程。
