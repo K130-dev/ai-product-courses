@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI 实战课堂</title>
+    <link rel="stylesheet" href="./site.css" />
+    <script defer src="./catalog.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="topBrand">
+          <button class="mark" data-action="go courses">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="1" y="1" width="38" height="38" rx="12" fill="#ff5c1b" />
+              <path d="M8 11q6-1 11 3v17q-5-4-11-3zM21 14q4-3 11-3v17q-6-1-11 3z" fill="white" />
+              <path
+                d="M25 5q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7"
+                stroke="#ff5c1b"
+                stroke-width="2.5"
+                fill="#ffdd80"
+                paint-order="stroke"
+              />
+            </svg>
+            AI 实战课堂
+          </button>
+          <button id="catalogBtn" data-action="go courses">全部课程</button>
+        </div>
+        <button id="myBtn" data-action="go mine">
+          <svg
+            aria-hidden="true"
+            class="ic"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          >
+            <path d="M12 6Q7 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21" />
+          </svg>
+          我的学习
+          <span class="avatar">
+            <svg aria-hidden="true" viewBox="-23 -23 46 46">
+              <g fill="#ff7830">
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(0)" />
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(45)" />
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(90)" />
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(135)" />
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(180)" />
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(225)" />
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(270)" />
+                <ellipse rx="6.6" ry="9.5" cy="-12" transform="rotate(315)" />
+              </g>
+              <circle r="11" fill="#ffdf74" />
+              <path
+                d="M-3.5-3v2m7-2v2M-5 2q5 6 10 0"
+                fill="none"
+                stroke="#34251b"
+                stroke-width="1.9"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+    <main id="content"><p class="wrap">正在加载课程…</p></main>
+    <footer>
+      <div class="wrap between">
+        <span>AI 实战课堂</span>
+        <div class="row" style="gap: 20px">
+          <button data-action="go courses">全部课程</button>
+          <button data-action="top">回到顶部 ↑</button>
+        </div>
+      </div>
+    </footer>
+    <dialog id="unitDialog" aria-labelledby="unitHeading">
+      <div class="unitInner">
+        <div class="between">
+          <h2 id="unitHeading"></h2>
+          <button class="closeBtn" aria-label="关闭" data-action="closeDialog">×</button>
+        </div>
+        <div id="unitPanel"></div>
+      </div>
+    </dialog>
+    <dialog id="lightbox" aria-labelledby="photoTitle">
+      <div class="lightInner">
+        <div class="between">
+          <h2 id="photoTitle"></h2>
+          <button class="closeBtn" data-action="closeDialog" aria-label="关闭图片">×</button>
+        </div>
+        <div id="photoView"></div>
+        <p id="photoCaption"></p>
+        <div class="lightControls">
+          <button class="outline" data-action="navigatePhoto -1">上一张</button>
+          <span id="pageCount"></span>
+          <button class="outline copySwitch" id="adToggle" data-action="toggleCopy">叠加活动文案</button>
+          <button class="outline" data-action="navigatePhoto 1">下一张</button>
+        </div>
+      </div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+    <div id="printAll"></div>
+  </body>
+</html>
