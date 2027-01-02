@@ -2,7 +2,7 @@ import { $, url, toast } from './ui.js'
 import { chapterPath, position, library } from './library.js'
 import { initGallery, navigatePhoto, showPhoto, toggleCopy } from './gallery.js'
 import { catalogViews } from './pages/catalog.js'
-import { classroom, panel, getFile } from './pages/classroom.js'
+import { classroom, mountOutline, panel, getFile } from './pages/classroom.js'
 import { preparePrint } from './print.js'
 import { mountActivities } from './activities.js'
 
@@ -146,7 +146,18 @@ async function render() {
       content = bundle
       root.innerHTML = classroom(course, moduleIndex, chapterIndex, content)
       const m = course.modules[moduleIndex]
-      unmount = mountActivities(course, m, m.chapters[chapterIndex], content, store.exercises(course))
+      const removeOutline = mountOutline(course)
+      const removeActivities = mountActivities(
+        course,
+        m,
+        m.chapters[chapterIndex],
+        content,
+        store.exercises(course),
+      )
+      unmount = () => {
+        removeOutline()
+        removeActivities()
+      }
       store.remember(course, moduleIndex, chapterIndex)
     } catch (error) {
       if (token !== version) return
@@ -174,7 +185,7 @@ const actions = {
   adjacent: (d) => adjacent(+d),
   assignment: () => openChapter(moduleIndex, course.modules[moduleIndex].assignment),
   previousAssignment: () => openChapter(moduleIndex - 1, course.modules[moduleIndex - 1].assignment),
-  panel: (m) => panel(course, moduleIndex, chapterIndex, +m),
+  panel: () => panel(course, moduleIndex),
   getFile: (j) => getFile(course, moduleIndex, +j),
   printCourse: () => window.print(),
   closeDialog: () => document.querySelector('dialog[open]')?.close(),

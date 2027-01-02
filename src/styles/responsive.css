@@ -26,14 +26,6 @@
   .outcome p {
     font-size: 14px;
   }
-  .lessonSwitch {
-    font-size: 15px;
-    padding: 12px;
-    gap: 10px;
-  }
-  .lessonSwitch .art {
-    width: 51px;
-  }
   .courseCard {
     grid-template-columns: 34% 1fr;
   }
@@ -86,13 +78,6 @@
   }
   .links {
     gap: 32px;
-  }
-  .lessonSwitch .art {
-    display: none;
-  }
-  .lessonSwitch {
-    text-align: center;
-    justify-content: center;
   }
   .cardText {
     padding: 22px;
@@ -306,28 +291,6 @@
   .cardText {
     padding: 17px;
   }
-  .classroom {
-    padding-top: 16px;
-  }
-  .classTitle strong {
-    display: none;
-  }
-  .classTitle {
-    margin-bottom: 15px;
-  }
-  .lessonSwitcher {
-    gap: 7px;
-  }
-  .lessonSwitch {
-    font-size: 13px;
-    padding: 9px 4px;
-    border-radius: 9px;
-    line-height: 1.5;
-    text-wrap: balance;
-  }
-  .lessonSwitch small {
-    font-size: 12px;
-  }
   .readingBar {
     padding: 10px 0;
   }
@@ -412,9 +375,6 @@
   .lessonThumb {
     width: 48px;
     height: 56px;
-  }
-  .classroom .lessonSwitch b {
-    font-size: 12px;
   }
 }
 
