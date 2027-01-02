@@ -194,15 +194,6 @@ html:has(#courseDrawer[open]) {
 .lessonTools {
   flex: none;
 }
-.lessonTools .printLesson {
-  padding: 6px;
-  border-radius: 8px;
-  color: #605e58;
-}
-.lessonTools .printLesson:hover {
-  background: #f3efe9;
-  color: #bd430f;
-}
 #unitPanel {
   margin-top: 16px;
 }
@@ -246,9 +237,6 @@ html:has(#courseDrawer[open]) {
 @media (max-width: 355px) {
   .readingBar {
     gap: 3px;
-  }
-  .lessonTools .printLesson {
-    padding: 4px;
   }
 }
 .readingBar {
@@ -391,6 +379,8 @@ html:has(#courseDrawer[open]) {
 .workReview .unsaved {
   color: #575956;
 }
+.lessonPage > p > button.textbtn,
+.lessonPage > button.textbtn,
 .workReview button.textbtn {
   color: var(--accent);
   font-size: 14px;
@@ -420,7 +410,7 @@ html:has(#courseDrawer[open]) {
   }
 }
 @media (max-width: 415px) {
-  .lessonTools button:not(.printLesson) svg {
+  .lessonTools button svg {
     display: none;
   }
   #contentsBtn {
@@ -433,12 +423,6 @@ html:has(#courseDrawer[open]) {
     display: none;
   }
   #contentsBtn span {
-    display: none;
-  }
-}
-@media print {
-  #printAll .assignmentCall button,
-  #printAll .workReview button {
     display: none;
   }
 }

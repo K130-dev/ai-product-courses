@@ -125,18 +125,3 @@ export function mountAudit(el, { data, save, options }) {
   )
   show(samples.find((s) => !done(s)) || samples[0])
 }
-
-export function printAudit(el) {
-  const sources = [...el.querySelectorAll('a[download]')]
-  el.replaceChildren()
-  for (const [i, caption] of [
-    '鞋履、箱包、灯具，每行依次为基准图与 01–03。',
-    '陶瓷，按行从左至右为 D01–06 和 A01–06。',
-  ].entries()) {
-    const image = new Image()
-    image.src = sources[i].href
-    const p = document.createElement('p')
-    p.textContent = caption
-    el.append(p, image)
-  }
-}

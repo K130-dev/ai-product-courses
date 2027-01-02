@@ -20,8 +20,8 @@ function patch(path, modify) {
 }
 test('迁移后所有章节和材料可用，支持旧编号链接', (t) => {
   const [{ summary: c, bodies, copies }] = collect(fixture(t))
-  assert.equal(Object.keys(bodies).length, 22)
-  assert.equal(copies.length, 21)
+  assert.equal(Object.keys(bodies).length, 24)
+  assert.equal(copies.length, 23)
   assert.equal(c.modules.length, 4)
   assert.equal(chapterPath(c, 2, 3), 'learn/taobao-ai-images/merchant-activation/funnel')
   assert.deepEqual(position(c, '2', '3'), position(c, 'merchant-activation', 'funnel'))
@@ -90,19 +90,47 @@ test('产品导览从第 0 课开始，正式课沿用旧编号和章节位置',
     c.modules.map((m) => m.number),
     [0, 1, 2, 3],
   )
-  assert.deepEqual(position(c, '0', '2'), { lesson: 0, chapter: 1 })
+  assert.deepEqual(position(c, '0', '2'), { lesson: 0, chapter: 3 })
   assert.deepEqual(position(c, '1', '1'), { lesson: 1, chapter: 1 })
   assert.deepEqual(position(c, '3', '3'), { lesson: 3, chapter: 3 })
   const state = library({ getItem: () => null, setItem: () => {} })
   const first = state.record(c)
   first.joined = true
   assert.equal(state.record(c).lessonId, 'orientation')
-  assert.match(bodies['orientation/assignment'], /data-export-sheet/)
+  assert.deepEqual(position(c, '0', '2'), position(c, 'orientation', 'assignment'))
+  assert.equal(c.modules[0].title, '课前准备')
+  assert.match(bodies['orientation/background'], /万相营造/)
+  assert.match(bodies['orientation/background'], /PosterMaker/)
+  assert.match(bodies['orientation/role'], /KR1[\s\S]+13%[\s\S]+KR2[\s\S]+25%/)
+  assert.match(bodies['orientation/team'], /商品线商家综合体验运营[\s\S]+产品经理[\s\S]+研发/)
+  for (const file of ['channels.csv', 'operations.csv']) {
+    const shared = c.modules[0].files.filter((f) => f.path.endsWith('/' + file))
+    assert.equal(shared.length, 1)
+    assert.ok(c.modules[1].files.some((f) => f.path === shared[0].path))
+  }
+  const prep = bodies['orientation/assignment']
+  for (const id of ['weekly', 'channels', 'operations']) assert.ok(prep.includes('data-dataset="' + id + '"'))
+  assert.match(prep, /进入第 1 课前[\s\S]+计算底表[\s\S]+验收标准/)
+  assert.doesNotMatch(prep, /data-export-sheet|data-sheet|\d+:\d+/)
+  assert.doesNotMatch(JSON.stringify({ c, bodies }), /立项书|打印讲义|scopeM11|eventM11|ownersM11/)
   assert.match(bodies['project-review/experiment'], /data-dataset="retest"/)
   assert.match(bodies['project-review/final'], /20–30 分钟/)
   assert.doesNotMatch(JSON.stringify({ c, bodies }), /面试|简历|STAR|个人介绍稿/)
 })
-test('每课沿用上一阶段的交付记录并可导出当前决策', (t) => {
+test('课内材料按文件名定位，校验无效下载与旧链接', (t) => {
+  const dir = fixture(t)
+  const lesson = join(dir, 'taobao-ai-images/lessons/orientation/lesson.json')
+  patch(lesson, (u) => u.materials.reverse())
+  assert.match(collect(dir)[0].bodies['orientation/background'], /data-action="getFile 3"/)
+  patch(lesson, (u) => u.legacyChapterIds.push('missing'))
+  assert.throws(() => collect(dir), /旧链接指向未知章节/)
+  patch(lesson, (u) => {
+    u.legacyChapterIds.pop()
+    u.materials.pop()
+  })
+  assert.throws(() => collect(dir), /material:prototype.txt/)
+})
+test('正式课可回看前一阶段资料并导出当前决策', (t) => {
   const [{ summary: c, bodies }] = collect(fixture(t))
   for (const m of c.modules) {
     const first = m.chapters[0]
@@ -110,13 +138,14 @@ test('每课沿用上一阶段的交付记录并可导出当前决策', (t) => {
     if (m.number) {
       const intro = bodies[m.id + '/' + first.id]
       assert.match(intro, /回看第/)
-      assert.match(intro, /data-recall=/)
+      if (m.number > 1) assert.match(intro, /data-recall=/)
       assert.match(intro, /data-action="previousAssignment"/)
     }
     assert.equal(m.assignment, m.chapters.length - 1)
     const end = m.chapters[m.assignment]
     assert.doesNotMatch(end.title, /作业/)
     const body = bodies[m.id + '/' + end.id]
+    if (!m.number) continue
     assert.match(body, /本课总结/)
     assert.ok(body.indexOf('本课总结') < body.lastIndexOf('data-export-sheet'))
     assert.match(body, /data-export-sheet/)

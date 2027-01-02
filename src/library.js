@@ -7,7 +7,10 @@ export function position(course, lessonId, chapterId) {
   const unit = course.modules[lesson]
   const numeric = /^\d+$/.test(chapterId)
   if (numeric && Number(chapterId) < 1) return null
-  const chapter = find(unit?.chapters ?? [], chapterId) + (numeric ? (unit?.legacyChapterOffset ?? 0) : 0)
+  const legacyId = numeric && unit?.legacyChapterIds?.[Number(chapterId) - 1]
+  const chapter = legacyId
+    ? find(unit.chapters, legacyId)
+    : find(unit?.chapters ?? [], chapterId) + (numeric ? (unit?.legacyChapterOffset ?? 0) : 0)
   return course.modules[lesson]?.chapters[chapter] ? { lesson, chapter } : null
 }
 export function chapterPath(course, i, j) {

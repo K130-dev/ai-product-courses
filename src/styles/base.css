@@ -670,9 +670,6 @@ dialog label {
   width: max-content;
   font-size: 14px;
 }
-#printAll {
-  display: none;
-}
 @media (max-width: 1060px) {
   .wrap {
     width: 92%;
@@ -797,104 +794,6 @@ dialog label {
     padding: 21px;
   }
 }
-.printAnswer {
-  display: none;
-}
-@media print {
-  .printAnswer {
-    display: block;
-    margin-top: 10pt;
-  }
-  @page {
-    size: A4;
-    margin: 15mm;
-  }
-  body {
-    background: white;
-    font-size: 10.5pt;
-    color: #111;
-  }
-  body > *:not(#printAll) {
-    display: none !important;
-  }
-  #printAll {
-    display: block !important;
-  }
-  #printAll .lessonTop {
-    break-before: page;
-  }
-  #printAll .step {
-    border: none;
-    padding: 0;
-    margin: 16pt 0;
-  }
-  #printAll h2,
-  #printAll h3,
-  #printAll h4,
-  #printAll summary {
-    break-after: avoid;
-  }
-  #printAll button:not(.choice),
-  #printAll .foot,
-  #printAll .art,
-  #printAll .hideprint {
-    display: none;
-  }
-  #printAll .pane {
-    padding: 8pt;
-  }
-  #printAll details,
-  #printAll tr,
-  #printAll .citation,
-  #printAll .case {
-    break-inside: avoid;
-  }
-  #printAll details > div {
-    display: block !important;
-  }
-  #printAll textarea {
-    display: none;
-  }
-  #printAll .tablewrap {
-    overflow: visible;
-  }
-  #printAll table {
-    min-width: 0;
-  }
-  #printAll th,
-  #printAll td {
-    font-size: 10pt;
-    padding: 6pt;
-    min-width: 0;
-  }
-  #printAll .choice {
-    display: block;
-    padding: 3pt;
-  }
-  #printAll .exercise {
-    border: 1px solid #ddd;
-  }
-  #printAll a {
-    color: inherit;
-  }
-  #printAll .refs a:after {
-    content: ' ' attr(href);
-    font-size: 8pt;
-  }
-  #printAll p,
-  #printAll li,
-  #printAll details > div {
-    font-size: 10.5pt;
-  }
-  #printAll select {
-    appearance: none;
-    padding: 3px;
-  }
-  #printAll .exercise,
-  #printAll .citation {
-    break-inside: auto;
-  }
-}
 .step .case + p,
 .step .citation + p {
   margin-top: 14px;
@@ -942,27 +841,6 @@ dialog label {
   }
   .meta {
     font-size: 12px;
-  }
-}
-@media print {
-  #printAll .compare button {
-    display: block;
-    padding: 0;
-  }
-  #printAll .compare {
-    break-inside: avoid;
-  }
-  #printAll .scoreline {
-    break-inside: avoid;
-  }
-  #printAll .step h3 {
-    break-after: avoid;
-  }
-  #printAll .case {
-    break-inside: avoid;
-  }
-  #printAll .refs li {
-    break-inside: avoid;
   }
 }
 .lessonTop {
@@ -1290,42 +1168,5 @@ dialog label {
 @media (max-width: 365px) {
   .gallery figure {
     gap: 10px;
-  }
-}
-@media print {
-  #printAll .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    break-inside: avoid;
-    gap: 9pt;
-  }
-  #printAll .gallery figure {
-    display: block;
-  }
-  #printAll .gallery .zoom {
-    display: block !important;
-  }
-  #printAll .enlarge,
-  #printAll .adcopy {
-    display: none;
-  }
-  #printAll .gallery h4 {
-    font-size: 10pt;
-    display: flex;
-    flex-direction: row;
-  }
-  #printAll .gallery small {
-    font-size: 8pt;
-  }
-  #printAll .gallery figcaption p {
-    font-size: 9pt;
-  }
-  #printAll .galleryTools {
-    margin: 4pt 0;
-  }
-  #printAll .galleryTools:before {
-    content: 'AI 生成的教学示意图';
-  }
-  #printAll .galleryTools span {
-    display: none;
   }
 }

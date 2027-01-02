@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, basename, extname } from 'node:path'
 import { parse } from 'csv-parse/sync'
 import { marked } from 'marked'
@@ -32,7 +32,7 @@ function asset(dir, file) {
   return file
 }
 // Markdown and inline HTML are authored by the course owner. Do not compile user submissions.
-function chapterBody(unit, chapter, references, hasPreview, assets, datasets) {
+function chapterBody(unit, chapter, references, hasPreview, assets, datasets, files) {
   const file = join(unit, 'chapters', slug(chapter.id) + '.md')
   const raw = text(file).trim()
   if (!raw) throw Error(file + ' 没有正文')
@@ -44,8 +44,17 @@ function chapterBody(unit, chapter, references, hasPreview, assets, datasets) {
     .replace(/\{\{([^}]+)\}\}/g, (_, token) => {
       if (token === 'gallery' && hasPreview) return '<div data-gallery></div>'
       const [kind, key] = token.split(':')
-      if (kind === 'dataset' && Object.hasOwn(datasets, key))
+      if (kind === 'dataset' && Object.hasOwn(datasets, key)) {
+        // Share the original file in every lesson that uses this dataset.
+        const { name, path } = datasets[key]
+        if (!files.some((f) => f.path === path)) files.push({ name, path, ext: extname(path).slice(1) })
         return `<section class="dataset" data-dataset="${key}"></section>`
+      }
+      if (kind === 'material') {
+        const index = files.findIndex((f) => basename(f.path) === key)
+        if (index >= 0)
+          return `<button class="textbtn" data-action="getFile ${index}">下载${files[index].name}（${files[index].ext.toUpperCase()}）</button>`
+      }
       if (kind === 'shared') return text(join(assets, '..', 'activities', slug(key) + '.html'))
       if (kind === 'activity') return text(join(unit, 'activities', slug(key) + '.html'))
       if (kind === 'reference' && references[Number(key) - 1]) {
@@ -123,6 +132,11 @@ export function collect(base) {
         u.chapters?.map((ch) => ch.id),
         lessonFile + ' chapters',
       )
+      if (u.legacyChapterIds) {
+        unique(u.legacyChapterIds, lessonFile + ' legacyChapterIds')
+        for (const key of u.legacyChapterIds)
+          if (!u.chapters.some((ch) => ch.id === key)) throw Error(lessonFile + ' 旧链接指向未知章节 ' + key)
+      }
       if (u.icon) asset(assets, u.icon)
       const references = u.references ?? []
       for (const ref of references) {
@@ -150,6 +164,7 @@ export function collect(base) {
       return {
         id: lesson,
         number: start + index,
+        legacyChapterIds: u.legacyChapterIds,
         legacyChapterOffset: u.legacyChapterOffset ?? 0,
         assignment: u.chapters.findIndex((ch) => ch.assignment),
         title: u.title,
@@ -170,10 +185,10 @@ export function collect(base) {
           (meta.lessonGallery ?? meta.preview).length,
           assets,
           datasets,
+          m.files,
         )
       }
     }
-    const intro = join(dir, 'print-intro.html')
     const { lessons, ...properties } = meta
     courses.push({
       dir,
@@ -181,7 +196,6 @@ export function collect(base) {
       bodies,
       datasets,
       copies,
-      printIntro: existsSync(intro) ? text(intro) : '',
     })
   }
   if (!courses.length) throw Error('没有可发布的课程')

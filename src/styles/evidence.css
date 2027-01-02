@@ -206,21 +206,6 @@
     flex-basis: 100%;
   }
 }
-@media print {
-  #printAll .batch img {
-    max-width: 100%;
-    width: 145mm;
-    display: block;
-  }
-  #printAll .batch p {
-    break-after: avoid;
-  }
-  #printAll .batch,
-  #printAll .dataset {
-    padding: 6pt;
-    margin: 6pt 0;
-  }
-}
 .productWalk {
   margin: 20px 0;
   padding: 20px;
@@ -290,10 +275,5 @@
   }
   .walkPic span {
     display: none;
-  }
-}
-@media print {
-  .productWalk {
-    break-inside: avoid;
   }
 }

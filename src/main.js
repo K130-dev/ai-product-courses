@@ -3,7 +3,6 @@ import { chapterPath, position, library } from './library.js'
 import { initGallery, navigatePhoto, showPhoto, toggleCopy } from './gallery.js'
 import { catalogViews } from './pages/catalog.js'
 import { classroom, mountOutline, panel, getFile } from './pages/classroom.js'
-import { preparePrint } from './print.js'
 import { mountActivities } from './activities.js'
 
 const courses = window.catalogData
@@ -187,7 +186,6 @@ const actions = {
   previousAssignment: () => openChapter(moduleIndex - 1, course.modules[moduleIndex - 1].assignment),
   panel: () => panel(course, moduleIndex),
   getFile: (j) => getFile(course, moduleIndex, +j),
-  printCourse: () => window.print(),
   closeDialog: () => document.querySelector('dialog[open]')?.close(),
 }
 document.addEventListener('click', (e) => {
@@ -199,8 +197,6 @@ document.addEventListener('click', (e) => {
 $('unitDialog').addEventListener('click', (e) => {
   if (e.target === $('unitDialog')) $('unitDialog').close()
 })
-window.addEventListener('beforeprint', () => preparePrint(course, content))
-window.addEventListener('afterprint', () => $('printAll').replaceChildren())
 window.addEventListener('scroll', trackSection, { passive: true })
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 window.addEventListener('hashchange', render)

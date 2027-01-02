@@ -121,8 +121,7 @@ export function classroom(c, i, j, content) {
  <div class="readingPath"><button id="expandOutline" aria-controls="desktopOutline" aria-expanded="false" aria-label="展开课程目录" title="展开课程目录">${ic('sidebar')}展开目录</button><button data-action="go course/${c.id}" title="返回课程介绍">${c.name}</button>${ic('next')}<span>第 ${m.number} 课</span></div>
  <div class="lessonTools">
  ${assignment ? `<button id="assignmentBtn" data-action="assignment" ${j === m.assignment ? 'aria-current="page"' : ''}>${ic('note')}${assignment.type}</button>` : ''}
- <button id="filesBtn" data-action="panel" aria-haspopup="dialog">${ic('folder')} 本课材料</button>
- <button class="printLesson" data-action="printCourse" aria-label="打印讲义" title="打印讲义">${ic('print')}</button></div></div>
+ <button id="filesBtn" data-action="panel" aria-haspopup="dialog">${ic('folder')} 本课材料</button></div></div>
  <article class="step course${m.number % 4} lessonPage">
  <h3><span class="num">${m.number}.${j + 1}</span>${s.title}</h3>${lessonBody(c, i, j, content)}
  <div class="between bottomNav"><button class="outline" data-action="adjacent -1">${ic('prev')} ${j ? '上一章' : i ? '上一课' : '课程介绍'}</button>

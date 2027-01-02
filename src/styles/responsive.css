@@ -394,30 +394,3 @@
     text-wrap: pretty;
   }
 }
-@media print {
-  #printAll details:has(.gallery) {
-    display: none;
-  }
-  #printAll .jumpNav,
-  #printAll .showcase {
-    display: none;
-  }
-  #printAll .infoGrid {
-    display: block;
-  }
-  #printAll .heroPic {
-    display: none;
-  }
-  #printAll .lead {
-    width: 100%;
-  }
-  #printAll .heroFlex {
-    min-height: 0;
-  }
-  #printAll .chapterRow {
-    display: flex !important;
-  }
-  #printAll .syllabusItem {
-    break-inside: avoid;
-  }
-}

@@ -5,7 +5,6 @@ const icons = {
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   down: 'M12 3v17m-6-6 6 6 6-6',
   note: 'M20 13v6q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h7M9 15l1-4L19 2l3 3-9 9z',
-  print: 'M6 8V3h12v5M6 17H2v-7q0-2 2-2h16q2 0 2 2v7h-4M6 14h12v8H6zM17 11h1',
   grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   clip: 'M9 5H5v17h14V5h-4M9 3h6v4H9zM8 12h8M8 16h6',
   pic: 'M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M3 17l5-5 4 4 5-6 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',

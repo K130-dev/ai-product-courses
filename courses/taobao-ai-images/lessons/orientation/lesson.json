@@ -1,21 +1,40 @@
 {
-  "title": "产品与经营现状",
-  "goal": "先体验已上线的 AI 商品图，再从四周运营报表确认使用率下滑发生在哪里。",
+  "title": "课前准备",
+  "goal": "接手一个使用率连续下滑的产品，读懂原型、岗位 OKR 和团队分工，用周报与入口明细准备第一次诊断会。",
   "icon": "orientation.svg",
+  "legacyChapterIds": ["background", "assignment"],
   "chapters": [
     {
       "id": "background",
-      "title": "产品导览 · 商家如何用 AI 商品图完成上新",
+      "title": "项目介绍 · 产品导览与原型阅读",
       "type": "产品体验"
     },
     {
+      "id": "role",
+      "title": "你的角色 · AI 商品图产品运营与岗位 OKR",
+      "type": "岗位目标"
+    },
+    {
+      "id": "team",
+      "title": "团队分工 · R&R 与跨团队交接",
+      "type": "协作机制"
+    },
+    {
       "id": "assignment",
-      "title": "复盘旧版使用率与双 11 目标",
-      "type": "立项书",
+      "title": "课前资料 · 首次诊断会的交付与验收标准",
+      "type": "课前任务",
       "assignment": true
     }
   ],
   "materials": [
+    {
+      "name": "产品原型导读 · 从商品底图到店铺发布",
+      "file": "prototype.txt"
+    },
+    {
+      "name": "双 11 产品运营任务书",
+      "file": "charter.txt"
+    },
     {
       "name": "旧版运营历史周报 · 模拟",
       "file": "weekly.csv",
@@ -25,9 +44,25 @@
       }
     },
     {
-      "name": "双 11 产品运营任务书",
-      "file": "charter.txt"
+      "name": "首次诊断会 · 预读与计算底表模板",
+      "file": "prework-template.txt"
     }
   ],
-  "references": []
+  "references": [
+    {
+      "name": "阿里妈妈 · 万相营造",
+      "url": "https://agi.taobao.com/",
+      "description": "同类商家创意工具的产品入口，可能需要登录。课内提供独立导读。"
+    },
+    {
+      "name": "PosterMaker · 电商海报生成示例",
+      "url": "https://github.com/alimama-creative/PosterMaker#readme",
+      "description": "阿里妈妈创意团队公开研究。先看首页样图，再对照主体、场景和文字排版。"
+    },
+    {
+      "name": "护肤品示例的输入参数",
+      "url": "https://github.com/alimama-creative/PosterMaker/blob/2217f8baebd4aec0bdebae18295b51457b513906/inference.py#L139-L151",
+      "description": "查看示例里的商品图、主体蒙版、场景描述与文案位置。无需运行代码。"
+    }
+  ]
 }
