@@ -12,7 +12,7 @@ function outline(c, i, j) {
     <div class="outlineHeader between">
       <h2>课程目录</h2>
       <button type="button" id="toggleUnits">${expanded.size === c.modules.length ? '全部收起' : '全部展开'}</button>
-      <button type="button" id="collapseOutline" aria-controls="desktopOutline" aria-expanded="true" aria-label="收起课程目录" title="收起课程目录">${ic('sidebar')}</button>
+      <button type="button" id="collapseOutline" aria-controls="desktopOutline" aria-expanded="true" aria-label="收起课程目录" title="收起课程目录">${ic('sidebar')}<span>收起目录</span></button>
       <button type="button" class="drawerClose" data-action="closeDialog" aria-label="关闭课程目录">${ic('close')}</button>
     </div>
     <div id="unitList">

@@ -574,6 +574,11 @@ html:has(#courseDrawer[open]) {
 #desktopOutline {
   container-type: inline-size;
 }
+@container (max-width: 309px) {
+  #collapseOutline span {
+    display: none;
+  }
+}
 @container (max-width: 290px) {
   #unitList {
     padding-inline: 10px;

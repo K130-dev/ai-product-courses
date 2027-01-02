@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { collect } from './content.mjs'
 
+const version = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 10)
 const root = fileURLToPath(new URL('../', import.meta.url))
 const pages = process.argv.includes('--pages')
 const outputDir = pages ? 'docs' : 'dist'
@@ -27,8 +28,7 @@ for (const c of courses) {
  })`
   const res = await build({ ...bundle, stdin: { contents: entry, resolveDir: c.dir } })
   c.output = res.outputFiles[0].contents
-  const hash = createHash('sha256').update(c.output).digest('hex').slice(0, 10)
-  c.summary.bundle = 'content-' + hash + '.js'
+  c.summary.bundle = 'content-' + version(c.output) + '.js'
   console.log(
     c.summary.name +
       ' · ' +
@@ -58,15 +58,17 @@ if (!process.argv.includes('--check')) {
     }
     writeFileSync(join(out, c.summary.bundle), c.output)
   }
-  writeFileSync(
-    join(site, 'catalog.js'),
-    'window.catalogData=' + JSON.stringify(courses.map((c) => c.summary)) + ';',
-  )
-  writeFileSync(join(site, 'app.js'), app.outputFiles[0].contents)
-  writeFileSync(join(site, 'site.css'), css.outputFiles[0].contents)
-  writeFileSync(
-    join(site, 'index.html'),
-    readFileSync(join(root, 'index.html'), 'utf8').replaceAll('./dist/', './'),
-  )
-  console.log(`静态网站已生成到 ${outputDir}/`)
+  // Change asset URLs with the bytes, even if the HTML template is unchanged.
+  const assets = {
+    'catalog.js': 'window.catalogData=' + JSON.stringify(courses.map((c) => c.summary)) + ';',
+    'app.js': app.outputFiles[0].contents,
+    'site.css': css.outputFiles[0].contents,
+  }
+  let html = readFileSync(join(root, 'index.html'), 'utf8').replaceAll('./dist/', './')
+  for (const [name, bytes] of Object.entries(assets)) {
+    writeFileSync(join(site, name), bytes)
+    html = html.replaceAll(`"./${name}"`, `"./${name}?v=${version(bytes)}"`)
+  }
+  writeFileSync(join(site, 'index.html'), html)
+  console.log(`静态网站已生成到 ${outputDir}/ · index.html?v=${version(html)}`)
 }
