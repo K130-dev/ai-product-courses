@@ -1,7 +1,22 @@
-请说出一项保留不变的商品特征和一次具体修改。把操作中最费解的一步带到下一课，作为设计新手指南的起点。
+### 本课总结
 
-<div class="case"><h4>课后提交 · 两张场景图与修改记录</h4><p>两张最终场景图（早餐详情、办公室活动），其中一张的修改前后对比，以及一份操作记录。记录写清输入、问题、修改动作和验收结果。原图附在对比页，方便核对。</p></div>
+本课把商家留言拆成了图片用途、商品特征和验收要求。早餐详情图要看清商品，办公室活动图还要给标题留白。选图时先排除商品失真和虚构赠品，再检查构图。修改时保留前后版本，才能判断问题是否解决。
 
+<details class="answer"><summary>回看本课作业评分标准</summary><div>
 {{activity:delivery}}
+</div></details>
 
-<details class="teacher"><summary>讲师提示与追问</summary><div>商品失真时即使其他项分数高，也应退回重做。下一课先取一张存在争议的作品匿名评审，提前征得学生同意。</div></details>
+### 课后作业 · 第 2 课前完成
+
+1. **完成两张图。** 交付早餐桌详情图和办公室下午茶活动图，附上商品原图。
+2. **完成一轮优化。** 任选一张图，标出具体问题，只调整一个因素。保留修改前后两版，写清验收结果。
+3. **记录一个操作难点。** 写下最容易做错的一步，下一课用它设计新手指南。
+
+<div class="exercise" data-sheet><h4>我的出图作业单</h4>
+<label>原图与两张成图的文件名或链接<textarea data-field="sceneFiles" placeholder="原图 / 早餐详情图 / 办公室活动图"></textarea></label>
+<label>首轮操作记录<textarea data-field="run" placeholder="工具、模式、输入描述与生成结果"></textarea></label>
+<label>修改前后与验收结果<textarea data-field="revision" placeholder="问题出在哪里？只改了什么？复查结果如何？"></textarea></label>
+<label>操作难点<textarea data-field="imageBlocker" placeholder="如果让第一次用工具的商家来做，哪一步最容易出错？"></textarea></label>
+<button class="outline" data-export-sheet="第1课商品图作业单">下载出图作业单</button></div>
+
+**下次带来**　原图、两张成图、修改前后对比和作业单。请把图片与文字记录一起保存，第 2 课开场要用这些作品做匿名评图。

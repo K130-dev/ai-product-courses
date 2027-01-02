@@ -4,6 +4,11 @@
   "icon": "project-review.svg",
   "chapters": [
     {
+      "id": "opening",
+      "title": "本课介绍 · 从试用反馈到项目交付",
+      "type": "导入"
+    },
+    {
       "id": "case",
       "title": "从试用记录中找出关键问题",
       "type": "案例"
@@ -25,8 +30,9 @@
     },
     {
       "id": "final",
-      "title": "完成一页项目总结",
-      "type": "总结"
+      "title": "本课总结与结课作业",
+      "type": "结课作业",
+      "assignment": true
     }
   ],
   "materials": [
@@ -70,5 +76,6 @@
       "url": "https://github.com/18F/methods/blob/main/_methods/usability-testing.md",
       "description": "准备任务、征得同意、观察操作、鼓励说出想法并整理发现。"
     }
-  ]
+  ],
+  "legacyChapterOffset": 1
 }

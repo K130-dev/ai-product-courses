@@ -4,7 +4,10 @@ export function position(course, lessonId, chapterId) {
   const lesson = /^\d+$/.test(lessonId)
     ? course.modules.findIndex((unit) => unit.number === Number(lessonId))
     : find(course.modules, lessonId)
-  const chapter = find(course.modules[lesson]?.chapters ?? [], chapterId)
+  const unit = course.modules[lesson]
+  const numeric = /^\d+$/.test(chapterId)
+  if (numeric && Number(chapterId) < 1) return null
+  const chapter = find(unit?.chapters ?? [], chapterId) + (numeric ? (unit?.legacyChapterOffset ?? 0) : 0)
   return course.modules[lesson]?.chapters[chapter] ? { lesson, chapter } : null
 }
 export function chapterPath(course, i, j) {
@@ -40,7 +43,13 @@ export function library(storage, notify) {
     // Legacy records counted only the regular lessons, starting at index 0.
     const lesson = r.lessonId ?? (r.joined ? r.lesson + 1 : c.modules[0].id)
     const chapter = r.chapterId ?? (r.chapter ?? 0) + 1
-    const current = position(c, lesson, chapter) ?? position(c, lesson, 1)
+    const current =
+      position(c, lesson, chapter) ??
+      position(
+        c,
+        lesson,
+        c.modules.find((m) => m.id === lesson || m.number === Number(lesson))?.chapters[0].id,
+      )
     const { lesson: i, chapter: j } = current ?? { lesson: 0, chapter: 0 }
     Object.assign(r, {
       lesson: i,

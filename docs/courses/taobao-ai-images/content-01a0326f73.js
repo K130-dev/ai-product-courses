@@ -1,34 +1,37 @@
-(()=>{var m=Object.defineProperty;var b=(e,l)=>{for(var i in l)m(e,i,{get:l[i],enumerable:!0})};var p={};b(p,{mount:()=>C});var f={rules:"保留原图中唯一一只奶油白马克杯，保持杯型、单个弧形把手、正面橙色笑脸花和原始视角。",scenes:["早餐桌，浅木桌面，远处一小片虚化面包。杯子居中，完整展示杯底和把手。","办公室下午茶，背景有虚化的键盘。杯子位于画面右侧，左侧三分之一留白。"],lights:["柔和窗光从左侧照入，杯底有自然接触阴影。","阴天漫射光，保留杯身奶油白色和桌面接触阴影。"],restrict:"只替换环境，不新增杯子、杯碟、勺子、商标或文字。"};var{rules:u,lights:x,scenes:g,restrict:w}=f,r=e=>document.getElementById(e),k=(e,l)=>[u,g[e],x[l],w].join("");function M(e,l){e.parentNode.querySelectorAll("button").forEach(i=>{i.classList.remove("wrong","right"),i.setAttribute("aria-pressed",i===e)}),e.classList.add(l===1?"right":"wrong"),e.parentNode.nextElementSibling.textContent=["再看正面。两朵花改变了实际商品图案。请找只有一朵笑脸花的版本。","选对了。单杯、单把手、单朵花，没有额外配件。早餐食物退到后景，不抢主体。","留意杯底。多出的配套托碟容易被理解为随杯赠送，商家只卖一只杯子。"][l]}async function Q(e){let l=r("promptText").textContent;try{await navigator.clipboard.writeText(l),e("已复制场景描述")}catch{let i=document.createRange();i.selectNodeContents(r("promptText"));let n=getSelection();n.removeAllRanges(),n.addRange(i);try{if(document.execCommand("copy"))return e("已复制场景描述")}catch{}e("已选中描述，请手动复制")}}var v=e=>document.querySelector('#content [data-save="'+e+'"]');function A(e,l){[100,60,45,27].forEach((i,n)=>{v("funnel"+n).value=i,e["funnel"+n]=String(i)}),l(),c()}function c(){let e=r("chart"),l=["看到邀请","开始作图","完成生成","独立保存合格图"],i=l.map((t,a)=>v("funnel"+a).value),n=i.map(Number);if(i.includes("")||n.some((t,a)=>t<0||t>1e7||!Number.isInteger(t)||a>0&&t>n[a-1])){e.textContent="请填写 0 到 1000 万之间的整数，后一步人数不能多于前一步。";return}let o=(t,a)=>a?Number((t/a*100).toFixed(1))+"%":"无分母",d=n.slice(1).map((t,a)=>n[a]-t),s=Math.max(...d);e.innerHTML=n.map((t,a)=>`<div class="bar"><i style="width:${n[0]?t/n[0]*100:0}%"></i><span>${l[a]}</span><b>${t} 人 · ${o(t,n[0])}</b></div>`).join("")+`<p><b>使用率 ${o(n[1],n[0])}　任务完成率 ${o(n[3],n[1])}　整体激活率 ${o(n[3],n[0])}</b></p><p>${s?"人数减少最多的步骤为 "+d.map((t,a)=>t===s?l[a]+" → "+l[a+1]:"").filter(Boolean).join("、")+"，减少 "+s+" 人。":"各环节人数相同。"} 条形长度按看到邀请的人数计算。</p>`}function h(){r("promptText").textContent=k(r("scene").value,r("light").value)}function C({root:e,options:l,data:i,save:n,toast:o,updateGrade:d}){r("scene")&&h(),r("quality")&&d(r("quality"),!0),r("chart")&&c(),e.addEventListener("input",s=>{let t=s.target;t.closest("#quality")&&d(r("quality"),!0),t.dataset.save?.startsWith("funnel")&&c(),(t===r("scene")||t===r("light"))&&h()},l),e.addEventListener("click",s=>{let t=s.target.closest("button");if(!t)return;let a=t.dataset;"cup"in a&&M(t,Number(a.cup)),"copyPrompt"in a&&Q(o),"resetFunnel"in a&&A(i,n),"exportSheet"in a&&_(t,i)},l)}function _(e,l){let i=e.dataset.exportSheet,n=[i];for(let s of e.closest("[data-sheet]").querySelectorAll("[data-save],[data-field]")){let t=l[s.dataset.save||s.dataset.field],a=s.closest("label").textContent.trim();n.push(s.type==="checkbox"?(t?"☑ ":"□ ")+a:a+`
+(()=>{var b=Object.defineProperty;var m=(e,l)=>{for(var i in l)b(e,i,{get:l[i],enumerable:!0})};var p={};m(p,{mount:()=>C});var h={rules:"保留原图中唯一一只奶油白马克杯，保持杯型、单个弧形把手、正面橙色笑脸花和原始视角。",scenes:["早餐桌，浅木桌面，远处一小片虚化面包。杯子居中，完整展示杯底和把手。","办公室下午茶，背景有虚化的键盘。杯子位于画面右侧，左侧三分之一留白。"],lights:["柔和窗光从左侧照入，杯底有自然接触阴影。","阴天漫射光，保留杯身奶油白色和桌面接触阴影。"],restrict:"只替换环境，不新增杯子、杯碟、勺子、商标或文字。"};var{rules:y,lights:x,scenes:g,restrict:w}=h,r=e=>document.getElementById(e),k=(e,l)=>[y,g[e],x[l],w].join("");function M(e,l){e.parentNode.querySelectorAll("button").forEach(i=>{i.classList.remove("wrong","right"),i.setAttribute("aria-pressed",i===e)}),e.classList.add(l===1?"right":"wrong"),e.parentNode.nextElementSibling.textContent=["再看正面。两朵花改变了实际商品图案。请找只有一朵笑脸花的版本。","选对了。单杯、单把手、单朵花，没有额外配件。早餐食物退到后景，不抢主体。","留意杯底。多出的配套托碟容易被理解为随杯赠送，商家只卖一只杯子。"][l]}async function Q(e){let l=r("promptText").textContent;try{await navigator.clipboard.writeText(l),e("已复制场景描述")}catch{let i=document.createRange();i.selectNodeContents(r("promptText"));let n=getSelection();n.removeAllRanges(),n.addRange(i);try{if(document.execCommand("copy"))return e("已复制场景描述")}catch{}e("已选中描述，请手动复制")}}var v=e=>document.querySelector('#content [data-save="'+e+'"]');function A(e,l){[100,60,45,27].forEach((i,n)=>{v("funnel"+n).value=i,e["funnel"+n]=String(i)}),l(),c()}function c(){let e=r("chart"),l=["看到邀请","开始作图","完成生成","独立保存合格图"],i=l.map((t,a)=>v("funnel"+a).value),n=i.map(Number);if(i.includes("")||n.some((t,a)=>t<0||t>1e7||!Number.isInteger(t)||a>0&&t>n[a-1])){e.textContent="请填写 0 到 1000 万之间的整数，后一步人数不能多于前一步。";return}let o=(t,a)=>a?Number((t/a*100).toFixed(1))+"%":"无分母",d=n.slice(1).map((t,a)=>n[a]-t),s=Math.max(...d);e.innerHTML=n.map((t,a)=>`<div class="bar"><i style="width:${n[0]?t/n[0]*100:0}%"></i><span>${l[a]}</span><b>${t} 人 · ${o(t,n[0])}</b></div>`).join("")+`<p><b>使用率 ${o(n[1],n[0])}　任务完成率 ${o(n[3],n[1])}　整体激活率 ${o(n[3],n[0])}</b></p><p>${s?"人数减少最多的步骤为 "+d.map((t,a)=>t===s?l[a]+" → "+l[a+1]:"").filter(Boolean).join("、")+"，减少 "+s+" 人。":"各环节人数相同。"} 条形长度按看到邀请的人数计算。</p>`}function f(){r("promptText").textContent=k(r("scene").value,r("light").value)}function C({root:e,options:l,data:i,save:n,toast:o,updateGrade:d}){r("scene")&&f(),r("quality")&&d(r("quality"),!0),r("chart")&&c(),e.addEventListener("input",s=>{let t=s.target;t.closest("#quality")&&d(r("quality"),!0),t.dataset.save?.startsWith("funnel")&&c(),(t===r("scene")||t===r("light"))&&f()},l),e.addEventListener("click",s=>{let t=s.target.closest("button");if(!t)return;let a=t.dataset;"cup"in a&&M(t,Number(a.cup)),"copyPrompt"in a&&Q(o),"resetFunnel"in a&&A(i,n),"exportSheet"in a&&_(t,i)},l)}function _(e,l){let i=e.dataset.exportSheet,n=[i];for(let s of e.closest("[data-sheet]").querySelectorAll("[data-save],[data-field]")){let t=l[s.dataset.save||s.dataset.field],a=s.closest("label").textContent.trim();n.push(s.type==="checkbox"?(t?"☑ ":"□ ")+a:a+`
 `+(t||"（未填写）"))}let o=new Blob(["\uFEFF",n.join(`
 
-`)],{type:"text/plain;charset=utf-8"}),d=document.createElement("a");d.href=URL.createObjectURL(o),d.download=i+".txt",d.click(),setTimeout(()=>URL.revokeObjectURL(d.href),1e4)}window.courseContent.set("taobao-ai-images",{bodies:{"orientation/background":`<p>双 11 前，一家淘宝店要给十几款新品配图。每款都重拍，时间和预算都不够。店主试过 AI 换景，却发现有的图改了花纹，有的图凭空多出配件。图生成了，店主还是不敢用。</p>
-<p><strong>你的角色</strong>是平台侧的 AI 产品运营。课堂以阿里妈妈「万相营造」为产品原型，模拟一次新商家试用活动。衡量活动效果时，要看有多少商家能在无人提示下保存第一张合格图。店铺和任务均为教学模拟。</p>
+`)],{type:"text/plain;charset=utf-8"}),d=document.createElement("a");d.href=URL.createObjectURL(o),d.download=i+".txt",d.click(),setTimeout(()=>URL.revokeObjectURL(d.href),1e4)}window.courseContent.set("taobao-ai-images",{bodies:{"orientation/background":`<p>双 11 是淘宝每年重要的促销活动。活动开始前，参加活动的商家要把新品放上货架，还要在店铺活动页展示主推商品。为这些位置提前准备商品图片，就是这次项目里的<strong>双 11 备图</strong>。</p>
+<p><strong>本课任务</strong>是弄清商家需要哪两种图、平台能提供什么帮助，再为第 1 课选好参考图。课前约 15 分钟，不计入正式课时。</p>
+<h3>商家要准备哪些图？</h3>
+<div class="placementExamples">
+<div><button class="zoom" data-action="showPhoto 1" aria-label="放大早餐桌详情图"><span class="photo crop crop1"><img src="{{assets}}gallery.png" alt="早餐桌上的陶瓷杯，正面图案完整可见"></span></button><div><h4>商品详情页 · 场景图</h4><p>买家点进商品后，想看清款式和使用效果。用早餐桌展示杯子，保留完整的杯口、把手和花纹。</p></div></div>
+<div><button class="zoom" data-action="showPhoto 2" aria-label="放大办公室活动图"><span class="photo crop crop2"><img src="{{assets}}gallery.png" alt="杯子放在办公桌右侧，左侧留出活动标题的位置"></span></button><div><h4>店铺活动页 · 活动图</h4><p>买家浏览活动时，需要同时看见商品和活动信息。把杯子放在办公桌右侧，左侧留给双 11 标题。</p></div></div>
+</div>
 <div class="sourceProduct">
 <button class="zoom" data-action="showPhoto 0" aria-label="放大查看陶瓷店原图"><span class="photo crop crop0"><img src="{{assets}}gallery.png" alt="单只奶油白陶瓷杯，右侧一个把手，正面一朵橙色笑脸花"></span></button>
-<div><h4>试点商家 · 陶瓷店</h4><p>店里只卖单杯，不送托碟。店主需要一张早餐桌详情图和一张办公室下午茶活动图，活动图要能放两行字。</p><p>放大原图，先找出即使换了背景也不能变的细节。下一章会用到你的观察。</p><small>AI 教学示意图 · 点击原图可放大</small></div>
+<div><h4>试点商家 · 陶瓷店</h4><p>店里只卖单杯，不送托碟。店主需要一张早餐桌详情图和一张办公室下午茶活动图，活动图要能放两行字。</p><p>放大原图，先找出即使换了背景也不能变的细节。把它们写进课前作业单。</p><small>AI 教学示意图 · 点击原图可放大</small></div>
 </div>
-<p><strong>项目怎么做？</strong> 先交付两张不同用途的场景图，再把操作整理成其他商家能用的指南。最后观察试用、修改指南、复测关键步骤，决定下一批商家是否可以开始试用。</p>
-<details class="answer"><summary>行业参考 · 为什么要把商品和场景分开看？</summary><div>阿里妈妈团队的 PosterMaker 公开示例分别提供商品主体、背景和文字位置。看参考图时也可以分开记录这三件事。你可以借用照片的光线和布局，商品的外形与配件仍以商家原图为准。<a href="https://github.com/alimama-creative/PosterMaker/blob/main/inference.py#L139-L151" target="_blank" rel="noopener noreferrer">PosterMaker · 护肤品海报示例 ↗</a></div></details>`,"orientation/assignment":`<p><strong>第 1 课前完成，约 15 分钟，不计入正式课时。</strong> 准备一款可以导入图片、保留主体并替换背景的 AI 工具。找到导入和保存入口即可，正式出图留到课堂。</p>
-<p>准备两张不同的场景参考图，可以用自己的照片或记录公开页面链接。各写一句用途说明，指出想借用的构图或光线。上课时带上两张图和作业单。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>参考图</th>
-<th>选图时看什么</th>
-<th>用途说明示例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>早餐桌 · 详情页</td>
-<td>主体清楚，桌面和光线自然</td>
-<td>借用窗边侧光，让买家看清杯身图案。</td>
-</tr>
-<tr>
-<td>办公室 · 活动页</td>
-<td>桌面有办公线索，标题区干净</td>
-<td>借用右侧构图，把左侧空出来放双 11 标题。</td>
-</tr>
-</tbody></table></div>
+<h3>商家遇到了什么困难？</h3>
+<p>赶在同一天上新的商品多，每款都重新搭景拍摄，预算和时间很快就会用完。AI 可以替换背景，但也可能改动花纹或多画配件。商家需要一套能快速判断图片是否可用的方法。</p>
+<h3>你在项目里负责什么？</h3>
+<p>你将模拟淘宝平台侧的 AI 产品运营，以阿里妈妈「万相营造」为产品原型，组织一次新商家试用。先帮陶瓷店做出两张图，再把步骤写成指南，交给其他品类的商家试用。团队关心的是，商家能否在无人提示的情况下独立保存一张合格图。店铺和任务均为教学模拟。</p>
+<details class="answer"><summary>行业参考 · 为什么要把商品和场景分开看？</summary><div>阿里妈妈团队的 PosterMaker 公开示例分别提供商品主体、背景和文字位置。看参考图时也可以分开记录这三件事。你可以借用照片的光线和布局，商品的外形与配件仍以商家原图为准。<a href="https://github.com/alimama-creative/PosterMaker/blob/main/inference.py#L139-L151" target="_blank" rel="noopener noreferrer">PosterMaker · 护肤品海报示例 ↗</a></div></details>
+<div class="assignmentCall"><h4>课前作业 · 第 1 课前完成</h4><p>确认 AI 工具可用，查看商品原图。收集早餐桌和办公室下午茶参考图各一张，每张写一句用途说明。</p><button class="primary" data-action="assignment">填写课前作业</button></div>`,"orientation/assignment":`<h3>本课总结</h3>
+<p>双 11 备图要先确定图片放在哪里。详情图帮助买家看清商品，活动图还要让标题有地方放。换景时，商品本身的外形、图案和售卖件数都以商家原图为准。</p>
+<h3>课前作业 · 第 1 课前完成</h3>
+<p>用约 15 分钟完成以下三项准备，带着作业单和两张参考图上课。</p>
+<ol>
+<li><strong>准备工具。</strong> 打开一款能保留主体、替换背景的 AI 作图工具，确认能导入和保存图片。正式出图留到课堂。</li>
+<li><strong>查看原图。</strong> 点击下方原图放大，写出至少两处换景时不能改变的特征。</li>
+<li><strong>选两张参考图。</strong> 早餐桌和办公室下午茶各找一张。记录图片文件名或来源链接，分别用一句话说明图片用途，以及想借用的构图或光线。</li>
+</ol>
+<details class="answer"><summary>查看陶瓷店的商品原图</summary><div class="sourceProduct"><button class="zoom" data-action="showPhoto 0" aria-label="放大商品原图"><span class="photo crop crop0"><img src="{{assets}}gallery.png" alt="陶瓷店单杯白底图"></span></button><p>逐项看杯口、把手、花纹和件数。店主只售单杯，不附赠托碟。</p></div></details>
+<p><strong>用途说明示例</strong></p>
+<ul>
+<li>早餐桌详情图选用窗边侧光，方便买家看清杯身图案。</li>
+<li>办公室活动图借用右侧构图，左侧可以放两行双 11 标题。</li>
+</ul>
 <div class="exercise" data-sheet>
   <h4>我的课前作业单</h4>
   <label class="check"><input type="checkbox" data-save="toolReady" />已找到导入商品、替换背景和保存图片的入口</label>
@@ -39,7 +42,19 @@
   <button type="button" class="outline" data-export-sheet="双11课前作业单">下载我的作业单</button>
 </div>
 
-<details class="teacher"><summary>讲师提示与追问</summary><div>检查工具能否打开、商品特征是否准确、两张参考图是否分别对应详情页与活动页。请学生指着活动图说出标题放在哪里。若只能说“好看”，再追问一个能迁移到这款商品的具体细节。</div></details>`,"product-images/brief":`<p>拿出第 0 课选好的参考图，指出你要借用的构图或光线。再看陶瓷店的试点委托。记下哪些判断可以教给其他店主，哪些只适用于这款商品。</p>
+<details class="teacher"><summary>讲师提示与追问</summary><div>检查工具能否打开、商品特征是否准确、两张参考图是否分别对应详情页与活动页。请学生指着活动图说出标题放在哪里。若只能说“好看”，再追问一个能迁移到这款商品的具体细节。</div></details>
+<p><strong>带到第 1 课</strong>　打开两张参考图，指出哪张适合详情页、哪张适合活动页，并指给同伴看标题可以放在哪里。</p>
+`,"product-images/opening":`<p>本课要帮陶瓷店把两种投放需求变成两张商品图。先用课前选的参考图确定构图，再读商家委托、写场景描述、生成候选图，最后选一张做修改。下课时要能说清楚，哪些商品细节不能动、这一版还差在哪里。</p>
+<h3>回看第 0 课的课前作业</h3>
+<p>拿出早餐桌和办公室两张参考图，和商家白底图放在一起。请同伴先猜哪张适合详情页、哪张适合活动页，再听你的选择理由。</p>
+<div class="workReview"><h4>我的课前作业</h4>
+<dl><dt>商品原图</dt><dd data-recall="productNotes">说出两处换背景时要保留的特征。</dd><dt>早餐桌</dt><dd data-recall="breakfastRef">指一指光线从哪边来、主体在哪里。</dd><dt>办公室</dt><dd data-recall="officeRef">用手比出两行标题需要的空白区域。</dd></dl>
+<button class="textbtn" data-action="previousAssignment">查看或补填课前作业 →</button></div>
+<h3>用参考图做第一个取舍</h3>
+<p>如果早餐图里有成套杯碟，而商家只卖单杯，哪些元素可以借用？哪些必须去掉？</p>
+<details class="answer"><summary>示范判断</summary><div>可以借用窗光、木桌和背景虚化。托碟容易让人以为商品是套装，生成时要明确排除。先圈出能借用的环境元素，再核对商家原图。</div></details>
+<p>带着这两个判断去读店主留言。把你从参考图里得到的想法和商家明确提出的要求分开记录。</p>
+`,"product-images/brief":`<p>对照刚才选定的构图，读一遍店主的留言。记下哪些判断可以教给其他店主，哪些只适用于这款商品。</p>
 <div class="brief"><p>“双 11 要上新，手里只有一张白底图。想要一张放在早餐桌上的详情图，再来一张办公室下午茶活动图，给文案留点地方。想让人一眼看出是我的杯子，别让人以为还送碟子。”</p>
 <div data-gallery></div>
 </div>
@@ -292,8 +307,9 @@
 <div class="case"><h4>店主反馈 · 模拟</h4><p>“早餐图可以。办公室那张杯子没问题，但我把标题放上去，字就压住了花朵。”</p></div>
 <div class="exercise"><h4>把反馈改成下一轮操作</h4><label>问题 → 改动 → 验收<textarea data-field="revision" placeholder="保留什么？只改什么？怎样证明已经解决？"></textarea></label></div>
 <details class="answer"><summary>示范一条修改记录</summary><div>办公室_v1 的主体居中，左侧放两行标题会遮住花朵。v2 仅调整主体位置，保持光线和背景设定，杯子右移。叠加两行占位字后再次核对杯身与留白。生成可能波动，单次改善不能证明某个词一定有效。</div></details>
-<details class="teacher"><summary>讲师提示与追问</summary><div>引导学生用“看见了什么”回答，拒绝只说“没感觉”。若有时间，交换两人的操作记录，检查另一个人能否照着复现。</div></details>`,"product-images/delivery":`<p>请说出一项保留不变的商品特征和一次具体修改。把操作中最费解的一步带到下一课，作为设计新手指南的起点。</p>
-<div class="case"><h4>课后提交 · 两张场景图与修改记录</h4><p>两张最终场景图（早餐详情、办公室活动），其中一张的修改前后对比，以及一份操作记录。记录写清输入、问题、修改动作和验收结果。原图附在对比页，方便核对。</p></div>
+<details class="teacher"><summary>讲师提示与追问</summary><div>引导学生用“看见了什么”回答，拒绝只说“没感觉”。若有时间，交换两人的操作记录，检查另一个人能否照着复现。</div></details>`,"product-images/delivery":`<h3>本课总结</h3>
+<p>本课把商家留言拆成了图片用途、商品特征和验收要求。早餐详情图要看清商品，办公室活动图还要给标题留白。选图时先排除商品失真和虚构赠品，再检查构图。修改时保留前后版本，才能判断问题是否解决。</p>
+<details class="answer"><summary>回看本课作业评分标准</summary><div>
 <div class="exercise">
   <h4>作业评判 · 四项各 0–2 分</h4>
   <p>缺失记 0 分，有产出但缺关键证据记 1 分，达到下列要求记 2 分。按实际交付逐项评分。</p>
@@ -350,8 +366,32 @@
   </div>
 </div>
 
-<details class="teacher"><summary>讲师提示与追问</summary><div>商品失真时即使其他项分数高，也应退回重做。下一课先取一张存在争议的作品匿名评审，提前征得学生同意。</div></details>`,"merchant-activation/quality":`<details class="answer"><summary>查看商品原图与场景示例</summary><div><div data-gallery></div></div></details>
-<p>用上节的作业做盲评。先不透露作者的选择，每个人单独判断，再请评分差距最大的一组说明各自看到了什么。</p>
+</div></details>
+<h3>课后作业 · 第 2 课前完成</h3>
+<ol>
+<li><strong>完成两张图。</strong> 交付早餐桌详情图和办公室下午茶活动图，附上商品原图。</li>
+<li><strong>完成一轮优化。</strong> 任选一张图，标出具体问题，只调整一个因素。保留修改前后两版，写清验收结果。</li>
+<li><strong>记录一个操作难点。</strong> 写下最容易做错的一步，下一课用它设计新手指南。</li>
+</ol>
+<div class="exercise" data-sheet><h4>我的出图作业单</h4>
+<label>原图与两张成图的文件名或链接<textarea data-field="sceneFiles" placeholder="原图 / 早餐详情图 / 办公室活动图"></textarea></label>
+<label>首轮操作记录<textarea data-field="run" placeholder="工具、模式、输入描述与生成结果"></textarea></label>
+<label>修改前后与验收结果<textarea data-field="revision" placeholder="问题出在哪里？只改了什么？复查结果如何？"></textarea></label>
+<label>操作难点<textarea data-field="imageBlocker" placeholder="如果让第一次用工具的商家来做，哪一步最容易出错？"></textarea></label>
+<button class="outline" data-export-sheet="第1课商品图作业单">下载出图作业单</button></div>
+<p><strong>下次带来</strong>　原图、两张成图、修改前后对比和作业单。请把图片与文字记录一起保存，第 2 课开场要用这些作品做匿名评图。</p>
+`,"merchant-activation/opening":`<p>本课要把第 1 课的出图经验写成一份新商家能照着用的指南。先评审上次交的场景图，再找出新手容易卡住的步骤，设计一次试用，并确定怎样记录商家是否独立完成。</p>
+<h3>回看第 1 课的出图作业</h3>
+<p>请打开商品原图、两张成图和修改前后对比。先遮住版本号，让同伴选出更适合交付的一张，再对照你的修改记录。</p>
+<div class="workReview"><h4>我的出图记录</h4>
+<dl><dt>场景与文件</dt><dd data-recall="sceneFiles">找出早餐详情图和办公室活动图。</dd><dt>修改前后</dt><dd data-recall="revision">指出画面里发生变化的位置，说明怎样验收。</dd><dt>操作难点</dt><dd data-recall="imageBlocker">回想哪一步最需要别人的帮助。</dd></dl>
+<button class="textbtn" data-action="previousAssignment">查看或补填第 1 课作业 →</button></div>
+<h3>把分歧写成验收标准</h3>
+<p>同伴选的版本和你一致吗？如果一个人更在意氛围，另一个人更在意标题留白，就在两张图上叠加同样的标题，比较商品是否被遮挡。即使意见一致，也要指出可以复查的依据。</p>
+<div class="exercise"><h4>带入本课的第一条标准</h4><label>针对上次作业，写一句别人也能照着检查的要求。<textarea data-field="peerCriterion" placeholder="例如，叠加两行标题后，杯口、把手和正面花朵仍完整可见。"></textarea></label></div>
+<p>下一章把这条要求放进评分表，先核对商品真实性，再比较画面质量。</p>
+`,"merchant-activation/quality":`<details class="answer"><summary>查看商品原图与场景示例</summary><div><div data-gallery></div></div></details>
+<p>用刚才写下的标准和下面的评分表给同一张图打分。每个人先单独判断，再请评分差距最大的一组说明各自看到了什么。</p>
 <div class="citation"><h4>真实案例 · PITA 怎样筛选电商广告图？</h4><p>公开说明显示，PITA 收集时排除了背景杂乱、标语呈现不佳、元素拥挤等图片，并且分别记录商品区域、前后景与图文布局。可借鉴的是把“画面好不好”拆成能指出位置的问题。它的筛选条件不等于淘宝上架要求。</p><a href="https://github.com/alimama-creative/PITA-dataset" target="_blank" rel="noopener noreferrer">PITA · 电商广告图数据集 ↗</a></div>
 <div class="case"><h4>课堂验收约定</h4><p>第一关核对件数、杯型、花朵、配件与宣传信息，任一失真即退回。第二关按下列四项评分。总分至少 7 分、没有 0 分且通过第一关才可作为本次交付候选。</p></div>
 <div class="exercise">
@@ -630,7 +670,8 @@
 </div>
 
 <div class="exercise"><h4>试用观察记录</h4><label>使用匿名编号，每次帮助都要记录<textarea data-field="trial" placeholder="P01 / 指南版号 / 开始与结束 / 步骤 / 行为和原话 / 是否提示 / 保存与验收结果 / 下一步"></textarea></label></div>
-<details class="teacher"><summary>讲师提示与追问</summary><div>一对一授课时教师扮店主，学生做主持。如果操作时间被生成等待占满，单列等待用时。没有取得同意时不记录个人原话，改用教师演练样例。</div></details>`,"merchant-activation/iteration":`<div class="case"><h4>课后提交 · 指南与试用记录</h4><p>选定一个品类，提交附有对应验收清单的一页指南 v1，邀请一名未看过演示的同伴模拟商家试用。约定 10 分钟任务窗口，记录结果。提交匿名记录、v2 修改前后对比和一个待复测的问题。保留原图、候选图和两个版本的指南，第 3 课会用同一组图做复测。</p></div>
+<details class="teacher"><summary>讲师提示与追问</summary><div>一对一授课时教师扮店主，学生做主持。如果操作时间被生成等待占满，单列等待用时。没有取得同意时不记录个人原话，改用教师演练样例。</div></details>`,"merchant-activation/iteration":`<h3>本课总结</h3>
+<p>商品图通过验收，说明这张图可以交付。商家不用求助就能完成并保存合格图，才说明本次试用达到了独立完成的目标。漏斗能提示商家在哪一步离开，实际操作记录能帮助判断应该改哪句话。</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -651,6 +692,7 @@
 <td>超时、未保存或图片不合格，写明停在哪一步。</td>
 </tr>
 </tbody></table></div>
+<details class="answer"><summary>查看指南与试用记录的评分标准</summary><div>
 <div class="exercise">
   <h4>作业评判 · 四项各 0–2 分</h4>
   <p>缺失记 0 分，有产出但缺关键证据记 1 分，达到下列要求记 2 分。按实际交付逐项评分。</p>
@@ -707,7 +749,34 @@
   </div>
 </div>
 
-<details class="teacher"><summary>讲师提示与追问</summary><div>列表里只写“一位同伴在这次任务中的结果”。没有完成同伴测试时，可使用下一课的模拟记录练习分析，交作业注明尚未验证。</div></details>`,"project-review/case":`<p>打开第 2 课的试用记录，找出商家第一次停顿、误选或求助的位置。把当时的操作与原图、验收标准和指南逐项对照。没有实际记录时，使用下面的陶瓷店模拟案例。</p>
+</div></details>
+<h3>课后作业 · 第 3 课前完成</h3>
+<ol>
+<li><strong>准备指南初稿。</strong> 选择一个品类，完成一页商家指南和对应的验收清单。</li>
+<li><strong>请一位同伴试用。</strong> 找没看过演示的同伴，征得同意后给对方 10 分钟完成任务。记录在哪一步停顿、是否求助、保存的图是否合格。</li>
+<li><strong>只改一处。</strong> 把初稿中需要调整的原句和修订后的句子放在一起，写下第 3 课要复测的问题。</li>
+</ol>
+<div class="exercise" data-sheet><h4>我的试用作业单</h4>
+<label>品类与验收要求<textarea data-field="categoryGuide" placeholder="商品、图片用途、关键验收要求"></textarea></label>
+<label>匿名试用记录<textarea data-field="trial" placeholder="参与者编号 / 操作与原话 / 用时 / 提示次数 / 保存和验收结果"></textarea></label>
+<label>指南修改前后<textarea data-field="changePair" placeholder="初稿原句、修订稿原句，以及改动依据"></textarea></label>
+<label>待复测的问题<textarea data-field="trialQuestion" placeholder="例如，把件数检查提前，商家能否无提示排除多出托碟的图？"></textarea></label>
+<button class="outline" data-export-sheet="第2课商家试用作业单">下载试用作业单</button></div>
+<p><strong>下次带来</strong>　指南的两个版本、对应验收清单、原图和候选图，以及匿名试用作业单。没有完成实测的部分请注明“待验证”。</p>
+`,"project-review/opening":`<p>本课要完成商家试用项目。先用上次作业选出最值得解决的问题，再用同一组候选图复测新版指南，决定可以交付给哪些商家。最后留 20–30 分钟，把证据、交付决定和下一步写成一页项目总结。</p>
+<h3>回看第 2 课的试用作业</h3>
+<p>打开指南初稿、修订稿和匿名试用记录。先核对同伴是否保存了合格图，再核对你有没有给过操作提示。两件事会影响本次复测应该验证什么。</p>
+<div class="workReview"><h4>我的商家试用记录</h4>
+<dl><dt>同伴试用</dt><dd data-recall="trial">找出第一次停顿、误选或求助的时刻。</dd><dt>指南改动</dt><dd data-recall="changePair">对照新旧版本，指出改动的是哪句话。</dd><dt>待复测问题</dt><dd data-recall="trialQuestion">想一想如何观察这次改动是否有用。</dd></dl>
+<button class="textbtn" data-action="previousAssignment">查看或补填第 2 课作业 →</button></div>
+<h3>选定本课的复测任务</h3>
+<ul>
+<li><strong>同伴求助后才选对图</strong>，先测试新版提示能否让新手独立排除错误图片。</li>
+<li><strong>选对了图却没有保存</strong>，保留原来的选图步骤，改测导出入口和保存后的检查步骤。</li>
+<li><strong>已经独立完成</strong>，找另一位没看过演示的同伴重复任务，看看同样的指南能否复用。</li>
+</ul>
+<p>还没有真实试用记录时，可以使用下一章的模拟案例练习，在结课作业中标明哪些步骤仍待实测。</p>
+`,"project-review/case":`<p>打开第 2 课的试用记录，找出商家第一次停顿、误选或求助的位置。把当时的操作与原图、验收标准和指南逐项对照。没有实际记录时，使用下面的陶瓷店模拟案例。</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -990,7 +1059,10 @@
 <div class="result" aria-live="polite"></div><div class="printAnswer" data-feedback>参考答案　B。P02 只完成了选图，无法说明其他店铺能独立生成和保存合格图。若仍有误导风险，应先退回修改再复测。</div></div>
 <div class="exercise"><h4>完成交接</h4><label class="check"><input type="checkbox" data-save="imageChecked">原图、两张成图和修改对比已核对</label><label class="check"><input type="checkbox" data-save="guideChecked">新版指南和对应品类验收清单已定稿</label><label class="check"><input type="checkbox" data-save="logChecked">记录已匿名，模拟数据与实际观察已分开</label><label>交付决定和范围<textarea data-field="decision" placeholder="交付哪个版本、给哪些店铺？继续小范围试用还是暂缓？下次满足什么条件才扩大？"></textarea></label></div>
 <p>下一章用一页纸总结这个项目。保留以上文件，方便读者逐条核对你的结论。</p>
-`,"project-review/final":`<p><strong>本课最后预留 20–30 分钟。</strong> 把刚才的交付决定写成一页项目总结，交给负责下一轮试用的运营同事。请同伴读完后，用自己的话说出“改了什么、哪些已经验证、下一步先做什么”。如果他说不清，就补上缺失的依据。</p>
+`,"project-review/final":`<h3>本课总结</h3>
+<p>这节课从同伴试用记录中选出了一个问题，修改了指南并复测关键步骤。最后的交付决定取决于验证范围。独立选对图只能支持选图步骤的判断，要评估完整流程，还要观察生成、保存和验收。</p>
+<h3>课堂收尾 · 一页项目总结</h3>
+<p><strong>本课最后预留 20–30 分钟。</strong> 把刚才的交付决定写成一页项目总结，交给负责下一轮试用的运营同事。请同伴读完后，用自己的话说出“改了什么、哪些已经验证、下一步先做什么”。如果他说不清，就补上缺失的依据。</p>
 <details class="answer"><summary>示例 · 陶瓷店试点总结（教学模拟）</summary><div><p><b>目标</b>　帮助新商家独立选出与原图一致的商品图，避免把拍摄道具当成赠品。</p><p><b>发现与改动</b>　P01 偏好带托碟的图，得到一次提示后才选对。指南 v2 在选图前增加了售卖清单核对，保留保存后的复核。</p><p><b>结果</b>　P02 无提示选对 B，能指出图案与配件的差异。这次仅测了选图，没有验证完整出图流程。</p><p><b>决定</b>　交付陶瓷店试用版，暂不向所有品类推广。下一轮请未参与过的店主走完整流程，记录独立保存合格图人数和误选原因。</p></div></details>
 <div class="exercise" data-sheet>
 <h4>一页项目总结</h4>
@@ -1005,7 +1077,7 @@
 <button type="button" class="outline" data-export-sheet="双11商家试用项目总结">下载我的项目总结</button>
 </div>
 
-<p>将总结和上一章的交付文件放在一起。若尚未完成实测，写明使用了哪条模拟记录和待验证事项。</p>
+<details class="answer"><summary>查看结课评分标准</summary><div>
 <div class="exercise">
   <h4>作业评判 · 四项各 0–2 分</h4>
   <p>缺失记 0 分，有产出但缺关键证据记 1 分，达到下列要求记 2 分。按实际交付逐项评分。</p>
@@ -1062,7 +1134,16 @@
   </div>
 </div>
 
-<details class="teacher"><summary>讲师提示与追问</summary><div>先对照交付文件核验证据，再让同伴指出一处结论超过了观察范围的地方。收尾时让学生把“继续优化”改成下一位同事能够执行的具体任务。</div></details>`},printIntro:`<section class="sect">
+</div></details>
+<h3>结课作业 · 课后提交</h3>
+<p>根据同伴反馈修订课堂上的一页项目总结，把它与以下材料放在同一份项目文件夹里。</p>
+<ol>
+<li><strong>商品图</strong>　原图、详情图、活动图及修改前后对比。</li>
+<li><strong>商家指南</strong>　标注版本的指南初稿、修订稿和对应品类的验收清单。</li>
+<li><strong>验证记录</strong>　匿名试用与复测记录，注明是否提供过提示。若使用模拟案例，请标出尚未实测的内容。</li>
+</ol>
+<p><strong>提交前自查</strong>　请一位没参加项目的同学读完总结，看看他能不能说出改动依据、交付范围和下一步。若有一项说不清，补上证据或写明限制，再下载最终版。</p>
+`},printIntro:`<section class="sect">
   <h2 class="sectionTitle">
     <svg class="burst" viewBox="0 0 28 28" aria-hidden="true">
       <path

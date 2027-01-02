@@ -70,6 +70,11 @@ export function mountActivities(course, lesson, chapter, content, values) {
   const root = $('content')
   const controller = new AbortController()
   const options = { signal: controller.signal }
+  root.querySelectorAll('[data-recall]').forEach((el) => {
+    const saved = data[el.dataset.recall]
+    if (typeof saved === 'string' && saved.trim()) el.textContent = saved
+    else el.classList.add('unsaved')
+  })
   root.querySelectorAll('[data-save],[data-field]').forEach((e) => {
     const k = e.dataset.save || e.dataset.field
     if (data[k] !== undefined) {

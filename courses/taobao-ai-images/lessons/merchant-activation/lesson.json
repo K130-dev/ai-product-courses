@@ -4,6 +4,11 @@
   "icon": "merchant-activation.svg",
   "chapters": [
     {
+      "id": "opening",
+      "title": "本课介绍 · 从评图到商家试用",
+      "type": "导入"
+    },
+    {
       "title": "统一商品图验收标准",
       "id": "quality",
       "type": "练习"
@@ -29,9 +34,10 @@
       "type": "实操"
     },
     {
-      "title": "从一次卡点改出第二版",
+      "title": "本课总结与课后作业",
       "id": "iteration",
-      "type": "作业"
+      "type": "课后作业",
+      "assignment": true
     }
   ],
   "materials": [
@@ -74,5 +80,6 @@
       "url": "https://github.com/18F/methods/blob/main/pages/archive/usability-test-script.md",
       "description": "主持开场、任务提示及追问的参考。"
     }
-  ]
+  ],
+  "legacyChapterOffset": 1
 }

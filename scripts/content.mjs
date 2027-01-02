@@ -127,6 +127,8 @@ export function collect(base) {
       return {
         id: lesson,
         number: start + index,
+        legacyChapterOffset: u.legacyChapterOffset ?? 0,
+        assignment: u.chapters.findIndex((ch) => ch.assignment),
         title: u.title,
         goal: u.goal,
         icon: u.icon,

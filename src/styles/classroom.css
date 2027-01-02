@@ -169,3 +169,131 @@ body[data-view='learn'] {
 .refBlock a {
   color: #554c8e;
 }
+
+.lessonTools {
+  display: flex;
+  gap: 12px;
+}
+#assignmentBtn {
+  color: #b83e0b;
+  border-radius: 9px;
+  background: #fff0e6;
+  padding: 7px 13px;
+  font-size: 14px;
+}
+#assignmentBtn:hover,
+#assignmentBtn[aria-current] {
+  background: #ffdfc9;
+}
+.workReview,
+.assignmentCall {
+  margin: 20px 0;
+  border-radius: 14px;
+  background: var(--bg);
+  padding: 20px 24px;
+}
+.lessonPage :is(.workReview, .assignmentCall, .placementExamples) h4:first-child {
+  margin: 0 0 10px;
+  color: var(--accent);
+}
+.assignmentCall button {
+  margin-top: 12px;
+}
+.workReview dl {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.workReview dt {
+  font-weight: 600;
+}
+.workReview dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workReview .unsaved {
+  color: #575956;
+}
+.workReview button.textbtn {
+  color: var(--accent);
+  font-size: 14px;
+}
+.lessonPage > h3:not(:first-child) {
+  font-size: 20px;
+  margin: 26px 0 12px;
+}
+@media (max-width: 600px) {
+  .lessonTools {
+    gap: 6px;
+  }
+  #assignmentBtn {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .workReview,
+  .assignmentCall {
+    padding: 16px;
+  }
+  .workReview dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .workReview dt:not(:first-child) {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 415px) {
+  .lessonTools svg,
+  #contentsBtn .ic:last-child {
+    display: none;
+  }
+  #contentsBtn {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@media (max-width: 355px) {
+  #contentsBtn .ic {
+    display: none;
+  }
+  #contentsBtn span {
+    display: none;
+  }
+}
+@media print {
+  #printAll .assignmentCall button,
+  #printAll .workReview button {
+    display: none;
+  }
+}
+.placementExamples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-block: 18px;
+}
+.placementExamples > div {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.placementExamples .zoom {
+  width: 100%;
+}
+.placementExamples p {
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .placementExamples {
+    grid-template-columns: 1fr;
+  }
+  .placementExamples > div {
+    grid-template-columns: min(32%, 130px) 1fr;
+    gap: 12px;
+  }
+}
