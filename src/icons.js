@@ -24,6 +24,7 @@ const icons = {
   folder: 'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20',
   file: 'M6 2h8l5 5v15H5V2zM13 2v6h6M9 12h6M9 16h5',
   download: 'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
+  sidebar: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM9 4v16m7-11-3 3 3 3',
   list: 'M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2',
   close: 'M5 5l14 14M19 5 5 19',
   lock: 'M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0v3',

@@ -1,19 +1,23 @@
 body[data-view='learn'] {
-  background: #fcfbf8;
+  background: #fff;
 }
 body[data-view='learn'] header .wrap {
   width: min(1344px, 95%);
 }
 .classroom {
   display: grid;
-  grid-template-columns: clamp(302px, 25vw, 350px) minmax(0, 1fr);
+  grid-template-columns: var(--outline-width, 320px) minmax(0, 1fr);
   max-width: 1440px;
   margin: 0 auto;
   min-height: calc(100dvh - 73px);
 }
 .readingColumn {
   min-width: 0;
-  padding: 0 clamp(20px, 3.2vw, 48px) 38px;
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding: 0 clamp(22px, 4vw, 66px) 38px;
+  container-type: inline-size;
 }
 #desktopOutline {
   background: white;
@@ -28,8 +32,8 @@ body[data-view='learn'] header .wrap {
   background: white;
 }
 .outlineHeader {
-  padding: 23px 23px 15px;
-  gap: 10px;
+  padding: 20px 14px 15px 21px;
+  gap: 6px;
 }
 .outlineHeader h2 {
   font-size: 20px;
@@ -203,8 +207,8 @@ html:has(#courseDrawer[open]) {
   margin-top: 16px;
 }
 @media (min-width: 901px) and (max-width: 1120px) {
-  .readingColumn .lessonPage {
-    padding: 28px 24px;
+  .readingColumn {
+    padding-inline: 24px;
   }
   .lessonTools {
     gap: 6px;
@@ -252,7 +256,7 @@ html:has(#courseDrawer[open]) {
   z-index: 5;
   top: 0;
   padding: 15px 0;
-  background: #fcfbf8f7;
+  background: #fffffff7;
   backdrop-filter: blur(10px);
 }
 .readingBar button {
@@ -280,11 +284,8 @@ html:has(#courseDrawer[open]) {
   padding: 0 5px;
 }
 .lessonPage {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 17px;
   margin: 0;
-  padding: 36px clamp(24px, 4vw, 56px) 26px;
+  padding: 24px 0 26px;
 }
 .lessonPage > h3 {
   font-size: 25px;
@@ -459,7 +460,7 @@ html:has(#courseDrawer[open]) {
 .placementExamples p {
   font-size: 15px;
 }
-@media (max-width: 1130px) {
+@container (max-width: 760px) {
   .placementExamples {
     grid-template-columns: 1fr;
   }
@@ -486,5 +487,108 @@ html:has(#courseDrawer[open]) {
   }
   #unitList {
     scroll-padding-block: 8px;
+  }
+}
+
+#collapseOutline,
+#expandOutline,
+#outlineGrip {
+  display: none;
+}
+@media (min-width: 901px) {
+  #collapseOutline,
+  .outlineHidden #expandOutline {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: #555650;
+    font-size: 14px;
+    gap: 6px;
+    padding: 7px;
+    border-radius: 8px;
+  }
+  #expandOutline {
+    margin-left: -7px;
+    margin-right: 8px;
+  }
+  #expandOutline svg {
+    transform: scaleX(-1);
+  }
+  #expandOutline svg,
+  #collapseOutline svg {
+    width: 20px;
+    height: 20px;
+  }
+  #collapseOutline:hover,
+  .outlineHidden #expandOutline:hover {
+    color: #bc410c;
+    background: #fff2e8;
+  }
+  .classroom.outlineHidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .outlineHidden #desktopOutline {
+    display: none;
+  }
+  #outlineGrip {
+    display: flex;
+    position: absolute;
+    z-index: 6;
+    inset: 0 -8px 0 auto;
+    width: 15px;
+    align-items: center;
+    justify-content: center;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    outline: none;
+  }
+  #outlineGrip:before {
+    content: '';
+    height: 100%;
+    width: 2px;
+    transition: background 0.15s;
+  }
+  #outlineGrip:after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 36px;
+    border-radius: 4px;
+    background: #cccac4;
+  }
+  #outlineGrip:is(:hover, :focus-visible):before,
+  .resizingOutline #outlineGrip:before {
+    background: #ffb894;
+  }
+  #outlineGrip:is(:hover, :focus-visible):after,
+  .resizingOutline #outlineGrip:after {
+    background: var(--o);
+  }
+  .resizingOutline {
+    user-select: none;
+    cursor: col-resize;
+  }
+}
+
+#desktopOutline {
+  container-type: inline-size;
+}
+@container (max-width: 290px) {
+  #unitList {
+    padding-inline: 10px;
+  }
+  .unitToggle {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .unitToggle .art {
+    width: 32px;
+    height: 32px;
+  }
+  .unitChapters a {
+    padding-inline: 8px;
+    gap: 5px;
+    text-wrap: balance;
   }
 }

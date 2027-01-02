@@ -1,4 +1,5 @@
 import { ic } from '../icons.js'
+import { mountSidebar } from '../sidebar.js'
 import { chapterPath } from '../library.js'
 import { $, lessonIcon, lessonBody, url } from '../ui.js'
 
@@ -11,6 +12,7 @@ function outline(c, i, j) {
     <div class="outlineHeader between">
       <h2>课程目录</h2>
       <button type="button" id="toggleUnits">${expanded.size === c.modules.length ? '全部收起' : '全部展开'}</button>
+      <button type="button" id="collapseOutline" aria-controls="desktopOutline" aria-expanded="true" aria-label="收起课程目录" title="收起课程目录">${ic('sidebar')}</button>
       <button type="button" class="drawerClose" data-action="closeDialog" aria-label="关闭课程目录">${ic('close')}</button>
     </div>
     <div id="unitList">
@@ -39,6 +41,7 @@ function outline(c, i, j) {
       })
       .join('')}
     </div>
+    <div id="outlineGrip" role="separator" aria-label="调整课程目录宽度" aria-orientation="vertical" aria-controls="desktopOutline" title="拖动调整目录宽度，双击恢复默认宽度" tabindex="0"></div>
     <button class="backToCourse" data-action="go course/${c.id}">${ic('previous')} 返回课程介绍</button>
   </nav>`
 }
@@ -87,6 +90,7 @@ export function mountOutline(course) {
     host.append(nav)
     if (!mobile.matches) revealCurrent()
   }
+  const removeSidebar = mountSidebar(revealCurrent)
   layout()
   mobile.addEventListener('change', layout)
   $('contentsBtn').addEventListener('click', () => {
@@ -98,6 +102,7 @@ export function mountOutline(course) {
   })
   return () => {
     if (!mobile.matches) state.scroll = list.scrollTop
+    removeSidebar()
     mobile.removeEventListener('change', layout)
   }
 }
@@ -113,7 +118,7 @@ export function classroom(c, i, j, content) {
  <div class="readingColumn">
  <div class="readingBar between">
  <button id="contentsBtn" aria-haspopup="dialog" aria-controls="courseDrawer">${ic('list')} 课程目录</button>
- <div class="readingPath"><button data-action="go course/${c.id}" title="返回课程介绍">${c.name}</button>${ic('next')}<span>第 ${m.number} 课</span></div>
+ <div class="readingPath"><button id="expandOutline" aria-controls="desktopOutline" aria-expanded="false" aria-label="展开课程目录" title="展开课程目录">${ic('sidebar')}展开目录</button><button data-action="go course/${c.id}" title="返回课程介绍">${c.name}</button>${ic('next')}<span>第 ${m.number} 课</span></div>
  <div class="lessonTools">
  ${assignment ? `<button id="assignmentBtn" data-action="assignment" ${j === m.assignment ? 'aria-current="page"' : ''}>${ic('note')}${assignment.type}</button>` : ''}
  <button id="filesBtn" data-action="panel" aria-haspopup="dialog">${ic('folder')} 本课材料</button>
