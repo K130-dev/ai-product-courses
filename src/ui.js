@@ -37,9 +37,10 @@ export function lessonBody(c, i, j, content) {
 export function photo(c, i) {
   const item = c.preview[i],
     crop = item.frame == null ? '' : 'crop crop' + item.frame
-  return `<span class="photo ${crop}"><img src="${asset(c, item.file)}" alt="${item.alt}" draggable="false">${item.overlay ? '<span class="adcopy">' + item.overlay.join('<br>') + '</span>' : ''}</span>`
+  return `<span class="photo ${crop}${item.square ? ' square' : ''}"><img src="${asset(c, item.file)}" alt="${item.alt}" draggable="false">${item.overlay ? '<span class="adcopy">' + item.overlay.join('<br>') + '</span>' : ''}</span>`
 }
-export function gallery(c) {
+export function gallery(course) {
+  const c = course.lessonGallery ? { ...course, preview: course.lessonGallery } : course
   return `<div class="gallery">${c.preview.map(({ tag, title, caption }, i) => `<figure><button class="zoom" data-action="showPhoto ${i}" aria-label="放大查看${title}">${photo(c, i)}<span class="enlarge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button><figcaption><h4><small>${tag || ''}</small>${title}</h4><p>${caption}</p></figcaption></figure>`).join('')}</div>
  <div class="galleryTools"><span class="minor">${c.galleryNote || '点击图片可放大'}</span>${c.preview.some((x) => x.overlay) ? '<button class="outline copySwitch" aria-pressed="false" data-action="toggleCopy">叠加活动文案</button>' : ''}</div>`
 }

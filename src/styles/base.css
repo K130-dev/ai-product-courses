@@ -1046,6 +1046,9 @@ dialog label {
   isolation: isolate;
   container-type: inline-size;
 }
+.photo.square {
+  aspect-ratio: 1;
+}
 .photo:after {
   content: '';
   position: absolute;
@@ -1144,6 +1147,10 @@ dialog label {
   font-weight: 700;
   text-align: left;
   display: none;
+}
+.photo.square .adcopy {
+  color: #fffaf0;
+  text-shadow: 0 1px 4px #42243780;
 }
 .withCopy .adcopy {
   display: block;

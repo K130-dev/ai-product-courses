@@ -30,6 +30,10 @@ export function library(storage, notify) {
   let account = read(key)
   const forms = new Map()
   function record(c) {
+    if (!account[c.id] && c.previousId && account[c.previousId]) {
+      account[c.id] = account[c.previousId]
+      delete account[c.previousId]
+    }
     const r = (account[c.id] ??= { joined: false, saved: false, lesson: 0, chapter: 0 })
     const current = r.lessonId
       ? position(c, r.lessonId, r.chapterId)

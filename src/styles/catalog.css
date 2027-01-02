@@ -315,6 +315,9 @@ header .wrap {
   transform: translateY(-50%);
   border-radius: 0;
 }
+.peek .photo.square {
+  top: 50%;
+}
 .peek .crop0 {
   top: 51%;
 }

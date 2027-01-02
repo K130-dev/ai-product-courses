@@ -4,14 +4,11 @@ export function catalogViews(courses, record) {
   function chapterCount(c) {
     return c.modules.reduce((a, m) => a + m.chapters.length, 0)
   }
-  function fileCount(c) {
-    return c.modules.reduce((a, m) => a + m.files.length, 0)
-  }
   function info(c) {
     return [
       ['level', c.level],
       ['book', c.modules.length + ' 节课 · ' + chapterCount(c) + ' 个章节'],
-      ['folder', fileCount(c) + ' 份学习材料'],
+      ...(c.duration ? [['clock', c.duration]] : []),
     ]
       .map(([i, t]) => `<span>${ic(i)}${t}</span>`)
       .join('')
@@ -24,7 +21,7 @@ export function catalogViews(courses, record) {
     return `<button class="saveCourse" data-id="${c.id}" aria-pressed="${record(c).saved}" data-action="saveCourse ${c.id}">${ic('bookmark')}<span>${record(c).saved ? '已收藏' : '收藏课程'}</span></button>`
   }
   function home(c) {
-    slide = Math.min(1, c.preview.length - 1)
+    slide = 0
     return `<section class="splash"><div class="wrap heroFlex"><div class="lead">
  <div class="crumbs"><button data-action="go courses">全部课程</button>${ic('next')}<span>${c.category}</span></div>
  <h1>${headline(c)}</h1>
@@ -45,7 +42,7 @@ export function catalogViews(courses, record) {
    .join('')}</div><div class="pinJoin">${cta(c)}</div></div></nav>
  <div class="wrap infoGrid">
  <div class="mainColumn">
- <section id="intro" class="module"><h2>你将学到什么</h2><div class="outcomes">${c.skills.map(([t, p]) => `<div class="outcome"><span>${ic('check')}</span><div><h3>${t}</h3><p>${p}</p></div></div>`).join('')}</div></section>
+ <section id="intro" class="module"><h2>课程内容概览</h2><div class="outcomes">${c.skills.map(([t, p]) => `<div class="outcome"><span>${ic('check')}</span><div><h3>${t}</h3><p>${p}</p></div></div>`).join('')}</div></section>
  <section id="syllabus" class="module"><div class="between"><h2>课程大纲</h2><span class="minor">${c.modules.length} 节课 · ${chapterCount(c)} 个章节</span></div><div class="outlineList">${c.modules.map((m, i) => outline(c, m, i)).join('')}</div></section>
  <section id="work" class="module"><h2>项目成果</h2><p class="projectText">${c.project}</p><div class="worklist">${c.deliverables.map((t, i) => `<p>${ic(['pic', 'clip', 'chat'][i] || 'file')} ${t}</p>`).join('')}</div></section>
  <section id="faq" class="module"><h2>常见问题</h2>${c.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><div>${a}</div></details>`).join('')}</section>
@@ -55,7 +52,7 @@ export function catalogViews(courses, record) {
   }
   function outline(c, m, i) {
     const joined = record(c).joined
-    return `<details class="syllabusItem course${(i % 3) + 1}"><summary><span class="lessonThumb">${lessonIcon(c, m)}</span><div><span class="unit">第 ${i + 1} 课</span><h3>${m.title}</h3><span class="minor">${m.chapters.length} 个章节 · ${m.files.length} 份材料</span></div>${ic('arrowDown')}</summary>
+    return `<details class="syllabusItem course${(i % 3) + 1}"><summary><span class="lessonThumb">${lessonIcon(c, m)}</span><div><span class="unit">第 ${i + 1} 课</span><h3>${m.title}</h3><span class="minor">${m.chapters.length} 个章节</span></div>${ic('arrowDown')}</summary>
  <div class="outlineBody"><p>${m.goal}</p>${m.chapters.map((s, j) => `<button class="chapterRow" ${joined ? `data-action="openChapter ${i} ${j}"` : 'disabled'}><span class="chNo">${i + 1}.${j + 1}</span>${s.title}<small>${s.type}</small>${ic(joined ? 'next' : 'lock')}</button>`).join('')}
  <div class="syllabusFoot">${joined ? `<button class="textbtn" data-action="openChapter ${i} 0">开始本课 ${ic('arrow')}</button>` : `<button class="textbtn" data-action="enroll ${c.id}">加入课程，学习完整内容 ${ic('arrow')}</button>`}</div></div></details>`
   }
@@ -63,7 +60,7 @@ export function catalogViews(courses, record) {
   function preview(c) {
     const entry = c.preview[slide]
     return `<div class="previewPhoto"><button class="peek" aria-label="查看${entry.title}大图" data-action="showPhoto ${slide}">${photo(c, slide)}</button>
- <span class="previewLabel">${ic('pic')} 项目预览</span>
+ <span class="previewLabel">${ic('pic')} 项目预览${entry.generated ? ' · AI 示意图' : ''}</span>
  ${c.preview.length > 1 ? `<div class="slideArrows"><button aria-label="上一张示例" data-action="rotatePreview -1">${ic('previous')}</button><button aria-label="下一张示例" data-action="rotatePreview 1">${ic('next')}</button></div>` : ''}</div>
  <div class="previewCaption"><div class="between"><h3>${entry.title}</h3><div class="dots">${c.preview.map((_, i) => `<button aria-label="示例 ${i + 1}" class="${i === slide ? 'selected' : ''}" data-action="rotatePreview ${i - slide}"></button>`).join('')}</div></div><p>${entry.caption}</p></div>`
   }

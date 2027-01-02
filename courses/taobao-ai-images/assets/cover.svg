@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 340" role="img" aria-label="双 11 线上店铺里展示着运动鞋、帆布包和台灯">
+<defs>
+ <path id="spark" d="M0-18Q2-2 14 0Q2 2 0 18Q-2 2-14 0Q-2-2 0-18Z" fill="#ffbf2b"/>
+ <path id="one" d="M0 9 13 0h11v42H11V15L0 21Z"/>
+ <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="none" d="M0 14V0H14" stroke="#fff" stroke-opacity=".42" stroke-width="2"/></pattern>
+</defs>
+<g stroke="#33261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+<ellipse cx="280" cy="292" rx="225" ry="15" fill="#e6b372" stroke="none" opacity=".53"/>
+<path d="M56 136C-7 89 75 51 75 85Q75 112 49 66Q39 45 88 34" fill="none" stroke-width="2.4" stroke-dasharray="5 8"/>
+<use href="#spark" x="109" y="52"/><use href="#spark" transform="translate(486 106) scale(.8)"/>
+<path d="M126 57h291q15 0 15 15v184q0 15-15 15H126q-15 0-15-15V72q0-15 15-15Z" fill="#be6a35"/>
+<rect x="104" y="50" width="322" height="215" rx="15" fill="#fffdf6"/>
+<path d="M104 86h322" fill="none"/>
+<g stroke-width="2"><circle cx="124" cy="68" r="5" fill="#ff714b"/><circle cx="142" cy="68" r="5" fill="#ffc347"/><circle cx="160" cy="68" r="5" fill="#a2c584"/></g>
+<rect x="186" y="63" width="148" height="10" rx="5" fill="#f6e7cb" stroke-width="2"/>
+<path d="M104 86h322l17 34H87Z" fill="#ff7132"/>
+<g fill="#ff7036">
+<path d="M104 86h46l-12 34a26 22 0 0 1-52 0Z"/>
+<path fill="#fff3ca" d="M150 86h46l-6 34a26 22 0 0 1-52 0Z"/>
+<path d="M196 86h46v34a26 22 0 0 1-52 0Z"/>
+<path fill="#fff3ca" d="M242 86h46l6 34a26 22 0 0 1-52 0Z"/>
+<path d="M288 86h46l12 34a26 22 0 0 1-52 0Z"/>
+<path fill="#fff3ca" d="M334 86h46l18 34a26 22 0 0 1-52 0Z"/>
+<path d="M380 86h46l24 34a26 22 0 0 1-52 0Z"/>
+</g>
+<path d="M86 120h364" opacity=".65" stroke-width="2"/>
+<!-- Double Eleven hang tag -->
+<g transform="translate(356 19) rotate(10)">
+<path d="M0 15Q0 3 12 3H141L168 37 141 71H12Q0 71 0 59Z" fill="#b43d20"/>
+<path d="M0 11Q0 0 12 0H141L168 33 141 66H12Q0 66 0 54Z" fill="#ff572a"/>
+<circle cx="144" cy="33" r="6" fill="#ffedcb"/>
+<path d="M146 33c39 6 37-41 13-27" stroke-width="2.6" fill="none"/>
+<g transform="translate(12 12) skewX(-6)" fill="#fff9ed" stroke="none">
+<use href="#one"/><use href="#one" x="27"/><circle cx="61" cy="36" r="6"/><use href="#one" x="70"/><use href="#one" x="97"/>
+</g>
+</g>
+<!-- Green canvas bag -->
+<g transform="translate(39 135) rotate(-10 76 73)">
+<rect x="4" y="5" width="144" height="144" rx="16" fill="#39281c"/>
+<rect width="144" height="144" rx="16" fill="#fffefa"/>
+<rect x="8" y="8" width="128" height="128" rx="10" fill="#ffdd81" stroke="none"/>
+<rect x="8" y="8" width="128" height="128" rx="10" fill="url(#grid)" stroke="none"/>
+<ellipse cx="74" cy="119" rx="49" ry="6" fill="#da964b" stroke="none"/>
+<path d="M55 59Q51 21 72 21Q93 21 89 59" stroke-width="10" fill="none"/>
+<path d="M55 59Q51 21 72 21Q93 21 89 59" stroke-width="4" stroke="#80944f" fill="none"/>
+<path d="M30 49h83l4 60-11 10H42l-9-7Z" fill="#64793e"/>
+<path d="M30 49h77l-3 69H37Z" fill="#95b364"/>
+<path d="M38 57h62M41 111h58" stroke="#ffefc4" stroke-width="2" stroke-dasharray="3 4"/>
+<path d="M53 69h34v32H53Z" fill="#839d50" stroke-width="2.3"/>
+<rect x="62" y="74" width="16" height="7" rx="1" fill="#fff1c8" stroke-width="1.6"/>
+</g>
+<!-- Lilac desk lamp -->
+<g transform="translate(355 138) rotate(9 72 72)">
+<rect x="4" y="5" width="144" height="144" rx="16" fill="#39281c"/>
+<rect width="144" height="144" rx="16" fill="#fffefa"/>
+<rect x="8" y="8" width="128" height="128" rx="10" fill="#c9c5fd" stroke="none"/>
+<circle cx="72" cy="80" r="46" fill="#fff4be" stroke="none"/>
+<ellipse cx="71" cy="119" rx="46" ry="6" fill="#9187d6" stroke="none"/>
+<path d="M42 111q3-11 31-11t31 11v6H42Z" fill="#9481d5"/>
+<rect x="66" y="60" width="14" height="46" rx="3" fill="#b49beb"/>
+<ellipse cx="73" cy="63" rx="43" ry="9" fill="#ffbe4d"/>
+<path d="M30 63a43 41 0 0 1 86 0Z" fill="#aa92e8"/>
+<path d="M43 50q5-12 18-16" stroke="white" stroke-width="5" fill="none"/>
+<path d="M28 78l-7 6m18 1-7 10m83-17 7 6m-18 1 7 10" fill="none" stroke-width="2.2"/>
+</g>
+<!-- running shoe with AI crop marks -->
+<g transform="translate(183 150)">
+<rect x="5" y="6" width="179" height="151" rx="18" fill="#312319"/>
+<rect width="179" height="151" rx="18" fill="#fffefa"/>
+<rect x="9" y="9" width="161" height="133" rx="12" fill="#ffb386" stroke="none"/>
+<path d="M20 40V21h20m100 0h19v19M20 110v19h20m100 0h19v-19" stroke="#fff9e8" fill="none" stroke-width="4"/>
+<ellipse cx="92" cy="113" rx="58" ry="6" fill="#d57544" stroke="none"/>
+<g transform="translate(22 30) rotate(-8 67 50)">
+<path d="M8 60v17q57 10 109 4 18-2 19-20Z" fill="#814522"/>
+<path d="M9 51q-6 7-3 21 85 15 122 3 11-3 9-15Z" fill="#fff5d6"/>
+<path d="M10 59Q6 10 23 17Q45 36 58 15L56 5q4-6 12 1 16 20 42 32 27 6 26 24Q80 72 10 59Z" fill="#ff682b"/>
+<path d="M20 27q14 15 38 0l19 15q-25 1-34 19l-11-1Q34 44 19 42Z" fill="#fff4d9" stroke-width="2.4"/>
+<path d="M63 14q15 24 47 29l-14 12-32-18-11-14Z" fill="#ff9351" stroke-width="2.2"/>
+<path d="m68 15-8 10m18-2-9 10m20-3-9 10m20-4-9 10" fill="none" stroke="#fff8e5" stroke-width="5.2"/>
+</g></g>
+<use href="#spark" x="181" y="154"/><use href="#spark" transform="translate(203 136) scale(.5)"/>
+<path d="M371 267l48 23-21 4 8 20-13 5-8-20-13 15Z" fill="#fffdf7"/>
+<path d="M368 254v-11m-13 16-10-8m36 10 9-10" fill="none"/>
+<use href="#spark" transform="translate(505 267) scale(.8)"/>
+</g></svg>

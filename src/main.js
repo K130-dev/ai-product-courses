@@ -112,6 +112,11 @@ async function render() {
   targetedSection = ''
   document.querySelectorAll('dialog[open]').forEach((d) => d.close())
   const [route, id, a, b] = location.hash.slice(1).split('/')
+  const legacy = id && courses.find((c) => c.previousId === id)
+  if (legacy && (route === 'learn' || route === 'course')) {
+    history.replaceState({}, '', location.hash.replace('/' + id, '/' + legacy.id))
+    return render()
+  }
   course = courses.find((c) => c.id === id) || courses[0]
   const fromLink = position(course, a, b)
   screen = route === 'mine' || route === 'courses' ? route : 'course'
@@ -150,7 +155,7 @@ async function render() {
         '<div class="loadingState"><p>没有加载到本课内容，请检查网站文件是否完整。</p><button class="outline" data-action="retry">重新加载</button></div>'
     }
   } else root.innerHTML = screen === 'course' ? views.home(course) : views.catalog(screen === 'mine')
-  initGallery(course)
+  initGallery(course, screen === 'learn')
   window.scrollTo(0, 0)
   trackSection()
 }

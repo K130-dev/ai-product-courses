@@ -1,7 +1,7 @@
 import { $, photo } from './ui.js'
 let current
-export function initGallery(c) {
-  current = c
+export function initGallery(c, lesson) {
+  current = lesson && c.lessonGallery ? { ...c, preview: c.lessonGallery } : c
   showAd = false
   syncCopy()
 }

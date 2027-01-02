@@ -81,7 +81,7 @@ export function collect(base) {
     if (!meta.deliverables?.length) throw Error(file + ' 缺少 deliverables')
     if (meta.cover) asset(assets, meta.cover)
     meta.preview ??= []
-    for (const p of meta.preview) {
+    for (const p of [...meta.preview, ...(meta.lessonGallery ?? [])]) {
       required(p, ['file', 'alt', 'title', 'caption'], file)
       asset(assets, p.file)
     }
@@ -112,7 +112,13 @@ export function collect(base) {
       })
       const chapters = u.chapters.map((ch) => {
         required(ch, ['id', 'title', 'type'], lessonFile)
-        bodies[lesson + '/' + ch.id] = chapterBody(unit, ch, references, meta.preview.length, assets)
+        bodies[lesson + '/' + ch.id] = chapterBody(
+          unit,
+          ch,
+          references,
+          (meta.lessonGallery ?? meta.preview).length,
+          assets,
+        )
         return { id: ch.id, title: ch.title, type: ch.type }
       })
       return { id: lesson, title: u.title, goal: u.goal, icon: u.icon, chapters, files, refs: references }
@@ -128,6 +134,12 @@ export function collect(base) {
     })
   }
   if (!courses.length) throw Error('没有可发布的课程')
+  unique(
+    courses.flatMap(({ summary }) =>
+      summary.previousId ? [summary.id, slug(summary.previousId)] : [summary.id],
+    ),
+    '课程路径',
+  )
   unique(
     courses.map(({ summary: c }) => c.exerciseKey || 'ai-exercises-' + c.id),
     '练习存储标识',

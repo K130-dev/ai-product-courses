@@ -12,7 +12,7 @@ export function classroom(course, moduleIndex, chapterIndex, content) {
  <div class="lessonSwitcher" aria-label="选择课次" role="group">${c.modules.map((unit, k) => `<button class="lessonSwitch course${(k % 3) + 1} ${i === k ? 'chosen' : ''}" aria-pressed="${i === k}" data-action="${i === k ? 'panel 0' : `openChapter ${k} 0`}">${lessonIcon(c, unit)}<span><small>第 ${k + 1} 课</small><b>${unit.title}</b></span></button>`).join('')}</div>
  <div class="readingBar between">
  <button id="contentsBtn" data-action="panel 0" aria-haspopup="dialog">${ic('list')} 章节目录 <span>${j + 1} / ${m.chapters.length}</span> ${ic('arrowDown')}</button>
- <button id="filesBtn" data-action="panel 1" aria-haspopup="dialog">${ic('folder')} 本课材料 <span>${m.files.length}</span></button></div>
+ <button id="filesBtn" data-action="panel 1" aria-haspopup="dialog">${ic('folder')} 本课材料</button></div>
  <article class="step course${(i % 3) + 1} lessonPage">
  <h3><span class="num">${i + 1}.${j + 1}</span>${s.title}</h3>${lessonBody(c, i, j, content)}
  <div class="between bottomNav"><button class="outline" data-action="adjacent -1">${ic('prev')} ${j ? '上一章' : i ? '上一课' : '课程介绍'}</button>

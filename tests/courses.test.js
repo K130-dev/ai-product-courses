@@ -10,7 +10,7 @@ import { library, position, chapterPath } from '../src/library.js'
 function fixture(t) {
   const parent = mkdtempSync(join(tmpdir(), 'classroom-'))
   t.after(() => rmSync(parent, { recursive: true, force: true }))
-  cpSync('courses/taobao-618', join(parent, 'taobao-618'), { recursive: true })
+  cpSync('courses/taobao-ai-images', join(parent, 'taobao-ai-images'), { recursive: true })
   return parent
 }
 function patch(path, modify) {
@@ -23,7 +23,7 @@ test('迁移后所有章节和材料可用，支持旧编号链接', (t) => {
   assert.equal(Object.keys(bodies).length, 19)
   assert.equal(copies.length, 9)
   assert.equal(c.modules.length, 3)
-  assert.equal(chapterPath(c, 1, 2), 'learn/taobao-618/merchant-activation/funnel')
+  assert.equal(chapterPath(c, 1, 2), 'learn/taobao-ai-images/merchant-activation/funnel')
   assert.deepEqual(position(c, '2', '3'), position(c, 'merchant-activation', 'funnel'))
   assert.match(bodies['product-images/brief'], /data-gallery/)
   assert.match(bodies['merchant-activation/funnel'], /id="chart"/)
@@ -59,9 +59,27 @@ test('旧版记录和练习可读', (t) => {
 })
 test('缺失资料与重复章节在构建前报错', (t) => {
   const dir = fixture(t)
-  const lesson = join(dir, 'taobao-618/lessons/product-images/lesson.json')
+  const lesson = join(dir, 'taobao-ai-images/lessons/product-images/lesson.json')
   patch(lesson, (u) => (u.materials[0].file = 'missing.txt'))
   assert.throws(() => collect(dir), /missing.txt/)
   patch(lesson, (u) => u.chapters.push(u.chapters[0]))
   assert.throws(() => collect(dir), /重复/)
+})
+test('双 11 课程分开使用多品类预览和课堂原图，保留原有学习记录', (t) => {
+  const [{ summary: c, bodies }] = collect(fixture(t))
+  assert.equal(c.faq.length, 2)
+  assert.match(c.duration, /小时/)
+  assert.deepEqual(
+    c.preview.map((p) => p.tag),
+    ['运动鞋', '帆布包', '台灯'],
+  )
+  assert.equal(c.lessonGallery[0].tag, '商家原图')
+  assert.match(bodies['merchant-activation/campaign'], /categoryGuide/)
+  assert.doesNotMatch(JSON.stringify(bodies), /618/)
+  let value = JSON.stringify({ [c.previousId]: { joined: true, saved: true, lesson: 1, chapter: 3 } })
+  const state = library({ getItem: () => value, setItem: (_, next) => (value = next) })
+  assert.equal(state.record(c).saved, true)
+  state.persist()
+  assert.equal(JSON.parse(value)[c.id].chapter, 3)
+  assert.equal(JSON.parse(value)[c.previousId], undefined)
 })

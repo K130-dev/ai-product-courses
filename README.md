@@ -1,16 +1,16 @@
 # AI 实战课堂
 
-网站共用一套课程目录、课程介绍、学习页和「我的学习」。每门课程使用自己的目录管理大纲、章节、图片和下载材料。当前已发布《淘宝 618 AI 商品图运营实战》，包含 3 节课、19 章和 9 份练习材料。
+网站共用一套课程目录、课程介绍、学习页和「我的学习」。每门课程使用自己的目录管理大纲、章节、图片和下载材料。当前已发布《淘宝双 11 AI 商品图运营实战》，包含 3 节课、19 章，预计 4–5 小时（含约 3 小时授课和 1–2 小时练习、试用与作业）。
 
 ## 先找到要改的文件
 
 | 想改什么 | 去哪里 |
 | --- | --- |
-| 课程名、介绍、学习目标、封面、项目预览、课次顺序 | [课程配置](courses/taobao-618/course.json) |
-| 第一课的章节顺序、材料清单和参考资料 | [第一课配置](courses/taobao-618/lessons/product-images/lesson.json) |
-| 第一章的讲解、商家留言和教师提示 | [第一章正文](courses/taobao-618/lessons/product-images/chapters/brief.md) |
-| 学生下载的作业文件 | [第一课材料](courses/taobao-618/lessons/product-images/materials/) |
-| 项目图片、封面和课次图标 | [本课图片](courses/taobao-618/assets/) |
+| 课程名、介绍、预计用时、课程范围、封面、项目预览、课次顺序 | [课程配置](courses/taobao-ai-images/course.json) |
+| 第一课的章节顺序、材料清单和参考资料 | [第一课配置](courses/taobao-ai-images/lessons/product-images/lesson.json) |
+| 第一章的讲解、商家留言和教师提示 | [第一章正文](courses/taobao-ai-images/lessons/product-images/chapters/brief.md) |
+| 学生下载的作业文件 | [第一课材料](courses/taobao-ai-images/lessons/product-images/materials/) |
+| 项目图片、封面和课次图标 | [本课图片](courses/taobao-ai-images/assets/) |
 | 全站布局与交互 | [页面](src/pages/) 和 [样式](src/styles/) |
 
 ## 打开和发布
@@ -55,7 +55,7 @@ npm run new-course -- user-research "AI 用户调研"
 
 ```text
 courses/
-└── taobao-618/
+└── taobao-ai-images/
     ├── course.json
     ├── assets/                       封面、课次图标、场景图
     ├── print-intro.html              选填，教师打印版导语
@@ -89,9 +89,9 @@ courses/
 
 ### 图片和互动
 
-- 在 `assets/` 放入图片，用 `![图片说明](assets/photo.jpg)` 在任意章节里引用。公开预览由 `course.json` 中的 `preview` 列表控制。普通图片填写 `file`、`title`、`alt`、`caption` 和可选的 `tag`。淘宝示例的 `frame` 只用于三联图，新图片可以省略。
+- 在 `assets/` 放入图片，用 `![图片说明](assets/photo.jpg)` 在任意章节里引用。教学示例图可在 `lessonGallery` 中单独指定，未指定时沿用项目预览。公开预览由 `course.json` 中的 `preview` 列表控制。普通图片填写 `file`、`title`、`alt`、`caption` 和可选的 `tag`。淘宝示例的 `frame` 只用于三联图，新图片可以省略。
 - 在正文中单独写一行 `{{gallery}}` 插入本课预览图库。写 `{{reference:1}}` 引用当前课次参考资料的第一条。
-- 写 `{{activity:quiz}}` 嵌入同一课次下的 `activities/quiz.html`。单选题可参考 [现有例题](courses/taobao-618/lessons/product-images/activities/brief.html)。简单课程只写 Markdown 即可。
+- 写 `{{activity:quiz}}` 嵌入同一课次下的 `activities/quiz.html`。单选题可参考 [现有例题](courses/taobao-ai-images/lessons/product-images/activities/brief.html)。简单课程只写 Markdown 即可。
 - 自定义互动可在课程根目录的 `activities.js` 导出 `mount`。它收到当前章节容器、表单数据、保存函数和事件监听选项。用传入的 `options` 绑定事件，离开章节时会自动解除。表单上的 `data-field` 或 `data-save` 键在同一课程内应唯一。
 
 ## 网站分层和后续扩展
@@ -107,7 +107,7 @@ courses/
 | `scripts/` | 课程发现、内容检查、网站构建、新建课程 |
 | `tests/` | 自动化回归测试 |
 
-公开地址示例为 `#courses`、`#course/taobao-618`、`#mine`。学习地址示例为 `#learn/taobao-618/product-images/brief`。旧版数字章节链接仍可打开。课程目录加载简介和大纲，进入学习页后再加载所选课程的正文与互动代码。
+公开地址示例为 `#courses`、`#course/taobao-ai-images`、`#mine`。学习地址示例为 `#learn/taobao-ai-images/product-images/brief`。旧版数字章节链接仍可打开。课程目录加载简介和大纲，进入学习页后再加载所选课程的正文与互动代码。
 
 当前适合公开课程和课堂教学。学习位置与练习保存在同一浏览器的本地存储里，更换设备、站点地址或本地文件路径可能无法沿用。加入课程是浏览器内的学习状态，静态文件没有服务端访问控制。请勿放入私有学生信息、密钥或受限课程内容。构建会发布每门正式课程的整个 `assets/`。课程允许可信作者使用 HTML 和脚本，未经审核的学生投稿不能直接编入网站。
 
