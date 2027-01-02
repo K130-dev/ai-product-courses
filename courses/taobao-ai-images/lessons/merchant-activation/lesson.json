@@ -1,70 +1,77 @@
 {
-  "title": "出图评估与商家激活",
-  "goal": "比较不同品类的验收要求，给新商家设计试用指南，用激活漏斗和同伴试用定位问题。",
+  "title": "版本迭代与运营验收",
+  "goal": "把问题交给产品经理与研发，核对项目排期和新版交付，验收修复后组织分人群运营。",
   "icon": "merchant-activation.svg",
   "chapters": [
     {
       "id": "opening",
-      "title": "本课介绍 · 从评图到商家试用",
-      "type": "导入"
+      "title": "需求评审 · 哪些问题值得进入本期",
+      "type": "需求评审"
     },
     {
-      "title": "统一商品图验收标准",
+      "title": "定义产品改动和埋点验收条件",
       "id": "quality",
-      "type": "练习"
+      "type": "需求设计"
     },
     {
-      "title": "找到商家第一次卡住的位置",
+      "title": "接收研发版本与变更清单",
       "id": "journey",
-      "type": "案例"
+      "type": "版本交付"
     },
     {
-      "title": "用数据决定先改哪里",
+      "title": "复现旧问题，验收补丁和回退",
       "id": "funnel",
-      "type": "练习"
+      "type": "上线验收"
     },
     {
-      "title": "设计一场首次作图体验活动",
+      "title": "配置不同用户的运营路径",
       "id": "campaign",
-      "type": "实操"
+      "type": "分群运营"
     },
     {
-      "title": "现场演练一次同伴试用",
+      "title": "安排试验、渠道与客服交接",
       "id": "testing",
-      "type": "实操"
+      "type": "执行计划"
     },
     {
-      "title": "本课总结与课后作业",
+      "title": "签发灰度运营方案",
       "id": "iteration",
-      "type": "课后作业",
+      "type": "灰度方案",
       "assignment": true
     }
   ],
   "materials": [
     {
-      "name": "商品图质量评分表",
-      "file": "quality-rubric.txt"
+      "name": "灰度执行与事件字典",
+      "file": "launch.txt"
     },
     {
-      "name": "商家活动指南模板",
+      "name": "需求与版本变更清单 · 模拟",
+      "file": "backlog.csv",
+      "dataset": {
+        "id": "backlog",
+        "filters": [
+          "负责人",
+          "状态"
+        ]
+      }
+    },
+    {
+      "name": "验收与缺陷复测记录 · 模拟",
+      "file": "uat.csv",
+      "dataset": {
+        "id": "uat",
+        "filters": [
+          "结果"
+        ]
+      }
+    },
+    {
+      "name": "商家指引与客服处理方案",
       "file": "merchant-guide.txt"
-    },
-    {
-      "name": "同伴试用观察表",
-      "file": "test-log.txt"
     }
   ],
   "references": [
-    {
-      "name": "PITA · 电商广告图数据集",
-      "url": "https://github.com/alimama-creative/PITA-dataset",
-      "description": "阿里巴巴提供的 38,017 条记录。查看筛图条件、前后景描述、商品遮罩与布局标注。"
-    },
-    {
-      "name": "18F · 用户旅程图",
-      "url": "https://github.com/18F/methods/blob/main/_methods/journey-mapping.md",
-      "description": "按时间排列用户行为、关键判断、痛点和机会。"
-    },
     {
       "name": "18F · 设计假设",
       "url": "https://github.com/18F/methods/blob/main/_methods/design-hypothesis.md",
@@ -74,11 +81,6 @@
       "name": "18F · 可用性测试",
       "url": "https://github.com/18F/methods/blob/main/_methods/usability-testing.md",
       "description": "准备任务、征得同意、观察操作、鼓励说出想法并整理发现。"
-    },
-    {
-      "name": "18F · 测试主持脚本",
-      "url": "https://github.com/18F/methods/blob/main/pages/archive/usability-test-script.md",
-      "description": "主持开场、任务提示及追问的参考。"
     }
   ],
   "legacyChapterOffset": 1

@@ -24,7 +24,7 @@ const css = await build({ ...bundle, entryPoints: [join(root, 'src/styles/site.c
 for (const c of courses) {
   const js = join(c.dir, 'activities.js')
   const entry = `${existsSync(js) ? "import * as activities from './activities.js'" : 'const activities={}'};window.courseContent.set(${JSON.stringify(c.summary.id)},{
- bodies:${JSON.stringify(c.bodies)},printIntro:${JSON.stringify(c.printIntro)},activities
+ datasets:${JSON.stringify(c.datasets)}, bodies:${JSON.stringify(c.bodies)},printIntro:${JSON.stringify(c.printIntro)},activities
  })`
   const res = await build({ ...bundle, stdin: { contents: entry, resolveDir: c.dir } })
   c.output = res.outputFiles[0].contents

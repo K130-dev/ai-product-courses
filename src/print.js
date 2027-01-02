@@ -19,9 +19,13 @@ export function preparePrint(course, content) {
       )
     })
     const bibliography = refs.size
-      ? `<h2>教学参考资料</h2><ol class="refs">${[...refs.values()].map((r) => `<li><a href="${r.url}">${r.name}</a> ${r.description || ''}</li>`).join('')}</ol>`
+      ? `<h2>参考资料</h2><ol class="refs">${[...refs.values()].map((r) => `<li><a href="${r.url}">${r.name}</a> ${r.description || ''}</li>`).join('')}</ol>`
       : ''
-    root.innerHTML = `<h2>${course.name} · 完整教案</h2>${content.printIntro}${pages.join('')}${bibliography}`
+    root.innerHTML = `<h2>${course.name} · 项目讲义</h2>${content.printIntro}${pages.join('')}${bibliography}`
+    root.querySelectorAll('[data-dataset]').forEach((el) => {
+      const { name, columns, rows } = content.datasets[el.dataset.dataset]
+      el.textContent = name + ' · ' + rows.length + ' 条，完整记录见 CSV。字段包括 ' + columns.join('、')
+    })
     content.activities.preparePrint?.(root)
   }
   root.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'))

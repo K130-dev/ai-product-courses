@@ -122,11 +122,11 @@ export function classroom(c, i, j, content) {
  <div class="lessonTools">
  ${assignment ? `<button id="assignmentBtn" data-action="assignment" ${j === m.assignment ? 'aria-current="page"' : ''}>${ic('note')}${assignment.type}</button>` : ''}
  <button id="filesBtn" data-action="panel" aria-haspopup="dialog">${ic('folder')} 本课材料</button>
- <button class="printLesson" data-action="printCourse" aria-label="打印教案" title="打印教案">${ic('print')}</button></div></div>
+ <button class="printLesson" data-action="printCourse" aria-label="打印讲义" title="打印讲义">${ic('print')}</button></div></div>
  <article class="step course${m.number % 4} lessonPage">
  <h3><span class="num">${m.number}.${j + 1}</span>${s.title}</h3>${lessonBody(c, i, j, content)}
  <div class="between bottomNav"><button class="outline" data-action="adjacent -1">${ic('prev')} ${j ? '上一章' : i ? '上一课' : '课程介绍'}</button>
- <button class="primary" data-action="adjacent 1">${last ? (i + 1 === c.modules.length ? '返回我的学习' : '进入下一课') : j + 1 === m.assignment ? '总结与作业' : '下一章'} ${ic('arrow')}</button></div></article></div></section>`
+ <button class="primary" data-action="adjacent 1">${last ? (i + 1 === c.modules.length ? '返回我的学习' : '进入下一课') : j + 1 === m.assignment ? assignment.type : '下一章'} ${ic('arrow')}</button></div></article></div></section>`
 }
 export function panel(course, moduleIndex) {
   const m = course.modules[moduleIndex]

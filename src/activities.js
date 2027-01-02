@@ -1,3 +1,5 @@
+import { mountDataset } from './datasets.js'
+import { exportSheet } from './download.js'
 import { $, toast } from './ui.js'
 import { ic } from './icons.js'
 let interval,
@@ -101,6 +103,7 @@ export function mountActivities(course, lesson, chapter, content, values) {
     (e) => {
       const btn = e.target.closest('button')
       if (!btn) return
+      if (btn.hasAttribute('data-export-sheet') && btn.closest('[data-sheet]')) exportSheet(btn, data)
       if (btn.hasAttribute('data-timer')) toggleTimer(btn.id)
       if (btn.hasAttribute('data-reset-clock')) resetClock(btn.parentElement.querySelector('.timer').id)
       if (!btn.hasAttribute('data-choice')) return
@@ -117,6 +120,9 @@ export function mountActivities(course, lesson, chapter, content, values) {
     options,
   )
   content.activities.mount?.({ root, lesson, chapter, data, save, options, updateGrade, toast })
+  root
+    .querySelectorAll('[data-dataset]')
+    .forEach((el) => mountDataset(el, course, content.datasets[el.dataset.dataset], values, options))
   return () => {
     controller.abort()
     pause()

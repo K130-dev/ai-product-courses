@@ -6,7 +6,7 @@ export function catalogViews(courses, record) {
   }
   function scope(c) {
     return c.modules[0].number === 0
-      ? '课前作业 + ' + (c.modules.length - 1) + ' 节正课'
+      ? c.modules[0].title + ' + ' + (c.modules.length - 1) + ' 节正课'
       : c.modules.length + ' 节课'
   }
   function info(c) {

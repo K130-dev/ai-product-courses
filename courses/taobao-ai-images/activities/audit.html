@@ -1,0 +1,41 @@
+<section class="batch" data-batch>
+  <div class="between">
+    <strong>图像质检台 · AI 模拟样本</strong>
+    <button class="outline" data-export-audit>导出质检 CSV</button>
+  </div>
+  <p data-progress aria-live="polite"></p>
+  <div class="row" data-groups></div>
+  <div class="row" data-thumbs></div>
+  <div class="auditPair">
+    <figure>
+      <div data-base></div>
+      <figcaption>商家基准图</figcaption>
+    </figure>
+    <figure>
+      <div data-sample></div>
+      <figcaption></figcaption>
+    </figure>
+  </div>
+  <p data-spec></p>
+  <div class="between">
+    <label>
+      处置
+      <select data-verdict>
+        <option value="">待审</option>
+        <option>通过</option>
+        <option>返工</option>
+        <option>驳回</option>
+      </select>
+    </label>
+    <button class="outline" data-next>下一张 →</button>
+  </div>
+  <label>
+    判断依据与处理动作
+    <textarea data-evidence placeholder="写明差异位置、对应档案字段、风险以及复核办法。"></textarea>
+  </label>
+  <div class="row">
+    <a download href="assets/batch-cross.png">鞋履、箱包与灯具图版 ↓</a>
+    <a download href="assets/batch-m11.png">陶瓷批次 ↓</a>
+    <a download href="assets/gallery.png">陶瓷基准与版式参考 ↓</a>
+  </div>
+</section>

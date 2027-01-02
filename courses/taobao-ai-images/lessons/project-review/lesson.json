@@ -1,48 +1,92 @@
 {
-  "title": "商家指南复测与交付",
-  "goal": "根据试用记录修改指南，复测商家能否独立选对图，交付新版指南和验收结果。最后留 20–30 分钟完成项目总结。",
+  "title": "效果复盘与下一轮决策",
+  "goal": "复核新用户引导、存量用户试验与大盘使用率，结合实际发布结果决定下一步产品投入。",
   "icon": "project-review.svg",
   "chapters": [
     {
       "id": "opening",
-      "title": "本课介绍 · 从试用反馈到项目交付",
-      "type": "导入"
+      "title": "运营日报 · 新版是否值得追加邀请",
+      "type": "业务评审"
     },
     {
       "id": "case",
-      "title": "从试用记录中找出关键问题",
-      "type": "案例"
+      "title": "核对渠道分配与版本覆盖",
+      "type": "数据核查"
     },
     {
       "id": "metrics",
-      "title": "确定复测的成功标准",
-      "type": "练习"
+      "title": "解释使用、完成与采用的差别",
+      "type": "指标复核"
     },
     {
       "id": "experiment",
-      "title": "修改指南，现场复测选图步骤",
-      "type": "实操"
+      "title": "拆解 80 家新用户的版本差异",
+      "type": "版本分析"
     },
     {
       "id": "delivery",
-      "title": "验收项目并决定下一步",
-      "type": "交付"
+      "title": "复盘存量用户试验与渠道回退",
+      "type": "分群决策"
     },
     {
       "id": "final",
-      "title": "本课总结与结课作业",
-      "type": "结课作业",
+      "title": "从实际发布追到下一轮需求",
+      "type": "项目复盘",
       "assignment": true
     }
   ],
   "materials": [
     {
-      "name": "指南复测与交付清单",
+      "name": "首次使用引导复测 · 模拟",
+      "file": "retest.csv",
+      "dataset": {
+        "id": "retest",
+        "filters": [
+          "设备",
+          "版本",
+          "行业",
+          "终审"
+        ]
+      }
+    },
+    {
+      "name": "分群试验结果 · 模拟",
+      "file": "outcomes.csv",
+      "dataset": {
+        "id": "outcomes",
+        "filters": [
+          "用户阶段",
+          "分组"
+        ]
+      }
+    },
+    {
+      "name": "首轮独立合格商家采用回流 · 模拟",
+      "file": "adoption.csv",
+      "dataset": {
+        "id": "adoption",
+        "filters": [
+          "采用位置"
+        ]
+      }
+    },
+    {
+      "name": "复测口径与审核回执",
       "file": "handover.txt"
     },
     {
-      "name": "一页项目总结模板",
+      "name": "产品运营复盘模板",
       "file": "project-report.txt"
+    },
+    {
+      "name": "迭代后大盘与首用跟踪 · 模拟",
+      "file": "followup.csv",
+      "dataset": {
+        "id": "followup",
+        "filters": [
+          "统计范围"
+        ]
+      }
     }
   ],
   "references": [
@@ -57,11 +101,6 @@
       "description": "本课引用 ctr_online.txt 前两行，编号 10000、10001。"
     },
     {
-      "name": "阿里妈妈 · CreativeRanking",
-      "url": "https://github.com/alimama-creative/A_Hybrid_Bandit_Model_with_Visual_Priors_for_Creative_Ranking",
-      "description": "WWW 2021 研究。区分创意上线前的视觉预估与观察到反馈后的更新。"
-    },
-    {
       "name": "18F · 多变量测试",
       "url": "https://github.com/18F/methods/blob/main/_methods/multivariate-testing.md",
       "description": "区分单个变化的 A/B 对照与多个元素的组合测试。"
@@ -70,11 +109,6 @@
       "name": "18F · 设计假设",
       "url": "https://github.com/18F/methods/blob/main/_methods/design-hypothesis.md",
       "description": "把目标用户、干预、预期结果与可观测信号写在一起。"
-    },
-    {
-      "name": "18F · 可用性测试",
-      "url": "https://github.com/18F/methods/blob/main/_methods/usability-testing.md",
-      "description": "准备任务、征得同意、观察操作、鼓励说出想法并整理发现。"
     }
   ],
   "legacyChapterOffset": 1

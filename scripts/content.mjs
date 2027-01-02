@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, basename, extname } from 'node:path'
+import { parse } from 'csv-parse/sync'
 import { marked } from 'marked'
 
 export function slug(id) {
@@ -31,7 +32,7 @@ function asset(dir, file) {
   return file
 }
 // Markdown and inline HTML are authored by the course owner. Do not compile user submissions.
-function chapterBody(unit, chapter, references, hasPreview, assets) {
+function chapterBody(unit, chapter, references, hasPreview, assets, datasets) {
   const file = join(unit, 'chapters', slug(chapter.id) + '.md')
   const raw = text(file).trim()
   if (!raw) throw Error(file + ' 没有正文')
@@ -39,10 +40,12 @@ function chapterBody(unit, chapter, references, hasPreview, assets) {
     .parse(raw)
     .replace(/<table>/g, '<div class="tablewrap"><table>')
     .replace(/<\/table>/g, '</table></div>')
-    .replace(/<p>(\{\{(?:(?:activity|shared):[^}]+|gallery)\}\})<\/p>/g, '$1')
+    .replace(/<p>(\{\{(?:(?:activity|shared|dataset):[^}]+|gallery)\}\})<\/p>/g, '$1')
     .replace(/\{\{([^}]+)\}\}/g, (_, token) => {
       if (token === 'gallery' && hasPreview) return '<div data-gallery></div>'
       const [kind, key] = token.split(':')
+      if (kind === 'dataset' && Object.hasOwn(datasets, key))
+        return `<section class="dataset" data-dataset="${key}"></section>`
       if (kind === 'shared') return text(join(assets, '..', 'activities', slug(key) + '.html'))
       if (kind === 'activity') return text(join(unit, 'activities', slug(key) + '.html'))
       if (kind === 'reference' && references[Number(key) - 1]) {
@@ -55,6 +58,26 @@ function chapterBody(unit, chapter, references, hasPreview, assets) {
       /(src|href)="assets\/([^"]+)"/g,
       (_, attr, name) => `${attr}="{{assets}}${encodeURIComponent(asset(assets, name))}"`,
     )
+}
+
+function readDataset(path, item) {
+  const [columns, ...rows] = parse(text(path), { skip_empty_lines: true })
+  unique(columns, path + ' 表头')
+  if (!rows.length || columns.some((v) => !v.trim())) throw Error(path + ' 缺少数据或字段名')
+  const { filters = [], tags } = item.dataset
+  if (!Array.isArray(filters) || filters.some((k) => !columns.includes(k)))
+    throw Error(path + ' 筛选列无效')
+  if (tags != null) {
+    unique(tags, path + ' 标签')
+    if (tags.some((t) => typeof t !== 'string' || !t.trim() || t === '待标注'))
+      throw Error(path + ' 标签无效')
+    unique(
+      rows.map((row) => row[0]),
+      path + ' 首列编号',
+    )
+    if (rows.some((row) => !row[0].trim())) throw Error(path + ' 缺少编号')
+  }
+  return { name: item.name, columns, rows, filters, tags }
 }
 
 export function collect(base) {
@@ -87,6 +110,7 @@ export function collect(base) {
       asset(assets, p.file)
     }
     const bodies = {},
+      datasets = Object.create(null),
       copies = []
     const start = meta.firstLessonNumber ?? 1
     if (![0, 1].includes(start)) throw Error(file + ' firstLessonNumber 只能是 0 或 1')
@@ -110,18 +134,17 @@ export function collect(base) {
         const source = join(unit, 'materials'),
           filename = asset(source, item.file)
         const path = 'lessons/' + lesson + '/materials/' + filename
+        if (item.dataset) {
+          const key = slug(item.dataset.id)
+          if (datasets[key]) throw Error(path + ' 数据集标识重复 ' + key)
+          datasets[key] = { ...readDataset(join(dir, path), item), path }
+        }
         copies.push(path)
         return { name: item.name, path, ext: extname(filename).slice(1) }
       })
       const chapters = u.chapters.map((ch) => {
         required(ch, ['id', 'title', 'type'], lessonFile)
-        bodies[lesson + '/' + ch.id] = chapterBody(
-          unit,
-          ch,
-          references,
-          (meta.lessonGallery ?? meta.preview).length,
-          assets,
-        )
+
         return { id: ch.id, title: ch.title, type: ch.type }
       })
       return {
@@ -137,12 +160,26 @@ export function collect(base) {
         refs: references,
       }
     })
+    // Resolve cross-lesson references once all material manifests are known.
+    for (const m of modules) {
+      for (const ch of m.chapters) {
+        bodies[m.id + '/' + ch.id] = chapterBody(
+          join(dir, 'lessons', m.id),
+          ch,
+          m.refs,
+          (meta.lessonGallery ?? meta.preview).length,
+          assets,
+          datasets,
+        )
+      }
+    }
     const intro = join(dir, 'print-intro.html')
     const { lessons, ...properties } = meta
     courses.push({
       dir,
       summary: { ...properties, id, modules },
       bodies,
+      datasets,
       copies,
       printIntro: existsSync(intro) ? text(intro) : '',
     })

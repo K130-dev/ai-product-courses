@@ -21,13 +21,13 @@ function patch(path, modify) {
 test('迁移后所有章节和材料可用，支持旧编号链接', (t) => {
   const [{ summary: c, bodies, copies }] = collect(fixture(t))
   assert.equal(Object.keys(bodies).length, 22)
-  assert.equal(copies.length, 9)
+  assert.equal(copies.length, 21)
   assert.equal(c.modules.length, 4)
   assert.equal(chapterPath(c, 2, 3), 'learn/taobao-ai-images/merchant-activation/funnel')
   assert.deepEqual(position(c, '2', '3'), position(c, 'merchant-activation', 'funnel'))
-  assert.match(bodies['product-images/brief'], /data-gallery/)
-  assert.match(bodies['merchant-activation/funnel'], /id="chart"/)
-  assert.match(bodies['merchant-activation/funnel'], /data-correct/)
+  assert.match(bodies['orientation/background'], /productWalk/)
+  assert.match(bodies['product-images/prompt'], /data-dataset="pilot"/)
+  assert.match(bodies['merchant-activation/funnel'], /data-dataset="uat"/)
 })
 test('自动发现课程，跳过草稿，练习和加入记录按课程分开', (t) => {
   const dir = fixture(t)
@@ -66,7 +66,7 @@ test('缺失资料与重复章节在构建前报错', (t) => {
   patch(lesson, (u) => u.chapters.push(u.chapters[0]))
   assert.throws(() => collect(dir), /重复/)
 })
-test('双 11 课程分开使用多品类预览和课堂原图，保留原有学习记录', (t) => {
+test('双 11 课程分开使用公开预览和质检样本，保留原有学习记录', (t) => {
   const [{ summary: c, bodies }] = collect(fixture(t))
   assert.equal(c.faq.length, 2)
   assert.match(c.duration, /小时/)
@@ -74,8 +74,8 @@ test('双 11 课程分开使用多品类预览和课堂原图，保留原有学�
     c.preview.map((p) => p.tag),
     ['运动鞋', '帆布包', '台灯'],
   )
-  assert.equal(c.lessonGallery[0].tag, '商家原图')
-  assert.match(bodies['merchant-activation/campaign'], /categoryGuide/)
+  assert.match(bodies['product-images/generation'], /data-batch/)
+  assert.match(bodies['merchant-activation/campaign'], /退出规则/)
   assert.doesNotMatch(JSON.stringify(bodies), /618/)
   let value = JSON.stringify({ [c.previousId]: { joined: true, saved: true, lesson: 1, chapter: 3 } })
   const state = library({ getItem: () => value, setItem: (_, next) => (value = next) })
@@ -84,7 +84,7 @@ test('双 11 课程分开使用多品类预览和课堂原图，保留原有学�
   assert.equal(JSON.parse(value)[c.id].chapter, 4)
   assert.equal(JSON.parse(value)[c.previousId], undefined)
 })
-test('课前作业从第 0 课开始，正式课沿用旧编号和章节位置', (t) => {
+test('产品导览从第 0 课开始，正式课沿用旧编号和章节位置', (t) => {
   const [{ summary: c, bodies }] = collect(fixture(t))
   assert.deepEqual(
     c.modules.map((m) => m.number),
@@ -98,15 +98,15 @@ test('课前作业从第 0 课开始，正式课沿用旧编号和章节位置',
   first.joined = true
   assert.equal(state.record(c).lessonId, 'orientation')
   assert.match(bodies['orientation/assignment'], /data-export-sheet/)
-  assert.match(bodies['project-review/experiment'], /data-cup/)
+  assert.match(bodies['project-review/experiment'], /data-dataset="retest"/)
   assert.match(bodies['project-review/final'], /20–30 分钟/)
   assert.doesNotMatch(JSON.stringify({ c, bodies }), /面试|简历|STAR|个人介绍稿/)
 })
-test('每课从项目背景或本课介绍开始，最后总结并布置作业', (t) => {
+test('每课沿用上一阶段的交付记录并可导出当前决策', (t) => {
   const [{ summary: c, bodies }] = collect(fixture(t))
   for (const m of c.modules) {
     const first = m.chapters[0]
-    assert.match(first.title, m.number ? /^本课介绍/ : /^项目背景/)
+    if (!m.number) assert.match(first.title, /产品导览/)
     if (m.number) {
       const intro = bodies[m.id + '/' + first.id]
       assert.match(intro, /回看第/)
@@ -115,10 +115,10 @@ test('每课从项目背景或本课介绍开始，最后总结并布置作业',
     }
     assert.equal(m.assignment, m.chapters.length - 1)
     const end = m.chapters[m.assignment]
-    assert.match(end.title, /本课总结与.*作业/)
+    assert.doesNotMatch(end.title, /作业/)
     const body = bodies[m.id + '/' + end.id]
     assert.match(body, /本课总结/)
-    assert.ok(body.indexOf('本课总结') < body.lastIndexOf(end.type))
+    assert.ok(body.indexOf('本课总结') < body.lastIndexOf('data-export-sheet'))
     assert.match(body, /data-export-sheet/)
   }
 })

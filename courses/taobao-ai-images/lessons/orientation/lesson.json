@@ -1,31 +1,33 @@
 {
-  "title": "项目背景与课前作业",
-  "goal": "了解双 11 期间商家要准备哪些图片、图片用在哪里，以及平台运营的任务。第 1 课前准备工具和两张场景参考图，约 15 分钟。",
+  "title": "产品与经营现状",
+  "goal": "先体验已上线的 AI 商品图，再从四周运营报表确认使用率下滑发生在哪里。",
   "icon": "orientation.svg",
   "chapters": [
     {
       "id": "background",
-      "title": "项目背景",
-      "type": "背景"
+      "title": "产品导览 · 商家如何用 AI 商品图完成上新",
+      "type": "产品体验"
     },
     {
       "id": "assignment",
-      "title": "本课总结与课前作业",
-      "type": "课前作业",
+      "title": "复盘旧版使用率与双 11 目标",
+      "type": "立项书",
       "assignment": true
     }
   ],
   "materials": [
     {
-      "name": "课前作业单",
-      "file": "prework.txt"
+      "name": "旧版运营历史周报 · 模拟",
+      "file": "weekly.csv",
+      "dataset": {
+        "id": "weekly",
+        "filters": []
+      }
+    },
+    {
+      "name": "双 11 产品运营任务书",
+      "file": "charter.txt"
     }
   ],
-  "references": [
-    {
-      "name": "PosterMaker · 护肤品海报示例",
-      "url": "https://github.com/alimama-creative/PosterMaker/blob/main/inference.py#L139-L151",
-      "description": "阿里妈妈创意团队，CVPR 2025。看主体、背景、文字和坐标如何分别提供。"
-    }
-  ]
+  "references": []
 }

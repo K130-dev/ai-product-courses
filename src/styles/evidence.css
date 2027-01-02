@@ -1,0 +1,302 @@
+.lessonPage > :is(p, ul, ol) {
+  line-height: 1.9;
+  margin-block: 13px;
+}
+.lessonPage > :is(ul, ol) {
+  color: #454541;
+}
+.lessonPage > h3:not(:first-child) {
+  margin-top: 30px;
+}
+.lessonPage > h3:first-child {
+  text-wrap: balance;
+}
+.lessonPage .case {
+  border-left: 3px solid #cf8854;
+}
+.lessonPage :is(th, td) {
+  line-height: 1.65;
+}
+.dataset,
+.batch {
+  border: 1px solid var(--line);
+  background: #fafaf8;
+  padding: 20px;
+  border-radius: 14px;
+  margin: 22px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+:is(.dataset, .batch) .between,
+:is(.batch, .dataset) .row,
+.dataTools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:is(.dataset, .batch) strong {
+  font-size: 17px;
+}
+:is(.dataset, .batch) button.outline {
+  font-size: 14px;
+  padding: 7px 13px;
+}
+.dataTools {
+  margin-top: 16px;
+  align-items: center;
+}
+.dataTools input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #d7d9d3;
+}
+.dataset select {
+  margin: 0;
+  padding: 7px;
+  font-size: 14px;
+}
+.dataset .tablewrap {
+  max-height: 410px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.dataset table {
+  border: 0;
+  overflow: visible;
+}
+.dataset th {
+  position: sticky;
+  top: 0;
+  color: #454844;
+  white-space: nowrap;
+}
+.dataset :is(td, th) {
+  min-width: unset;
+  padding: 10px;
+  font-size: 14px;
+}
+.dataset td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.dataset tbody tr:hover {
+  background: #fbf5ed;
+}
+.dataset td.dataText {
+  white-space: normal;
+  min-width: 200px;
+  overflow-wrap: anywhere;
+}
+.dataset .between span {
+  flex: 1 1 210px;
+  color: var(--sub);
+}
+[data-metrics]:empty {
+  display: none;
+}
+.batch [data-progress] {
+  color: var(--sub);
+  margin: 7px 0 14px;
+}
+.batch [data-groups] button {
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: #eeeee9;
+}
+.batch [data-groups] [aria-pressed='true'] {
+  background: #323936;
+  color: white;
+}
+.batch [data-thumbs] {
+  margin-block: 14px;
+}
+.batch [data-thumbs] button {
+  display: block;
+  width: clamp(90px, 14%, 120px);
+  overflow: hidden;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  font-size: 13px;
+  line-height: 2;
+  background: white;
+}
+.batch [data-thumbs] [aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.auditPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 750px;
+  margin: auto;
+}
+.auditPair figure {
+  margin: 0;
+  text-align: center;
+}
+.auditPair figcaption {
+  margin-top: 6px;
+  color: #535854;
+}
+.auditCrop {
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+.auditPair .auditCrop {
+  border-radius: 10px;
+}
+.lessonPage .batch .auditCrop img {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+}
+.batch .portraitCrop {
+  aspect-ratio: 661/793;
+  margin: auto;
+  width: 83.35%;
+}
+.copyZone {
+  position: relative;
+}
+.copyZone:after {
+  content: '';
+  position: absolute;
+  inset: 30% auto 30% 0;
+  width: 33.33%;
+  border-right: 2px dashed #1772a5;
+  background: #ffffff55;
+}
+.batch [data-spec] {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.batch .between + label {
+  display: block;
+  margin-top: 12px;
+}
+.batch a {
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .dataset,
+  .batch {
+    padding: 12px;
+  }
+  .batch [data-thumbs] button {
+    width: calc((100% - 16px) / 3);
+    font-size: 12px;
+  }
+  .batch [data-groups] button {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  .batch .row,
+  .auditPair {
+    gap: 6px;
+  }
+  .auditPair figcaption {
+    font-size: 12px;
+  }
+  .dataTools input {
+    flex-basis: 100%;
+  }
+}
+@media print {
+  #printAll .batch img {
+    max-width: 100%;
+    width: 145mm;
+    display: block;
+  }
+  #printAll .batch p {
+    break-after: avoid;
+  }
+  #printAll .batch,
+  #printAll .dataset {
+    padding: 6pt;
+    margin: 6pt 0;
+  }
+}
+.productWalk {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid #dce3e9;
+  border-radius: 14px;
+  background: #f4f7fa;
+  color: #293c51;
+}
+.productWalk .between {
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 15px;
+}
+.walkGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.walkGrid p,
+.productWalk figcaption {
+  font-size: 13px;
+  color: #4e6070;
+}
+.walkPic {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  border-radius: 9px;
+}
+.productWalk .walkPic img[src] {
+  position: absolute;
+  width: 400%;
+  max-width: none;
+  left: calc(-100% * var(--x));
+  top: -100%;
+}
+.walkPic span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: #183047df;
+  color: white;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .productWalk {
+    padding: 14px;
+  }
+  .walkGrid {
+    grid-template-columns: 1fr;
+  }
+  .walkGrid > div {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    column-gap: 12px;
+  }
+  .walkPic {
+    grid-row: 1/3;
+    margin-bottom: 0;
+  }
+  .walkGrid b {
+    align-self: end;
+  }
+  .walkPic span {
+    display: none;
+  }
+}
+@media print {
+  .productWalk {
+    break-inside: avoid;
+  }
+}

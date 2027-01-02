@@ -1,69 +1,142 @@
 {
-  "title": "商家需求与商品图制作",
-  "goal": "从商家需求出发，完成首版图，解释为什么选它、下一版改什么。",
+  "title": "低使用率诊断",
+  "goal": "结合店铺快照、反馈、首用明细和模型输出，定位未使用、无法完成、没有采用和不再回访的原因。",
   "icon": "product-images.svg",
   "chapters": [
     {
       "id": "opening",
-      "title": "本课介绍 · 从参考图到商品图",
-      "type": "导入"
+      "title": "从 12,000 家目标店铺划分运营人群",
+      "type": "用户分层"
     },
     {
-      "title": "看图拆解商家委托",
+      "title": "从工作流理解存量用户为何离开",
       "id": "brief",
-      "type": "案例"
+      "type": "用户研究"
     },
     {
-      "title": "把“好看”改写成验收要求",
+      "title": "清洗与标注首次使用反馈",
       "id": "requirements",
-      "type": "练习"
+      "type": "反馈分析"
     },
     {
-      "title": "拆开主体、场景和文案",
+      "title": "从行为明细还原旧版使用漏斗",
       "id": "prompt",
-      "type": "练习"
+      "type": "数据诊断"
     },
     {
-      "title": "现场跑通首轮出图",
+      "title": "抽检模型输出，识别质量风险",
       "id": "generation",
-      "type": "实操"
+      "type": "质量抽检"
     },
     {
-      "title": "选图、听反馈、改一处",
+      "title": "联查原话、日志与失败样本",
       "id": "revision",
-      "type": "练习"
+      "type": "问题定位"
     },
     {
-      "title": "本课总结与课后作业",
+      "title": "提交诊断结论与研发需求单",
       "id": "delivery",
-      "type": "课后作业",
+      "type": "诊断报告",
       "assignment": true
     }
   ],
   "materials": [
     {
-      "name": "商家委托与商品档案",
+      "name": "用户快照抽样 240 家 · 模拟",
+      "file": "users.csv",
+      "dataset": {
+        "id": "users",
+        "filters": [
+          "用户阶段",
+          "操作角色",
+          "常用端",
+          "行业"
+        ]
+      }
+    },
+    {
+      "name": "入口曝光与开始使用拆分 · 模拟",
+      "file": "channels.csv",
+      "dataset": {
+        "id": "channels",
+        "filters": [
+          "周期",
+          "首次曝光入口"
+        ]
+      }
+    },
+    {
+      "name": "存量用户工单与回访 · 模拟",
+      "file": "operations.csv",
+      "dataset": {
+        "id": "operations",
+        "filters": [
+          "用户阶段",
+          "角色",
+          "渠道"
+        ]
+      }
+    },
+    {
+      "name": "商家反馈原始记录 · 模拟",
+      "file": "feedback.csv",
+      "dataset": {
+        "id": "feedback",
+        "filters": [
+          "渠道",
+          "日期"
+        ],
+        "tags": [
+          "商品偏差",
+          "导出困难",
+          "导入失败",
+          "进入顾虑",
+          "正向或建议",
+          "其他",
+          "合并追问",
+          "排除"
+        ]
+      }
+    },
+    {
+      "name": "旧版首用行为明细 · 模拟",
+      "file": "pilot.csv",
+      "dataset": {
+        "id": "pilot",
+        "filters": [
+          "设备",
+          "品类",
+          "终审"
+        ]
+      }
+    },
+    {
+      "name": "数据字典与清洗规则",
+      "file": "dictionary.txt"
+    },
+    {
+      "name": "模型回归样本档案",
       "file": "merchant-brief.txt"
     },
     {
-      "name": "两种场景的描述示例",
+      "name": "失败复现与输入条件",
       "file": "scene-prompts.txt"
     },
     {
-      "name": "出图与修改记录表",
-      "file": "revision-log.txt"
+      "name": "质检留档空表",
+      "file": "revision-log.csv"
     }
   ],
   "references": [
     {
-      "name": "PosterMaker · 护肤品海报示例",
-      "url": "https://github.com/alimama-creative/PosterMaker/blob/main/inference.py#L139-L151",
-      "description": "阿里妈妈创意团队，CVPR 2025。看主体、背景、文字和坐标如何分别提供。"
+      "name": "PITA · 电商广告图数据集",
+      "url": "https://github.com/alimama-creative/PITA-dataset",
+      "description": "阿里巴巴提供的 38,017 条记录。查看筛图条件、前后景描述、商品遮罩与布局标注。"
     },
     {
-      "name": "18F · 视觉偏好测试",
-      "url": "https://github.com/18F/methods/blob/main/_methods/visual-preference-testing.md",
-      "description": "准备不同方向的版本，用中性问题收集观察，再与设计目标对照。"
+      "name": "18F · 用户旅程图",
+      "url": "https://github.com/18F/methods/blob/main/_methods/journey-mapping.md",
+      "description": "按时间排列用户行为、关键判断、痛点和机会。"
     }
   ],
   "legacyChapterOffset": 1
