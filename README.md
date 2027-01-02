@@ -1,6 +1,6 @@
 # AI 实战课堂
 
-网站共用一套课程目录、课程介绍、学习页和「我的学习」。每门课程使用自己的目录管理大纲、章节、图片和下载材料。当前已发布《淘宝双 11 AI 商品图运营实战》，包含 3 节课、19 章，预计 4–5 小时（含约 3 小时授课和 1–2 小时练习、试用与作业）。
+网站共用一套课程目录、课程介绍、学习页和「我的学习」。每门课程使用自己的目录管理大纲、章节、图片和下载材料。当前已发布《淘宝双 11 AI 商品图运营实战》，包含第 0 课（课前作业）和 3 节正式课，共 19 章，预计 4–5 小时（含约 3 小时授课和 1–2 小时练习、试用与作业）。
 
 ## 先找到要改的文件
 
@@ -49,6 +49,8 @@ npm run new-course -- user-research "AI 用户调研"
 3. 需要更多课次时，在 `lessons/` 新建一个课次目录并填写其 `lesson.json`。将课次目录名按顺序写入 `course.json` 的 `lessons` 数组。
 4. 准备发布时，将 `draft` 改为 `false`，运行 `npm run check` 和 `npm run build`。网站会自动发现新课程。只有一门正式课程时，首页直接展示该课程。多门时，首页按 `order` 从小到大展示全部课程。
 
+需要从第 0 课开始时，在课程配置中设置 `firstLessonNumber` 为 `0`，把课前单元放在 `lessons` 首位。其他课程默认从第 1 课开始。
+
 课程、课次、章节都用稳定标识。标识以小写英文字母开头，可包含小写字母、数字和短横线。改显示标题或排序时保留标识，避免之前分享的链接失效。课程和课次的标识来自目录名，章节标识来自 `lesson.json` 里的 `id`。
 
 ## 课程文件怎么放
@@ -91,6 +93,7 @@ courses/
 
 - 在 `assets/` 放入图片，用 `![图片说明](assets/photo.jpg)` 在任意章节里引用。教学示例图可在 `lessonGallery` 中单独指定，未指定时沿用项目预览。公开预览由 `course.json` 中的 `preview` 列表控制。普通图片填写 `file`、`title`、`alt`、`caption` 和可选的 `tag`。淘宝示例的 `frame` 只用于三联图，新图片可以省略。
 - 在正文中单独写一行 `{{gallery}}` 插入本课预览图库。写 `{{reference:1}}` 引用当前课次参考资料的第一条。
+- 写 `{{shared:selection}}` 复用课程目录下的 `activities/selection.html`，适合同一组图片用于多次选图测试。
 - 写 `{{activity:quiz}}` 嵌入同一课次下的 `activities/quiz.html`。单选题可参考 [现有例题](courses/taobao-ai-images/lessons/product-images/activities/brief.html)。简单课程只写 Markdown 即可。
 - 自定义互动可在课程根目录的 `activities.js` 导出 `mount`。它收到当前章节容器、表单数据、保存函数和事件监听选项。用传入的 `options` 绑定事件，离开章节时会自动解除。表单上的 `data-field` 或 `data-save` 键在同一课程内应唯一。
 

@@ -232,6 +232,12 @@ h1 em svg {
   font-size: 14px;
   color: var(--sub);
 }
+.course0 {
+  --bg: #e9f3ff;
+  --stroke: #cfdef2;
+  --accent: #255e9b;
+  --badge: #cee2fa;
+}
 .course1 {
   --bg: #ffebde;
   --stroke: #f9d9c6;
@@ -628,11 +634,6 @@ select {
   padding: 15px;
   font-size: 15px;
 }
-.interview {
-  font-size: 19px;
-  font-weight: 650;
-  margin: 14px 0;
-}
 dialog {
   padding: 28px;
   width: min(530px, 94%);
@@ -884,9 +885,6 @@ dialog label {
   #printAll li,
   #printAll details > div {
     font-size: 10.5pt;
-  }
-  #printAll .interview {
-    font-size: 12pt;
   }
   #printAll select {
     appearance: none;

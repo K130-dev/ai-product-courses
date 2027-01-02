@@ -7,13 +7,13 @@ export function preparePrint(course, content) {
     const refs = new Map()
     const pages = course.modules.map((unit, i) => {
       for (const ref of unit.refs) refs.set(ref.url, ref)
-      const color = 'course' + ((i % 3) + 1)
+      const color = 'course' + (unit.number % 4)
       return (
-        `<section class="lessonTop ${color}"><div><span class="label">第 ${i + 1} 课</span><h2>${unit.title}</h2><p>${unit.goal}</p></div>${lessonIcon(course, unit)}</section>` +
+        `<section class="lessonTop ${color}"><div><span class="label">第 ${unit.number} 课</span><h2>${unit.title}</h2><p>${unit.goal}</p></div>${lessonIcon(course, unit)}</section>` +
         unit.chapters
           .map(
             (ch, j) =>
-              `<article class="pane step ${color}"><h3><span class="num">${i + 1}.${j + 1}</span>${ch.title}</h3>${lessonBody(course, i, j, content)}</article>`,
+              `<article class="pane step ${color}"><h3><span class="num">${unit.number}.${j + 1}</span>${ch.title}</h3>${lessonBody(course, i, j, content)}</article>`,
           )
           .join('')
       )

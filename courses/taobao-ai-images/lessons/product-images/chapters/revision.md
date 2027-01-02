@@ -1,6 +1,6 @@
 先独立判断，再从买家和店主两个角度分别说明理由。
 
-{{activity:revision}}
+{{shared:selection}}
 
 <div class="case"><h4>店主反馈 · 模拟</h4><p>“早餐图可以。办公室那张杯子没问题，但我把标题放上去，字就压住了花朵。”</p></div>
 

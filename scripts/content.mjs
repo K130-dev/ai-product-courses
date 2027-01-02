@@ -39,10 +39,11 @@ function chapterBody(unit, chapter, references, hasPreview, assets) {
     .parse(raw)
     .replace(/<table>/g, '<div class="tablewrap"><table>')
     .replace(/<\/table>/g, '</table></div>')
-    .replace(/<p>(\{\{(?:activity:[^}]+|gallery)\}\})<\/p>/g, '$1')
+    .replace(/<p>(\{\{(?:(?:activity|shared):[^}]+|gallery)\}\})<\/p>/g, '$1')
     .replace(/\{\{([^}]+)\}\}/g, (_, token) => {
       if (token === 'gallery' && hasPreview) return '<div data-gallery></div>'
       const [kind, key] = token.split(':')
+      if (kind === 'shared') return text(join(assets, '..', 'activities', slug(key) + '.html'))
       if (kind === 'activity') return text(join(unit, 'activities', slug(key) + '.html'))
       if (kind === 'reference' && references[Number(key) - 1]) {
         const r = references[Number(key) - 1]
@@ -87,7 +88,9 @@ export function collect(base) {
     }
     const bodies = {},
       copies = []
-    const modules = meta.lessons.map((lesson) => {
+    const start = meta.firstLessonNumber ?? 1
+    if (![0, 1].includes(start)) throw Error(file + ' firstLessonNumber 只能是 0 或 1')
+    const modules = meta.lessons.map((lesson, index) => {
       const unit = join(dir, 'lessons', slug(lesson)),
         lessonFile = join(unit, 'lesson.json')
       const u = json(lessonFile)
@@ -121,7 +124,16 @@ export function collect(base) {
         )
         return { id: ch.id, title: ch.title, type: ch.type }
       })
-      return { id: lesson, title: u.title, goal: u.goal, icon: u.icon, chapters, files, refs: references }
+      return {
+        id: lesson,
+        number: start + index,
+        title: u.title,
+        goal: u.goal,
+        icon: u.icon,
+        chapters,
+        files,
+        refs: references,
+      }
     })
     const intro = join(dir, 'print-intro.html')
     const { lessons, ...properties } = meta

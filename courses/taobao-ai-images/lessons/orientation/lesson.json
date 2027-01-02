@@ -1,0 +1,30 @@
+{
+  "title": "项目背景与课前作业",
+  "goal": "了解平台要解决的备图问题，确认工具可用，带着两张用途不同的参考图进入第 1 课。课前约 15 分钟，不计入正式课时。",
+  "icon": "orientation.svg",
+  "chapters": [
+    {
+      "id": "background",
+      "title": "双 11 备图难在哪里？",
+      "type": "背景"
+    },
+    {
+      "id": "assignment",
+      "title": "为两种投放场景选参考图",
+      "type": "课前作业"
+    }
+  ],
+  "materials": [
+    {
+      "name": "课前作业单",
+      "file": "prework.txt"
+    }
+  ],
+  "references": [
+    {
+      "name": "PosterMaker · 护肤品海报示例",
+      "url": "https://github.com/alimama-creative/PosterMaker/blob/main/inference.py#L139-L151",
+      "description": "阿里妈妈创意团队，CVPR 2025。看主体、背景、文字和坐标如何分别提供。"
+    }
+  ]
+}

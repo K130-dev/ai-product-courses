@@ -22,8 +22,8 @@ test('迁移后所有章节和材料可用，支持旧编号链接', (t) => {
   const [{ summary: c, bodies, copies }] = collect(fixture(t))
   assert.equal(Object.keys(bodies).length, 19)
   assert.equal(copies.length, 9)
-  assert.equal(c.modules.length, 3)
-  assert.equal(chapterPath(c, 1, 2), 'learn/taobao-ai-images/merchant-activation/funnel')
+  assert.equal(c.modules.length, 4)
+  assert.equal(chapterPath(c, 2, 2), 'learn/taobao-ai-images/merchant-activation/funnel')
   assert.deepEqual(position(c, '2', '3'), position(c, 'merchant-activation', 'funnel'))
   assert.match(bodies['product-images/brief'], /data-gallery/)
   assert.match(bodies['merchant-activation/funnel'], /id="chart"/)
@@ -39,7 +39,7 @@ test('自动发现课程，跳过草稿，练习和加入记录按课程分开',
   const saved = new Map()
   const state = library({ getItem: (k) => saved.get(k), setItem: (k, v) => saved.set(k, v) })
   state.record(a).joined = true
-  state.remember(a, 1, 2)
+  state.remember(a, 2, 2)
   assert.equal(state.record(b).joined, false)
   state.exercises(b).data.note = '独立记录'
   assert.equal(state.exercises(a).data.note, undefined)
@@ -54,7 +54,8 @@ test('旧版记录和练习可读', (t) => {
     getItem: (k) =>
       k === 'taobao618plan1' ? '{"brief":"杯子"}' : '{"taobao-618":{"joined":true,"lesson":2,"chapter":5}}',
   })
-  assert.equal(state.record(c.summary).chapter, 5)
+  assert.equal(state.record(c.summary).lesson, 3)
+  assert.equal(state.record(c.summary).chapter, 0)
   assert.equal(state.exercises(c.summary).data.brief, '杯子')
 })
 test('缺失资料与重复章节在构建前报错', (t) => {
@@ -82,4 +83,22 @@ test('双 11 课程分开使用多品类预览和课堂原图，保留原有学�
   state.persist()
   assert.equal(JSON.parse(value)[c.id].chapter, 3)
   assert.equal(JSON.parse(value)[c.previousId], undefined)
+})
+test('课前作业从第 0 课开始，正式课沿用旧编号和章节位置', (t) => {
+  const [{ summary: c, bodies }] = collect(fixture(t))
+  assert.deepEqual(
+    c.modules.map((m) => m.number),
+    [0, 1, 2, 3],
+  )
+  assert.deepEqual(position(c, '0', '2'), { lesson: 0, chapter: 1 })
+  assert.deepEqual(position(c, '1', '1'), { lesson: 1, chapter: 0 })
+  assert.deepEqual(position(c, '3', '3'), { lesson: 3, chapter: 2 })
+  const state = library({ getItem: () => null, setItem: () => {} })
+  const first = state.record(c)
+  first.joined = true
+  assert.equal(state.record(c).lessonId, 'orientation')
+  assert.match(bodies['orientation/assignment'], /data-export-sheet/)
+  assert.match(bodies['project-review/experiment'], /data-cup/)
+  assert.match(bodies['project-review/final'], /20–30 分钟/)
+  assert.doesNotMatch(JSON.stringify({ c, bodies }), /面试|简历|STAR|个人介绍稿/)
 })

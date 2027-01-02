@@ -1,5 +1,45 @@
-(()=>{var x=Object.defineProperty;var g=(t,n)=>{for(var l in n)x(t,l,{get:n[l],enumerable:!0})};var f={};g(f,{mount:()=>I,preparePrint:()=>B});var b={rules:"保留原图中唯一一只奶油白马克杯，保持杯型、单个弧形把手、正面橙色笑脸花和原始视角。",scenes:["早餐桌，浅木桌面，远处一小片虚化面包。杯子居中，完整展示杯底和把手。","办公室下午茶，背景有虚化的键盘。杯子位于画面右侧，左侧三分之一留白。"],lights:["柔和窗光从左侧照入，杯底有自然接触阴影。","阴天漫射光，保留杯身奶油白色和桌面接触阴影。"],restrict:"只替换环境，不新增杯子、杯碟、勺子、商标或文字。"};var r=[["为什么选中小陶瓷店？","说明资源限制、具体任务和待验证假设。","店主只有白底图且缺少美工，单杯的件数、把手和图案容易核对。我用它检验新手能否完成从上传到保存的任务。其他类目还需验证。","换成服饰，你要重新检查什么？"],["怎么判定一张商品图可用？","先商品真实性，再用途、场景和清晰度，给出一次淘汰决定。","有张图光线很好，但多出配套托碟，可能误导买家，我直接淘汰。活动图还要实际叠加占位标题，检查是否遮住商品。","如果设计师坚持选那张图，你拿什么沟通？"],["商家生成了图片，为什么还不算激活？","定义行为、对象、时间窗，说明如何排除协助完成。","项目把首次独立保存一张合格图作为激活。一次生成可能出现多张错图，试用时还要记下是否求助。","如果用户下载了图但没有上架，你能说到哪一步？"],["只有一位同伴，你能证明什么？","报告事实和限制，补充下一轮测试设计。","我能说明一次误选发生在什么位置，不能估计所有商家的发生率。我会找未看过指南的新参与者复测，记录是否无提示选对。","如何避免练习效应和生成波动？"],["你做了哪些工作，哪些由 AI 完成？","把输入决策、筛选、修改和验证分配到人和工具。","工具生成候选背景。我定义了单杯约束，排除不实配件，组织同伴试用，并根据观察改了验收提示。","如果只展示一份个人产出，你会选哪一份？"],["如果活动使用率高、任务完成率低，你先查哪里？","分段数据定位，再通过观察验证原因。","先分开看从开始到生成、从生成到合格保存各少多少人。再观察流失较多的一段，区分排队失败、不会选图和找不到保存入口。","如果商家觉得图不好看，但真实性都过关呢？"]];var{rules:M,lights:A,scenes:_,restrict:q}=b,s=t=>document.getElementById(t),p=0,v=t=>"<p>"+t+"</p>",C=(t,n)=>`<details class="answer"><summary>${t}</summary><div>${n}</div></details>`,Q=(t,n)=>[M,_[t],A[n],q].join("");function F(t,n){t.parentNode.querySelectorAll("button").forEach(l=>{l.classList.remove("wrong","right"),l.setAttribute("aria-pressed",l===t)}),t.classList.add(n===1?"right":"wrong"),t.parentNode.nextElementSibling.textContent=["再看正面。两朵花改变了实际商品图案。请找只有一朵笑脸花的版本。","选对了。单杯、单把手、单朵花，没有额外配件。早餐食物退到后景，不抢主体。","留意杯底。多出的配套托碟容易被理解为随杯赠送，商家只卖一只杯子。"][n]}function m(t){let n=r[t];return`<div class="minor">第 ${t+1} / ${r.length} 题</div><div class="interview">${n[0]}</div>${C("面试官参考与追问",v("<b>看什么　</b>"+n[1])+v("<b>回答示例　</b>"+n[2])+v("<b>继续追问　</b>"+n[3]))}`}function T(t){p=(p+(t||1+Math.floor(Math.random()*(r.length-1)))+r.length)%r.length,s("question").innerHTML=m(p)}async function L(t){let n=s("promptText").textContent;try{await navigator.clipboard.writeText(n),t("已复制场景描述")}catch{let l=document.createRange();l.selectNodeContents(s("promptText"));let e=getSelection();e.removeAllRanges(),e.addRange(l);try{if(document.execCommand("copy"))return t("已复制场景描述")}catch{}t("已选中描述，请手动复制")}}var y=t=>document.querySelector('#content [data-save="'+t+'"]');function j(t,n){[100,60,45,27].forEach((l,e)=>{y("funnel"+e).value=l,t["funnel"+e]=String(l)}),n(),h()}function h(){let t=s("chart"),n=["看到邀请","开始作图","完成生成","独立保存合格图"],l=n.map((a,i)=>y("funnel"+i).value),e=l.map(Number);if(l.includes("")||e.some((a,i)=>a<0||a>1e7||!Number.isInteger(a)||i>0&&a>e[i-1])){t.textContent="请填写 0 到 1000 万之间的整数，后一步人数不能多于前一步。";return}let o=(a,i)=>i?Number((a/i*100).toFixed(1))+"%":"无分母",c=e.slice(1).map((a,i)=>e[i]-a),d=Math.max(...c);t.innerHTML=e.map((a,i)=>`<div class="bar"><i style="width:${e[0]?a/e[0]*100:0}%"></i><span>${n[i]}</span><b>${a} 人 · ${o(a,e[0])}</b></div>`).join("")+`<p><b>使用率 ${o(e[1],e[0])}　任务完成率 ${o(e[3],e[1])}　整体激活率 ${o(e[3],e[0])}</b></p><p>${d?"人数减少最多的步骤为 "+c.map((a,i)=>a===d?n[i]+" → "+n[i+1]:"").filter(Boolean).join("、")+"，减少 "+d+" 人。":"各环节人数相同。"} 条形长度按看到邀请的人数计算。</p>`}function u(){s("promptText").textContent=Q(s("scene").value,s("light").value)}function B(t){t.querySelectorAll("[data-questions]").forEach(n=>n.innerHTML=r.map((l,e)=>m(e)).join(""))}function I({root:t,options:n,data:l,save:e,toast:o,updateGrade:c}){p=0,s("question")&&(s("question").innerHTML=m(0)),s("scene")&&u(),s("quality")&&c(s("quality"),!0),s("chart")&&h(),t.addEventListener("input",d=>{let a=d.target;a.closest("#quality")&&c(s("quality"),!0),a.dataset.save?.startsWith("funnel")&&h(),(a===s("scene")||a===s("light"))&&u()},n),t.addEventListener("click",d=>{let a=d.target.closest("button");if(!a)return;let i=a.dataset;"cup"in i&&F(a,Number(i.cup)),"copyPrompt"in i&&L(o),"resetFunnel"in i&&j(l,e),"turn"in i&&T(Number(i.turn))},n)}window.courseContent.set("taobao-ai-images",{bodies:{"product-images/brief":`<p>双 11 临近，中小商家要在短时间内为多款商品准备详情图和活动图。平台引入 AI 换景后，有些商家生成了图，却拿不准哪张能用。你的任务是帮助新商家独立完成选图并保存合格成图。课堂用阿里妈妈「万相营造」作为产品原型，以下商家和任务为教学模拟。</p>
-<p>先看陶瓷店的试点委托。记下哪些判断可以教给其他店主，哪些只适用于这款商品。</p>
+(()=>{var m=Object.defineProperty;var b=(e,l)=>{for(var i in l)m(e,i,{get:l[i],enumerable:!0})};var p={};b(p,{mount:()=>C});var f={rules:"保留原图中唯一一只奶油白马克杯，保持杯型、单个弧形把手、正面橙色笑脸花和原始视角。",scenes:["早餐桌，浅木桌面，远处一小片虚化面包。杯子居中，完整展示杯底和把手。","办公室下午茶，背景有虚化的键盘。杯子位于画面右侧，左侧三分之一留白。"],lights:["柔和窗光从左侧照入，杯底有自然接触阴影。","阴天漫射光，保留杯身奶油白色和桌面接触阴影。"],restrict:"只替换环境，不新增杯子、杯碟、勺子、商标或文字。"};var{rules:u,lights:x,scenes:g,restrict:w}=f,r=e=>document.getElementById(e),k=(e,l)=>[u,g[e],x[l],w].join("");function M(e,l){e.parentNode.querySelectorAll("button").forEach(i=>{i.classList.remove("wrong","right"),i.setAttribute("aria-pressed",i===e)}),e.classList.add(l===1?"right":"wrong"),e.parentNode.nextElementSibling.textContent=["再看正面。两朵花改变了实际商品图案。请找只有一朵笑脸花的版本。","选对了。单杯、单把手、单朵花，没有额外配件。早餐食物退到后景，不抢主体。","留意杯底。多出的配套托碟容易被理解为随杯赠送，商家只卖一只杯子。"][l]}async function Q(e){let l=r("promptText").textContent;try{await navigator.clipboard.writeText(l),e("已复制场景描述")}catch{let i=document.createRange();i.selectNodeContents(r("promptText"));let n=getSelection();n.removeAllRanges(),n.addRange(i);try{if(document.execCommand("copy"))return e("已复制场景描述")}catch{}e("已选中描述，请手动复制")}}var v=e=>document.querySelector('#content [data-save="'+e+'"]');function A(e,l){[100,60,45,27].forEach((i,n)=>{v("funnel"+n).value=i,e["funnel"+n]=String(i)}),l(),c()}function c(){let e=r("chart"),l=["看到邀请","开始作图","完成生成","独立保存合格图"],i=l.map((t,a)=>v("funnel"+a).value),n=i.map(Number);if(i.includes("")||n.some((t,a)=>t<0||t>1e7||!Number.isInteger(t)||a>0&&t>n[a-1])){e.textContent="请填写 0 到 1000 万之间的整数，后一步人数不能多于前一步。";return}let o=(t,a)=>a?Number((t/a*100).toFixed(1))+"%":"无分母",d=n.slice(1).map((t,a)=>n[a]-t),s=Math.max(...d);e.innerHTML=n.map((t,a)=>`<div class="bar"><i style="width:${n[0]?t/n[0]*100:0}%"></i><span>${l[a]}</span><b>${t} 人 · ${o(t,n[0])}</b></div>`).join("")+`<p><b>使用率 ${o(n[1],n[0])}　任务完成率 ${o(n[3],n[1])}　整体激活率 ${o(n[3],n[0])}</b></p><p>${s?"人数减少最多的步骤为 "+d.map((t,a)=>t===s?l[a]+" → "+l[a+1]:"").filter(Boolean).join("、")+"，减少 "+s+" 人。":"各环节人数相同。"} 条形长度按看到邀请的人数计算。</p>`}function h(){r("promptText").textContent=k(r("scene").value,r("light").value)}function C({root:e,options:l,data:i,save:n,toast:o,updateGrade:d}){r("scene")&&h(),r("quality")&&d(r("quality"),!0),r("chart")&&c(),e.addEventListener("input",s=>{let t=s.target;t.closest("#quality")&&d(r("quality"),!0),t.dataset.save?.startsWith("funnel")&&c(),(t===r("scene")||t===r("light"))&&h()},l),e.addEventListener("click",s=>{let t=s.target.closest("button");if(!t)return;let a=t.dataset;"cup"in a&&M(t,Number(a.cup)),"copyPrompt"in a&&Q(o),"resetFunnel"in a&&A(i,n),"exportSheet"in a&&_(t,i)},l)}function _(e,l){let i=e.dataset.exportSheet,n=[i];for(let s of e.closest("[data-sheet]").querySelectorAll("[data-save],[data-field]")){let t=l[s.dataset.save||s.dataset.field],a=s.closest("label").textContent.trim();n.push(s.type==="checkbox"?(t?"☑ ":"□ ")+a:a+`
+`+(t||"（未填写）"))}let o=new Blob(["\uFEFF",n.join(`
+
+`)],{type:"text/plain;charset=utf-8"}),d=document.createElement("a");d.href=URL.createObjectURL(o),d.download=i+".txt",d.click(),setTimeout(()=>URL.revokeObjectURL(d.href),1e4)}window.courseContent.set("taobao-ai-images",{bodies:{"orientation/background":`<p>双 11 前，一家淘宝店要给十几款新品配图。每款都重拍，时间和预算都不够。店主试过 AI 换景，却发现有的图改了花纹，有的图凭空多出配件。图生成了，店主还是不敢用。</p>
+<p><strong>你的角色</strong>是平台侧的 AI 产品运营。课堂以阿里妈妈「万相营造」为产品原型，模拟一次新商家试用活动。衡量活动效果时，要看有多少商家能在无人提示下保存第一张合格图。店铺和任务均为教学模拟。</p>
+<div class="sourceProduct">
+<button class="zoom" data-action="showPhoto 0" aria-label="放大查看陶瓷店原图"><span class="photo crop crop0"><img src="{{assets}}gallery.png" alt="单只奶油白陶瓷杯，右侧一个把手，正面一朵橙色笑脸花"></span></button>
+<div><h4>试点商家 · 陶瓷店</h4><p>店里只卖单杯，不送托碟。店主需要一张早餐桌详情图和一张办公室下午茶活动图，活动图要能放两行字。</p><p>放大原图，先找出即使换了背景也不能变的细节。下一章会用到你的观察。</p><small>AI 教学示意图 · 点击原图可放大</small></div>
+</div>
+<p><strong>项目怎么做？</strong> 先交付两张不同用途的场景图，再把操作整理成其他商家能用的指南。最后观察试用、修改指南、复测关键步骤，决定下一批商家是否可以开始试用。</p>
+<details class="answer"><summary>行业参考 · 为什么要把商品和场景分开看？</summary><div>阿里妈妈团队的 PosterMaker 公开示例分别提供商品主体、背景和文字位置。看参考图时也可以分开记录这三件事。你可以借用照片的光线和布局，商品的外形与配件仍以商家原图为准。<a href="https://github.com/alimama-creative/PosterMaker/blob/main/inference.py#L139-L151" target="_blank" rel="noopener noreferrer">PosterMaker · 护肤品海报示例 ↗</a></div></details>`,"orientation/assignment":`<p><strong>第 1 课前完成，约 15 分钟，不计入正式课时。</strong> 准备一款可以导入图片、保留主体并替换背景的 AI 工具。找到导入和保存入口即可，正式出图留到课堂。</p>
+<p>准备两张不同的场景参考图，可以用自己的照片或记录公开页面链接。各写一句用途说明，指出想借用的构图或光线。上课时带上两张图和作业单。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>参考图</th>
+<th>选图时看什么</th>
+<th>用途说明示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>早餐桌 · 详情页</td>
+<td>主体清楚，桌面和光线自然</td>
+<td>借用窗边侧光，让买家看清杯身图案。</td>
+</tr>
+<tr>
+<td>办公室 · 活动页</td>
+<td>桌面有办公线索，标题区干净</td>
+<td>借用右侧构图，把左侧空出来放双 11 标题。</td>
+</tr>
+</tbody></table></div>
+<div class="exercise" data-sheet>
+  <h4>我的课前作业单</h4>
+  <label class="check"><input type="checkbox" data-save="toolReady" />已找到导入商品、替换背景和保存图片的入口</label>
+  <label>商品原图中要保留的特征<textarea data-field="productNotes" placeholder="写出至少两处特征，例如件数、把手位置和图案。"></textarea></label>
+  <label>早餐桌参考图与详情页用途<textarea data-field="breakfastRef" placeholder="图 1 文件名或来源链接，以及想借用的细节和原因。"></textarea></label>
+  <label>办公室参考图与活动页用途<textarea data-field="officeRef" placeholder="图 2 文件名或来源链接，标题放在哪里？为什么？"></textarea></label>
+  <p class="minor">填写内容保存在本浏览器。下载的是文字记录，请另存两张参考图。</p>
+  <button type="button" class="outline" data-export-sheet="双11课前作业单">下载我的作业单</button>
+</div>
+
+<details class="teacher"><summary>讲师提示与追问</summary><div>检查工具能否打开、商品特征是否准确、两张参考图是否分别对应详情页与活动页。请学生指着活动图说出标题放在哪里。若只能说“好看”，再追问一个能迁移到这款商品的具体细节。</div></details>`,"product-images/brief":`<p>拿出第 0 课选好的参考图，指出你要借用的构图或光线。再看陶瓷店的试点委托。记下哪些判断可以教给其他店主，哪些只适用于这款商品。</p>
 <div class="brief"><p>“双 11 要上新，手里只有一张白底图。想要一张放在早餐桌上的详情图，再来一张办公室下午茶活动图，给文案留点地方。想让人一眼看出是我的杯子，别让人以为还送碟子。”</p>
 <div data-gallery></div>
 </div>
@@ -590,7 +630,7 @@
 </div>
 
 <div class="exercise"><h4>试用观察记录</h4><label>使用匿名编号，每次帮助都要记录<textarea data-field="trial" placeholder="P01 / 指南版号 / 开始与结束 / 步骤 / 行为和原话 / 是否提示 / 保存与验收结果 / 下一步"></textarea></label></div>
-<details class="teacher"><summary>讲师提示与追问</summary><div>一对一授课时教师扮店主，学生做主持。如果操作时间被生成等待占满，单列等待用时。没有取得同意时不记录个人原话，改用教师演练样例。</div></details>`,"merchant-activation/iteration":`<div class="case"><h4>课后提交 · 指南与试用记录</h4><p>选定一个品类，提交附有对应验收清单的一页指南 v1，邀请一名未看过演示的同伴模拟商家试用。约定 10 分钟任务窗口，记录结果。提交匿名记录、v2 修改前后对比和一个待复测的问题。</p></div>
+<details class="teacher"><summary>讲师提示与追问</summary><div>一对一授课时教师扮店主，学生做主持。如果操作时间被生成等待占满，单列等待用时。没有取得同意时不记录个人原话，改用教师演练样例。</div></details>`,"merchant-activation/iteration":`<div class="case"><h4>课后提交 · 指南与试用记录</h4><p>选定一个品类，提交附有对应验收清单的一页指南 v1，邀请一名未看过演示的同伴模拟商家试用。约定 10 分钟任务窗口，记录结果。提交匿名记录、v2 修改前后对比和一个待复测的问题。保留原图、候选图和两个版本的指南，第 3 课会用同一组图做复测。</p></div>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -667,12 +707,12 @@
   </div>
 </div>
 
-<details class="teacher"><summary>讲师提示与追问</summary><div>列表里只写“一位同伴在这次任务中的结果”。没有完成同伴测试时，可使用下一课的模拟记录练习分析，交作业注明尚未验证。</div></details>`,"project-review/case":`<p>先回到平台目标。商家能否独立保存第一张合格图？把店主委托、候选图、指南和试用记录放在一起。按照需求、决策、执行和验证的顺序复述项目，请同伴指出一处缺少证据的结论。优先用自己的实际记录，没有记录时使用下面的模拟案例。</p>
+<details class="teacher"><summary>讲师提示与追问</summary><div>列表里只写“一位同伴在这次任务中的结果”。没有完成同伴测试时，可使用下一课的模拟记录练习分析，交作业注明尚未验证。</div></details>`,"project-review/case":`<p>打开第 2 课的试用记录，找出商家第一次停顿、误选或求助的位置。把当时的操作与原图、验收标准和指南逐项对照。没有实际记录时，使用下面的陶瓷店模拟案例。</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
 <th>材料</th>
-<th>如何讲清决策</th>
+<th>需要核对的事实</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -694,7 +734,38 @@
 </tbody></table></div>
 <div class="case"><h4>贯穿案例 · 以下为模拟试用记录</h4><p>P01 使用指南 v1。00:00 接到任务，01:10 导入底图，03:20 生成两张图，04:05 指着多出托碟的一张说“这张更像礼物”。05:20 主持人提示“请对照原图看件数”，06:40 保存另一张合格图。v2 已把件数检查提前，尚未复测。</p></div>
 <details class="answer"><summary>课堂提问 · 这次试用可以记为独立成功吗？</summary><div>不能。参与者在 10 分钟内完成了任务，但主持人给了操作提示。记录为协助后成功。保留 6 分 40 秒、一次提示和最终文件，分开描述结果与帮助。</div></details>
-<details class="teacher"><summary>讲师提示与追问</summary><div>学生若只说“我生成了很多图”，请他挑出一次取舍，说出当时可选的方案和做决定的证据。</div></details>`,"project-review/metrics":`<div class="citation"><h4>公开数据 · 两条线上广告创意记录</h4><p>阿里妈妈公开仓库将 ctr_online.txt 标为线上原始数据。下表取文件前两行，最后一列由小数转为百分比。创意编码仅末项不同。仓库没有在这两行提供曝光量、分流方式或置信区间。</p><a href="https://github.com/alimama-creative/AES-Adaptive-and-Efficient-ad-creative-Selection" target="_blank" rel="noopener noreferrer">阿里妈妈 · 广告创意组合研究 ↗</a><a href="https://github.com/alimama-creative/AES-Adaptive-and-Efficient-ad-creative-Selection/blob/main/data/ctr_online.txt#L1-L2" target="_blank" rel="noopener noreferrer">线上点击率原始记录 ↗</a></div>
+<details class="teacher"><summary>讲师提示与追问</summary><div>请学生圈出提示发生的时刻。假如记录只写了“完成”，会怎样影响团队对指南的判断？</div></details>
+<div class="exercise"><h4>选出这次最值得改的一步</h4><label>上一轮的匿名试用记录（与第 2 课同步）<textarea data-field="trial" placeholder="粘贴本人记录。没有实测时，注明采用上方 P01 模拟案例。"></textarea></label><label>要解决的问题<textarea data-field="issue" placeholder="谁在第几步做了什么？如果不处理，会导致什么后果？"></textarea></label></div>
+<p>先处理可能误导买家的问题，再处理妨碍商家独立完成的步骤。比如 P01 喜欢附带托碟的图，最直接的风险是买家误以为会收到套装。保留原始记录，修改时只动一处，方便复测。</p>
+`,"project-review/metrics":`<p>先写下这次要观察的行为。以陶瓷店为例，目标是让商家在没有提示时排除多出托碟的图片。选图正确只是完成全流程的一步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>要回答的问题</th>
+<th>怎么判断</th>
+<th>不能据此推断什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指南能帮商家选对图吗？</td>
+<td>给定候选图，无提示选出与商品档案一致的图片，并说出依据。</td>
+<td>能独立使用工具出图。</td>
+</tr>
+<tr>
+<td>商家能独立完成吗？</td>
+<td>沿用第二课的 10 分钟窗口，独立生成、保存且通过验收。</td>
+<td>其他品类商家也一定成功。</td>
+</tr>
+<tr>
+<td>试用活动值得扩大吗？</td>
+<td>分品类记录开始作图、独立保存合格图的人数，核查误选和求助原因。</td>
+<td>销量或广告点击率一定提高。</td>
+</tr>
+</tbody></table></div>
+<div class="exercise"><h4>复测前先定规则</h4><label>测试范围、通过条件和失败信号<textarea data-field="criterion" placeholder="本轮只测选图。无提示选对且能说出原因才通过，求助或误选要单独记录。"></textarea></label></div>
+<h3>判断证据能否用于本次验收</h3>
+<p>有人建议用下方的广告点击率证明新手指南有效。先看这两条记录测量的是谁的行为，再做判断。</p>
+<div class="citation"><h4>公开数据 · 两条线上广告创意记录</h4><p>阿里妈妈公开仓库将 ctr_online.txt 标为线上原始数据。下表取文件前两行，最后一列由小数转为百分比。创意编码仅末项不同。仓库没有在这两行提供曝光量、分流方式或置信区间。</p><a href="https://github.com/alimama-creative/AES-Adaptive-and-Efficient-ad-creative-Selection" target="_blank" rel="noopener noreferrer">阿里妈妈 · 广告创意组合研究 ↗</a><a href="https://github.com/alimama-creative/AES-Adaptive-and-Efficient-ad-creative-Selection/blob/main/data/ctr_online.txt#L1-L2" target="_blank" rel="noopener noreferrer">线上点击率原始记录 ↗</a></div>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -716,7 +787,7 @@
 </tbody></table></div>
 <p>点击率 = 点击次数 ÷ 展示次数。先算两个百分比之差，再判断这组记录能支持什么结论。</p>
 <div class="exercise" data-correct="0">
-  <h4>作为复盘负责人，你会保留哪句话？</h4>
+  <h4>下面哪句话能得到这两条记录的支持？</h4>
   <button class="choice" data-choice="0">A.　第二条记录的点击率高约 0.0545 个百分点</button>
   <button class="choice" data-choice="1">B.　换了字体就一定会提高点击率</button>
   <button class="choice" data-choice="2">C.　这说明我们的商家激活率提升了约 5%</button>
@@ -728,99 +799,213 @@
 </div>
 
 <div class="citation"><h4>真实研究 · 怎样看待“这张更好看”？</h4><p>CreativeRanking 研究把视觉评估作为新创意的初步判断，之后随着实际反馈更新。课堂可用评分表做上线前筛选。要说明点击或成交变化，还需要相应行为数据。</p><a href="https://github.com/alimama-creative/A_Hybrid_Bandit_Model_with_Visual_Priors_for_Creative_Ranking" target="_blank" rel="noopener noreferrer">阿里妈妈 · CreativeRanking ↗</a></div>
-<details class="teacher"><summary>讲师提示与追问</summary><div>请学生找出哪些数字属于公开广告记录、哪些是上节漏斗演练、哪些来自本人观察。禁止把三类数据拼成一份个人增长业绩。</div></details>`,"project-review/experiment":`<details class="answer"><summary>回看 P01 模拟试用记录</summary><div><p>P01 准备保存一张多出托碟的图片，得到一次核对件数的提示后才选对。最终用时 6 分 40 秒，属于协助后成功。新版指南调整了检查顺序，还没有复测。</p></div></details>
-<p>把事实和推测分开，排出改进顺序，写下验证计划。先解决会误导买家的风险，再处理影响首次独立完成的卡点，最后优化视觉偏好。</p>
+<details class="teacher"><summary>讲师提示与追问</summary><div>请学生找出哪些数字属于公开广告记录、哪些是上节漏斗演练、哪些来自本人观察。请学生说清楚每项数据能回答什么问题。</div></details>`,"project-review/experiment":`<p>拿出第 2 课的指南初稿和修订稿，标出针对上一个问题的那处变化。若改了很多地方，挑出最关键的一句单独复测。</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>复盘层次</th>
-<th>以上述 P01 为例</th>
+<th>位置</th>
+<th>试点指南 v1</th>
+<th>修订稿 v2</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>事实</td>
-<td>参与者准备保存带托碟的候选，在提示后换图。</td>
+<td>选图之前</td>
+<td>选一张最有早餐氛围的图。</td>
+<td>先核对售卖清单。只卖一只杯子，排除多出托碟、杯子或花纹的候选图。</td>
 </tr>
 <tr>
-<td>推测</td>
-<td>可能不清楚托碟不在售卖范围，也可能没有注意检查项。</td>
-</tr>
-<tr>
-<td>行动</td>
-<td>将“单只、不含托碟”由末尾移到候选图选择之前，其他描述不变。</td>
-</tr>
-<tr>
-<td>再验证</td>
-<td>找未参与过的同伴，用相同原图与候选图测试能否无提示排除托碟图。同步记录用时和理由。</td>
+<td>选图之后</td>
+<td>保存后检查商品是否和原图一致。</td>
+<td>保留原来的保存后检查。</td>
 </tr>
 </tbody></table></div>
-<div class="citation"><h4>方法迁移 · 课堂复测与正式 A/B 测试</h4><p>课堂先用相同候选图隔离生成随机性，验证判断步骤。若平台有足够流量，可让符合条件的新商家随机看到旧版或新版，只改变检查项位置。预先确定时间、样本量和主要指标，并监测误选率与耗时。</p><a href="https://github.com/18F/methods/blob/main/_methods/multivariate-testing.md" target="_blank" rel="noopener noreferrer">18F · 多变量测试 ↗</a><a href="https://github.com/18F/methods/blob/main/_methods/design-hypothesis.md" target="_blank" rel="noopener noreferrer">18F · 设计假设 ↗</a></div>
-<div class="exercise"><h4>写一段能被验证的复盘</h4><label>一次观察 + 两种解释 + 一处改动 + 复测计划<textarea data-field="retro" placeholder="我看到……可能因为……也可能因为……先改……再找……以……作为判断依据。"></textarea></label></div>
-<details class="answer"><summary>完整项目小结 · 模拟示范</summary><div>在淘宝双 11 课堂项目中，为了让新商家能独立选出可用图，我先以陶瓷店为例制作两种场景图，并把验收步骤整理成新手指南。模拟参与者在第 4 分钟偏好带托碟的图片，经一次提醒后保存合格图。我把件数检查提前，计划用同一组候选图观察新参与者会不会独立排除托碟图。现有证据只能说明本次出现过误选风险，尚不能判断新版是否提高了整体成功率。</div></details>
-<details class="teacher"><summary>讲师提示与追问</summary><div>案例复盘结束后，请学生合上详细记录，只留三条关键词。下一段让他从“团队做了什么”切换到“我具体负责什么”。</div></details>`,"project-review/star":`<div class="citation"><h4>面试方法 · STAR 行为面试结构</h4><p>Tech Interview Handbook 建议将经历组织为情境、任务、行动、结果。给行动留最多时间。结果既可以是达成的目标，也可以是观察到的失败和因此修订的方案。</p><a href="https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/behavioral-interview.md" target="_blank" rel="noopener noreferrer">Tech Interview Handbook · STAR ↗</a></div>
+<div class="exercise"><h4>写出发给商家的新版本</h4><label>旧版原句与新版原句<textarea data-field="changePair" placeholder="旧版放在哪里？新版用哪一句提醒商家做出什么判断？"></textarea></label></div>
+<h3>现场做一次选图复测</h3>
+<ol>
+<li>邀请一位没看过答案的同伴，征得同意后用匿名编号记录。给对方看商品档案、新版指南和与上次相同的候选图。换了品类就用自己准备的那组图。</li>
+<li>只说“请选一张你愿意交给店主的图，并说说理由”。先记录对方的第一选择、用时和是否求助，再核对答案。若对方看过第 1 课示例，改用未见过的图片或标注为演练。</li>
+<li>对照上一章写下的规则判断是否通过。独立选对图、提示后选对、误选要分开记录。没人可参与时，用下方模拟记录演练，保留“待实测”标记。</li>
+</ol>
+<details class="answer"><summary>陶瓷店复测用图 · 首次选择后再看反馈</summary><div>
+<div class="exercise">
+  <h4>看图投票 · 哪张可以作为早餐详情图？</h4>
+  <p>模拟构图示意。对照商品档案，点击一张图作答。</p>
+  <div class="compare">
+    <button class="choice" data-cup="0">
+      <svg viewBox="0 0 218 155" role="img" aria-label="两朵花的单杯">
+        <rect width="218" height="155" fill="#f9e4c4"></rect>
+        <path d="M0 0h165L20 155H0M192 0h26v22L87 155H46Z" fill="#fff5dd"></path>
+        <path d="M0 76h218v79H0Z" fill="#eac292"></path>
+        <path d="M0 109h218M0 137h218M0 90h218" stroke="#cd9f67" opacity=".6"></path>
+        <g fill="#ce8343" stroke="#b66f35" stroke-width="2">
+          <path d="M-8 80Q8 54 17 66C26 49 43 60 41 72Q55 66 55 86L12 95Z"></path>
+          <path d="M13 72l7 7m10-9 5 7" stroke="#ffdda8" stroke-width="4"></path>
+        </g>
+        <ellipse cx="116" cy="127" rx="65" ry="11" fill="#996839" opacity=".34"></ellipse>
+        <g stroke="#4e3825" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path
+            d="M137 69Q177 47 176 80Q175 103 139 103v-10Q166 92 166 78Q167 64 137 80Z"
+            fill="#fffcef"
+          ></path>
+          <path d="M57 53Q57 106 66 119C79 132 126 132 137 119Q146 105 146 53Z" fill="#fffdf4"></path>
+          <ellipse cx="101.5" cy="53" rx="44.5" ry="12" fill="#fffdf4"></ellipse>
+          <ellipse cx="101.5" cy="53" rx="38" ry="8.5" fill="#955637" stroke-width="1.8"></ellipse>
+          <g transform="translate(85 93) scale(0.72)" stroke-width="1.4">
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(0)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(45)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(90)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(135)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(180)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(225)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(270)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(315)"></ellipse>
+            <circle r="11" fill="#ffda77"></circle>
+            <path d="M-4-3v2m8-2v2M-5 2q5 6 10 0" fill="none" stroke-width="2"></path>
+          </g>
+          <g transform="translate(118 93) scale(0.72)" stroke-width="1.4">
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(0)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(45)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(90)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(135)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(180)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(225)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(270)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(315)"></ellipse>
+            <circle r="11" fill="#ffda77"></circle>
+            <path d="M-4-3v2m8-2v2M-5 2q5 6 10 0" fill="none" stroke-width="2"></path>
+          </g>
+        </g>
+      </svg>
+      <b>候选 A</b>
+    </button>
+    <button class="choice" data-cup="1">
+      <svg viewBox="0 0 218 155" role="img" aria-label="一朵花的单杯">
+        <rect width="218" height="155" fill="#f9e4c4"></rect>
+        <path d="M0 0h165L20 155H0M192 0h26v22L87 155H46Z" fill="#fff5dd"></path>
+        <path d="M0 76h218v79H0Z" fill="#eac292"></path>
+        <path d="M0 109h218M0 137h218M0 90h218" stroke="#cd9f67" opacity=".6"></path>
+        <g fill="#ce8343" stroke="#b66f35" stroke-width="2">
+          <path d="M-8 80Q8 54 17 66C26 49 43 60 41 72Q55 66 55 86L12 95Z"></path>
+          <path d="M13 72l7 7m10-9 5 7" stroke="#ffdda8" stroke-width="4"></path>
+        </g>
+        <ellipse cx="116" cy="127" rx="65" ry="11" fill="#996839" opacity=".34"></ellipse>
+        <g stroke="#4e3825" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path
+            d="M137 69Q177 47 176 80Q175 103 139 103v-10Q166 92 166 78Q167 64 137 80Z"
+            fill="#fffcef"
+          ></path>
+          <path d="M57 53Q57 106 66 119C79 132 126 132 137 119Q146 105 146 53Z" fill="#fffdf4"></path>
+          <ellipse cx="101.5" cy="53" rx="44.5" ry="12" fill="#fffdf4"></ellipse>
+          <ellipse cx="101.5" cy="53" rx="38" ry="8.5" fill="#955637" stroke-width="1.8"></ellipse>
+          <g transform="translate(101 93) scale(1)" stroke-width="1.4">
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(0)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(45)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(90)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(135)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(180)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(225)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(270)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(315)"></ellipse>
+            <circle r="11" fill="#ffda77"></circle>
+            <path d="M-4-3v2m8-2v2M-5 2q5 6 10 0" fill="none" stroke-width="2"></path>
+          </g>
+        </g>
+      </svg>
+      <b>候选 B</b>
+    </button>
+    <button class="choice" data-cup="2">
+      <svg viewBox="0 0 218 155" role="img" aria-label="带托碟的单杯">
+        <rect width="218" height="155" fill="#f9e4c4"></rect>
+        <path d="M0 0h165L20 155H0M192 0h26v22L87 155H46Z" fill="#fff5dd"></path>
+        <path d="M0 76h218v79H0Z" fill="#eac292"></path>
+        <path d="M0 109h218M0 137h218M0 90h218" stroke="#cd9f67" opacity=".6"></path>
+        <g fill="#ce8343" stroke="#b66f35" stroke-width="2">
+          <path d="M-8 80Q8 54 17 66C26 49 43 60 41 72Q55 66 55 86L12 95Z"></path>
+          <path d="M13 72l7 7m10-9 5 7" stroke="#ffdda8" stroke-width="4"></path>
+        </g>
+        <ellipse cx="116" cy="127" rx="65" ry="11" fill="#996839" opacity=".34"></ellipse>
+        <g stroke="#4e3825" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M36 119C35 153 179 153 182 119Z" fill="#e2c49d"></path>
+          <ellipse cx="109" cy="119" rx="73" ry="15" fill="#fffcf2"></ellipse>
+          <path
+            d="M137 69Q177 47 176 80Q175 103 139 103v-10Q166 92 166 78Q167 64 137 80Z"
+            fill="#fffcef"
+          ></path>
+          <path d="M57 53Q57 106 66 119C79 132 126 132 137 119Q146 105 146 53Z" fill="#fffdf4"></path>
+          <ellipse cx="101.5" cy="53" rx="44.5" ry="12" fill="#fffdf4"></ellipse>
+          <ellipse cx="101.5" cy="53" rx="38" ry="8.5" fill="#955637" stroke-width="1.8"></ellipse>
+          <g transform="translate(101 93) scale(1)" stroke-width="1.4">
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(0)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(45)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(90)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(135)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(180)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(225)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(270)"></ellipse>
+            <ellipse rx="6.2" ry="9" cy="-11" fill="#ff763d" transform="rotate(315)"></ellipse>
+            <circle r="11" fill="#ffda77"></circle>
+            <path d="M-4-3v2m8-2v2M-5 2q5 6 10 0" fill="none" stroke-width="2"></path>
+          </g>
+        </g>
+      </svg>
+      <b>候选 C</b>
+    </button>
+  </div>
+  <div class="result" aria-live="polite"></div>
+  <div class="printAnswer">选 B。A 图案数量有误，C 容易误认成套装。</div>
+</div>
+
+</div></details>
+<div class="exercise"><h4>保存本轮结果</h4><label>复测记录<textarea data-field="recheck" placeholder="实测或模拟 / 匿名编号 / 指南版本 / 第一选择与理由 / 用时 / 提示次数 / 是否通过"></textarea></label></div>
+<details class="answer"><summary>没有同伴时可用的模拟记录</summary><div>P02 首次阅读 v2，在 48 秒时选择 B，解释“杯子只有一朵花，旁边也没多出托碟”。没有接受提示。按预定标准，选图环节通过。没有测试生成和保存，不能记为全流程独立完成。</div></details>
+<div class="citation"><h4>方法依据 · 主持式试用与对照测试</h4><p>本轮固定候选图以减少生成随机性的影响，观察具体行为。不同同伴各试一次，无法证明改版带来的提升幅度。后续若有足够流量，可随机分配指南版本，比较独立完成率，并监测误选率和用时。</p><a href="https://github.com/18F/methods/blob/main/_methods/usability-testing.md" target="_blank" rel="noopener noreferrer">18F · 可用性测试 ↗</a> <a href="https://github.com/18F/methods/blob/main/_methods/multivariate-testing.md" target="_blank" rel="noopener noreferrer">18F · 多变量测试 ↗</a> <a href="https://github.com/18F/methods/blob/main/_methods/design-hypothesis.md" target="_blank" rel="noopener noreferrer">18F · 设计假设 ↗</a></div>`,"project-review/delivery":`<p>把材料交给一名没参加项目的同学，请他依次核对。先确认商品不会误导买家，再决定指南适合发给哪些商家。<strong>完成本次交付也可以得出“暂缓扩大”的结论。</strong></p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>表达结构</th>
-<th>要回答的问题</th>
-<th>可展示的证据</th>
+<th>交付内容</th>
+<th>对方应能核对什么</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>S · 情境</td>
-<td>什么场景，谁遇到什么困难？</td>
-<td>店主留言、商品底图</td>
+<td>原图、详情图、活动图与修改对比</td>
+<td>商品、数量、配件和原图一致。活动文案不遮挡商品。</td>
 </tr>
 <tr>
-<td>T · 任务</td>
-<td>你具体负责什么，怎么判断完成？</td>
-<td>两种图的交付要求、激活定义</td>
+<td>一页商家指南 v2 与品类清单</td>
+<td>店主能找到第一步、验收条件和失败时的处理方法。</td>
 </tr>
 <tr>
-<td>A · 行动</td>
-<td>你做了哪些取舍，为什么这样改？</td>
-<td>被淘汰的图、前后版本、试用记录</td>
+<td>匿名试用与复测记录</td>
+<td>区分实际观察和课堂模拟，写明提示次数、验收结果及未测步骤。</td>
 </tr>
 <tr>
-<td>R · 结果</td>
-<td>结果怎样，哪些没有验证？</td>
-<td>独立或协助完成、修订位置、复测计划</td>
+<td>下一轮试用建议</td>
+<td>指明适用品类、待解决的问题和再次验收的条件。</td>
 </tr>
 </tbody></table></div>
-<details class="answer"><summary>简历写法示范 · 保留模拟项目标识</summary><div><b>课程模拟项目｜淘宝双 11 商品图与新商家体验优化</b><br>围绕单杯上新设计两种商品图场景，建立真实性与用途验收表。组织一次同伴试用，记录误选配件的行为，将件数核对前移并制定复测方案。<br>仅保留自己完成的动作。未执行的试用应写“设计试用任务”，不能写“组织试用”。</div></details>
-<div class="exercise"><h4>起草项目描述</h4><label>用两三句话写清职责、决策和证据<textarea data-field="resume" placeholder="项目性质 / 目标 / 我做了什么 / 观察到了什么 / 如何调整"></textarea></label></div>
-<details class="teacher"><summary>讲师提示与追问</summary><div>讲完结构后请学生独立写，再两人互读。听到“我们做了”时，追问“哪个判断由你做？请指给我看”。</div></details>`,"project-review/pitch":`<p>先列关键词，再试讲一次。请听众复述听到的决策和证据，据此删掉空话、补上缺失的事实。</p>
-<div class="exercise">
-  <h4>限时练习 · 120 秒</h4>
-  <label>
-    个人介绍稿
-    <textarea data-field="speech" placeholder="写下情境、任务、两次关键行动和一条有证据的结果。"></textarea>
-  </label>
-  <div class="row">
-    <span class="row hideprint" style="gap: 10px">
-      <button class="timer" data-sec="120" id="speechClock" data-timer="">02:00 计时</button>
-      <button title="重置计时" aria-label="重置计时" class="minor" data-reset-clock=""></button>
-    </span>
-  </div>
+<div class="exercise" data-correct="1"><h4>交付判断 · P02 独立选对了图，能扩大到全部店铺吗？</h4>
+<button class="choice" data-choice="0">A. 可以，记录为新商家激活率 100%。</button>
+<button class="choice" data-choice="1">B. 先交付陶瓷店指南，安排同品类的小范围全流程试用。</button>
+<button class="choice" data-choice="2">C. 直接把陶瓷店检查清单发给所有箱包店。</button>
+<div class="result" aria-live="polite"></div><div class="printAnswer" data-feedback>参考答案　B。P02 只完成了选图，无法说明其他店铺能独立生成和保存合格图。若仍有误导风险，应先退回修改再复测。</div></div>
+<div class="exercise"><h4>完成交接</h4><label class="check"><input type="checkbox" data-save="imageChecked">原图、两张成图和修改对比已核对</label><label class="check"><input type="checkbox" data-save="guideChecked">新版指南和对应品类验收清单已定稿</label><label class="check"><input type="checkbox" data-save="logChecked">记录已匿名，模拟数据与实际观察已分开</label><label>交付决定和范围<textarea data-field="decision" placeholder="交付哪个版本、给哪些店铺？继续小范围试用还是暂缓？下次满足什么条件才扩大？"></textarea></label></div>
+<p>下一章用一页纸总结这个项目。保留以上文件，方便读者逐条核对你的结论。</p>
+`,"project-review/final":`<p><strong>本课最后预留 20–30 分钟。</strong> 把刚才的交付决定写成一页项目总结，交给负责下一轮试用的运营同事。请同伴读完后，用自己的话说出“改了什么、哪些已经验证、下一步先做什么”。如果他说不清，就补上缺失的依据。</p>
+<details class="answer"><summary>示例 · 陶瓷店试点总结（教学模拟）</summary><div><p><b>目标</b>　帮助新商家独立选出与原图一致的商品图，避免把拍摄道具当成赠品。</p><p><b>发现与改动</b>　P01 偏好带托碟的图，得到一次提示后才选对。指南 v2 在选图前增加了售卖清单核对，保留保存后的复核。</p><p><b>结果</b>　P02 无提示选对 B，能指出图案与配件的差异。这次仅测了选图，没有验证完整出图流程。</p><p><b>决定</b>　交付陶瓷店试用版，暂不向所有品类推广。下一轮请未参与过的店主走完整流程，记录独立保存合格图人数和误选原因。</p></div></details>
+<div class="exercise" data-sheet>
+<h4>一页项目总结</h4>
+<p>前面填写的内容会自动带入。可直接修改，修改也会同步到对应章节。</p>
+<label>商家需求与项目目标<textarea data-field="summaryGoal" placeholder="哪类商家在什么场景遇到了什么困难？这次优先解决什么？"></textarea></label>
+<label>试用中发现的问题<textarea data-field="issue" placeholder="写一条可核对的观察。"></textarea></label>
+<label>指南修改前后<textarea data-field="changePair" placeholder="改了哪一句，为什么？"></textarea></label>
+<label>复测的成功标准<textarea data-field="criterion" placeholder="怎么判断商家独立完成？"></textarea></label>
+<label>复测结果和证据来源<textarea data-field="recheck" placeholder="注明实测或模拟。附匿名记录编号和未测试的环节。"></textarea></label>
+<label>交付决定和范围<textarea data-field="decision" placeholder="交付给谁，哪些结论还不能下？"></textarea></label>
+<label>下一步行动<textarea data-field="nextTrial" placeholder="接下来由谁验证什么？看哪个指标？"></textarea></label>
+<button type="button" class="outline" data-export-sheet="双11商家试用项目总结">下载我的项目总结</button>
 </div>
 
-<details class="answer"><summary>约两分钟示范稿 · 基于模拟记录</summary><div><p>这是我在 AI 产品运营课程里做的淘宝双 11 模拟项目。双 11 前，商家备图时间紧，用 AI 换景又容易改错商品细节。我的目标是让新商家独立做出合格图，先选一家陶瓷店做试点。店主只有一张马克杯白底图，需要一张早餐详情图和一张办公室活动图。我还要弄清楚，第一次使用工具的商家，能不能靠一页指南独立做出可用图。</p><p>我先把图片用途拆开。详情图要能看清单把手和花朵，活动图需要给标题留位置。两种图都不能让买家误以为会收到套装。我把这些要求写成验收表，先核对原图，再看场景、留白和画面质量。其中一张活动图的标题会压住花朵，我把杯子移到右侧，叠上两行示例文字检查。</p><p>接下来我把流程整理成指南，请一位同伴模拟店主。我发现他更喜欢带托碟的候选图，直到我提醒核对件数，他才换了另一张。最后他在六分四十秒保存了合格图。我把这次记为协助后完成，因为中间有一次提示。</p><p>这让我意识到，选图之前就要说明哪些配件不随商品出售。我把这条检查提前了。新版还没有复测，下一步我会让新参与者看同一组候选图，观察他们能否无提示选对，同时记录耗时。</p><p><b>使用提醒</b>　按自己的语速试讲，替换所有并非亲历的数字和动作。</p></div></details>
-<details class="teacher"><summary>讲师提示与追问</summary><div>听的时候只勾三个信号。是否一开始说明模拟项目？是否讲清一次放弃某个方案的原因？是否分清已观察的结果与下一步计划？</div></details>`,"project-review/interview":`<p>每轮先由你回答，接着由面试官追问。找出一句空泛表述，再带着证据重答一次。建议三轮分别覆盖需求、质量和验证。</p>
-<div class="exercise">
-  <h4>抽取面试题</h4>
-  <div class="hideprint">
-    <div id="question"></div>
-    <div class="between block">
-      <button class="outline" data-turn="-1">上一题</button>
-      <button class="outline" data-turn="0">随机抽题</button>
-      <button class="dark" data-turn="1">下一题</button>
-    </div>
-  </div>
-  <div class="printAnswer" data-questions></div>
-</div>
-
-<div class="exercise"><h4>面试官记录</h4><label>反馈到具体一句话<textarea data-field="feedback" placeholder="原话 / 缺失的证据 / 追问 / 更准确的改写"></textarea></label></div>
-<details class="teacher"><summary>讲师提示与追问</summary><div>如学生背诵流利，临时换一个限制，如“没有留白，不能更换工具”。观察能否重新做取舍。若不熟悉数据，让其用一句话说明分母是谁。</div></details>`,"project-review/final":`<div class="case"><h4>结课后提交 · 复盘与个人表达</h4><p>一页复盘（目标、需求、行动、证据、限制与下一步）、一段明确标注课程模拟的简历描述、一份约 2 分钟的个人介绍稿。附关键对比图和匿名试用记录。</p></div>
+<p>将总结和上一章的交付文件放在一起。若尚未完成实测，写明使用了哪条模拟记录和待验证事项。</p>
 <div class="exercise">
   <h4>作业评判 · 四项各 0–2 分</h4>
   <p>缺失记 0 分，有产出但缺关键证据记 1 分，达到下列要求记 2 分。按实际交付逐项评分。</p>
@@ -830,7 +1015,7 @@
         <b>项目逻辑</b>
         <small>从商家问题到运营动作，再到验证结果，前后对应。</small>
       </div>
-      <select data-save="grade30" aria-label="项目逻辑得分">
+      <select data-save="gradeDelivery0" aria-label="项目逻辑得分">
         <option value="">待评</option>
         <option>0</option>
         <option>1</option>
@@ -839,10 +1024,10 @@
     </div>
     <div class="between scoreline">
       <div>
-        <b>个人贡献</b>
-        <small>举出本人完成的判断、改动及作品，分清工具贡献。</small>
+        <b>指南改进</b>
+        <small>指南的具体修改能对应到试用问题，前后版本可比较。</small>
       </div>
-      <select data-save="grade31" aria-label="个人贡献得分">
+      <select data-save="gradeDelivery1" aria-label="指南改进得分">
         <option value="">待评</option>
         <option>0</option>
         <option>1</option>
@@ -852,9 +1037,9 @@
     <div class="between scoreline">
       <div>
         <b>证据与边界</b>
-        <small>观察、公开数据和模拟数据分开，不虚构平台实习或增长。</small>
+        <small>复测有成功标准和匿名记录，实测与模拟分开，未测环节有说明。</small>
       </div>
-      <select data-save="grade32" aria-label="证据与边界得分">
+      <select data-save="gradeDelivery2" aria-label="证据与边界得分">
         <option value="">待评</option>
         <option>0</option>
         <option>1</option>
@@ -863,10 +1048,10 @@
     </div>
     <div class="between scoreline">
       <div>
-        <b>表达与追问</b>
-        <small>控制在约两分钟，能用事实回应至少两个不同角度的追问。</small>
+        <b>交付决定</b>
+        <small>明确适用范围、剩余风险和下一轮验收条件。</small>
       </div>
-      <select data-save="grade33" aria-label="表达与追问得分">
+      <select data-save="gradeDelivery3" aria-label="交付决定得分">
         <option value="">待评</option>
         <option>0</option>
         <option>1</option>
@@ -877,26 +1062,7 @@
   </div>
 </div>
 
-<details class="teacher"><summary>讲师提示与追问</summary><div>收尾请学生补完一句话“下一次我会先验证……因为……”。批改时先核对真实性，再给表达反馈。</div></details>`},printIntro:`<section class="sect" id="project">
-  <h2 class="sectionTitle">
-    <svg class="burst" viewBox="0 0 28 28" aria-hidden="true">
-      <path
-        d="M14 3v22M3 14h22M6 6l16 16M6 22 22 6"
-        stroke="currentColor"
-        stroke-width="4.6"
-        stroke-linecap="round"
-      />
-    </svg>
-    商家委托
-  </h2>
-  <div class="pane">
-    <p>
-      “双 11
-      要上新，手里只有一张白底图。想要一张放在早餐桌上的详情图，再来一张办公室下午茶活动图，给文案留点地方。想让人一眼看出是我的杯子，别让人以为还送碟子。”
-    </p>
-  </div>
-</section>
-<section class="sect">
+<details class="teacher"><summary>讲师提示与追问</summary><div>先对照交付文件核验证据，再让同伴指出一处结论超过了观察范围的地方。收尾时让学生把“继续优化”改成下一位同事能够执行的具体任务。</div></details>`},printIntro:`<section class="sect">
   <h2 class="sectionTitle">
     <svg class="burst" viewBox="0 0 28 28" aria-hidden="true">
       <path
@@ -928,6 +1094,11 @@
         </thead>
         <tbody>
           <tr>
+            <td>第 0 课</td>
+            <td>工具和两张参考图是否就绪？</td>
+            <td>课前约 15 分钟，准备商品特征和两种场景的用途说明。</td>
+          </tr>
+          <tr>
             <td>第 1 课</td>
             <td>画面能否真实呈现商品？</td>
             <td>两张场景图和修改记录，供第二课评估。</td>
@@ -935,12 +1106,12 @@
           <tr>
             <td>第 2 课</td>
             <td>商家能否独立完成？</td>
-            <td>一页活动指南与一次同伴试用记录，供第三课复盘。</td>
+            <td>一页活动指南与一次同伴试用记录，供第三课复测。</td>
           </tr>
           <tr>
             <td>第 3 课</td>
-            <td>哪些结论有证据？</td>
-            <td>复盘、简历项目描述、两分钟介绍稿。</td>
+            <td>修订后的指南能否交付？</td>
+            <td>复测、交付指南和验收结果。最后 20–30 分钟完成一页项目总结。</td>
           </tr>
         </tbody>
       </table>
@@ -950,4 +1121,4 @@
     </p>
   </div>
 </section>
-`,activities:f});})();
+`,activities:p});})();

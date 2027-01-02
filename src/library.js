@@ -1,7 +1,9 @@
 // Keep numeric chapter links and the original browser data readable after migration.
 export function position(course, lessonId, chapterId) {
   const find = (items, key) => (/^\d+$/.test(key) ? Number(key) - 1 : items.findIndex((x) => x.id === key))
-  const lesson = find(course.modules, lessonId)
+  const lesson = /^\d+$/.test(lessonId)
+    ? course.modules.findIndex((unit) => unit.number === Number(lessonId))
+    : find(course.modules, lessonId)
   const chapter = find(course.modules[lesson]?.chapters ?? [], chapterId)
   return course.modules[lesson]?.chapters[chapter] ? { lesson, chapter } : null
 }
@@ -34,11 +36,18 @@ export function library(storage, notify) {
       account[c.id] = account[c.previousId]
       delete account[c.previousId]
     }
-    const r = (account[c.id] ??= { joined: false, saved: false, lesson: 0, chapter: 0 })
-    const current = r.lessonId
-      ? position(c, r.lessonId, r.chapterId)
-      : position(c, r.lesson + 1, r.chapter + 1)
-    Object.assign(r, current ?? { lesson: 0, chapter: 0 })
+    const r = (account[c.id] ??= { joined: false, saved: false })
+    // Legacy records counted only the regular lessons, starting at index 0.
+    const lesson = r.lessonId ?? (r.joined ? r.lesson + 1 : c.modules[0].id)
+    const chapter = r.chapterId ?? (r.chapter ?? 0) + 1
+    const current = position(c, lesson, chapter) ?? position(c, lesson, 1)
+    const { lesson: i, chapter: j } = current ?? { lesson: 0, chapter: 0 }
+    Object.assign(r, {
+      lesson: i,
+      chapter: j,
+      lessonId: c.modules[i].id,
+      chapterId: c.modules[i].chapters[j].id,
+    })
     return r
   }
   function remember(c, i, j) {

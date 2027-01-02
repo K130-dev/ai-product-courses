@@ -21,7 +21,26 @@
   flex-wrap: wrap;
 }
 .lessonSwitch {
-  flex: 1 1 25%;
+  flex: 1 1 21%;
+  min-width: 0;
+}
+.lessonSwitcher:has(> :nth-child(4)) .lessonSwitch {
+  gap: 9px;
+  text-wrap: balance;
+}
+.lessonSwitcher:has(> :nth-child(4)) .art {
+  width: 46px;
+}
+@media (max-width: 1050px) {
+  .lessonSwitcher:has(> :nth-child(4)) .lessonSwitch {
+    flex-basis: 44%;
+  }
+}
+@media (max-width: 720px) {
+  .lessonSwitcher:has(> :nth-child(4)) .lessonSwitch {
+    text-align: center;
+    justify-content: center;
+  }
 }
 .empty .ic {
   font-size: 50px;
@@ -38,4 +57,24 @@
 }
 .loadingState button {
   margin-top: 16px;
+}
+.sourceProduct {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) 1fr;
+  align-items: center;
+  gap: 22px;
+  margin-block: 22px;
+}
+.sourceProduct small {
+  color: var(--muted);
+}
+@media (max-width: 540px) {
+  .sourceProduct {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .sourceProduct .zoom {
+    width: 155px;
+    margin: auto;
+  }
 }

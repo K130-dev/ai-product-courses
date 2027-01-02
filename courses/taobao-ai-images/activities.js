@@ -1,11 +1,6 @@
 import prompts from './lessons/product-images/activities/prompts.json'
-import qa from './lessons/project-review/activities/questions.json'
 const { rules, lights, scenes, restrict } = prompts
 const $ = (id) => document.getElementById(id)
-let idx = 0
-const p = (value) => '<p>' + value + '</p>'
-const fold = (title, body) =>
-  `<details class="answer"><summary>${title}</summary><div>${body}</div></details>`
 const promptText = (s, l) => [rules, scenes[s], lights[l], restrict].join('')
 function pick(btn, i) {
   btn.parentNode.querySelectorAll('button').forEach((b) => {
@@ -18,14 +13,6 @@ function pick(btn, i) {
     '选对了。单杯、单把手、单朵花，没有额外配件。早餐食物退到后景，不抢主体。',
     '留意杯底。多出的配套托碟容易被理解为随杯赠送，商家只卖一只杯子。',
   ][i]
-}
-function question(i) {
-  const q = qa[i]
-  return `<div class="minor">第 ${i + 1} / ${qa.length} 题</div><div class="interview">${q[0]}</div>${fold('面试官参考与追问', p('<b>看什么　</b>' + q[1]) + p('<b>回答示例　</b>' + q[2]) + p('<b>继续追问　</b>' + q[3]))}`
-}
-function turn(d) {
-  idx = (idx + (d || 1 + Math.floor(Math.random() * (qa.length - 1))) + qa.length) % qa.length
-  $('question').innerHTML = question(idx)
 }
 async function copyPrompt(toast) {
   const text = $('promptText').textContent
@@ -92,14 +79,7 @@ function updatePrompt() {
   $('promptText').textContent = promptText($('scene').value, $('light').value)
 }
 
-export function preparePrint(root) {
-  root
-    .querySelectorAll('[data-questions]')
-    .forEach((el) => (el.innerHTML = qa.map((_, n) => question(n)).join('')))
-}
 export function mount({ root, options, data, save, toast, updateGrade }) {
-  idx = 0
-  if ($('question')) $('question').innerHTML = question(0)
   if ($('scene')) updatePrompt()
   if ($('quality')) updateGrade($('quality'), true)
   if ($('chart')) drawFunnel()
@@ -122,8 +102,26 @@ export function mount({ root, options, data, save, toast, updateGrade }) {
       if ('cup' in d) pick(btn, Number(d.cup))
       if ('copyPrompt' in d) copyPrompt(toast)
       if ('resetFunnel' in d) resetFunnel(data, save)
-      if ('turn' in d) turn(Number(d.turn))
+      if ('exportSheet' in d) exportSheet(btn, data)
     },
     options,
   )
+}
+
+function exportSheet(button, data) {
+  const title = button.dataset.exportSheet
+  const lines = [title]
+  for (const field of button.closest('[data-sheet]').querySelectorAll('[data-save],[data-field]')) {
+    const value = data[field.dataset.save || field.dataset.field]
+    const label = field.closest('label').textContent.trim()
+    lines.push(
+      field.type === 'checkbox' ? (value ? '☑ ' : '□ ') + label : label + '\n' + (value || '（未填写）'),
+    )
+  }
+  const file = new Blob(['\ufeff', lines.join('\n\n')], { type: 'text/plain;charset=utf-8' })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(file)
+  link.download = title + '.txt'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000)
 }

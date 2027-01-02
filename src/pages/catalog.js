@@ -4,12 +4,13 @@ export function catalogViews(courses, record) {
   function chapterCount(c) {
     return c.modules.reduce((a, m) => a + m.chapters.length, 0)
   }
+  function scope(c) {
+    return c.modules[0].number === 0
+      ? '课前作业 + ' + (c.modules.length - 1) + ' 节正课'
+      : c.modules.length + ' 节课'
+  }
   function info(c) {
-    return [
-      ['level', c.level],
-      ['book', c.modules.length + ' 节课 · ' + chapterCount(c) + ' 个章节'],
-      ...(c.duration ? [['clock', c.duration]] : []),
-    ]
+    return [['level', c.level], ['book', scope(c)], ...(c.duration ? [['clock', c.duration]] : [])]
       .map(([i, t]) => `<span>${ic(i)}${t}</span>`)
       .join('')
   }
@@ -43,7 +44,7 @@ export function catalogViews(courses, record) {
  <div class="wrap infoGrid">
  <div class="mainColumn">
  <section id="intro" class="module"><h2>课程内容概览</h2><div class="outcomes">${c.skills.map(([t, p]) => `<div class="outcome"><span>${ic('check')}</span><div><h3>${t}</h3><p>${p}</p></div></div>`).join('')}</div></section>
- <section id="syllabus" class="module"><div class="between"><h2>课程大纲</h2><span class="minor">${c.modules.length} 节课 · ${chapterCount(c)} 个章节</span></div><div class="outlineList">${c.modules.map((m, i) => outline(c, m, i)).join('')}</div></section>
+ <section id="syllabus" class="module"><div class="between"><h2>课程大纲</h2><span class="minor">${scope(c)} · ${chapterCount(c)} 个章节</span></div><div class="outlineList">${c.modules.map((m, i) => outline(c, m, i)).join('')}</div></section>
  <section id="work" class="module"><h2>项目成果</h2><p class="projectText">${c.project}</p><div class="worklist">${c.deliverables.map((t, i) => `<p>${ic(['pic', 'clip', 'chat'][i] || 'file')} ${t}</p>`).join('')}</div></section>
  <section id="faq" class="module"><h2>常见问题</h2>${c.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><div>${a}</div></details>`).join('')}</section>
  </div>
@@ -52,8 +53,8 @@ export function catalogViews(courses, record) {
   }
   function outline(c, m, i) {
     const joined = record(c).joined
-    return `<details class="syllabusItem course${(i % 3) + 1}"><summary><span class="lessonThumb">${lessonIcon(c, m)}</span><div><span class="unit">第 ${i + 1} 课</span><h3>${m.title}</h3><span class="minor">${m.chapters.length} 个章节</span></div>${ic('arrowDown')}</summary>
- <div class="outlineBody"><p>${m.goal}</p>${m.chapters.map((s, j) => `<button class="chapterRow" ${joined ? `data-action="openChapter ${i} ${j}"` : 'disabled'}><span class="chNo">${i + 1}.${j + 1}</span>${s.title}<small>${s.type}</small>${ic(joined ? 'next' : 'lock')}</button>`).join('')}
+    return `<details class="syllabusItem course${m.number % 4}"><summary><span class="lessonThumb">${lessonIcon(c, m)}</span><div><span class="unit">第 ${m.number} 课</span><h3>${m.title}</h3><span class="minor">${m.chapters.length} 个章节</span></div>${ic('arrowDown')}</summary>
+ <div class="outlineBody"><p>${m.goal}</p>${m.chapters.map((s, j) => `<button class="chapterRow" ${joined ? `data-action="openChapter ${i} ${j}"` : 'disabled'}><span class="chNo">${m.number}.${j + 1}</span>${s.title}<small>${s.type}</small>${ic(joined ? 'next' : 'lock')}</button>`).join('')}
  <div class="syllabusFoot">${joined ? `<button class="textbtn" data-action="openChapter ${i} 0">开始本课 ${ic('arrow')}</button>` : `<button class="textbtn" data-action="enroll ${c.id}">加入课程，学习完整内容 ${ic('arrow')}</button>`}</div></div></details>`
   }
   let slide = 0
@@ -74,7 +75,7 @@ export function catalogViews(courses, record) {
  <div class="cardText"><div class="between"><span class="minor">${c.category}　/　${c.type}</span>${savedButton(c)}</div>
  <h2><button data-action="go course/${c.id}">${c.name}</button></h2>
  <p>${c.intro}</p><div class="meta">${info(c)}</div>
- ${r.joined ? `<div class="lastRead">上次读到　第 ${r.lesson + 1} 课 · ${c.modules[r.lesson].chapters[r.chapter].title}</div>` : ''}
+ ${r.joined ? `<div class="lastRead">上次读到　第 ${c.modules[r.lesson].number} 课 · ${c.modules[r.lesson].chapters[r.chapter].title}</div>` : ''}
  <div class="row">${r.joined ? cta(c) : ''}<button class="${r.joined ? 'textbtn' : 'dark'}" data-action="go course/${c.id}">查看课程介绍 ${ic('arrow')}</button></div></div></article>`
   }
   function catalog(mine) {
