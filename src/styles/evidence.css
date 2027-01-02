@@ -11,9 +11,6 @@
 .lessonPage > h3:first-child {
   text-wrap: balance;
 }
-.lessonPage .case {
-  border-left: 3px solid #cf8854;
-}
 .lessonPage :is(th, td) {
   line-height: 1.65;
 }

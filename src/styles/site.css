@@ -12,7 +12,7 @@
   max-width: 100%;
 }
 .lessonPage h2,
-.lessonPage h4:not(.exercise h4, .citation h4) {
+.lessonPage h4:not(.exercise h4, .citation h4, .case h4) {
   margin-top: 1em;
 }
 .lessonPage .citation h4 {
